@@ -29,12 +29,12 @@
 </head>
 <body data-page="export">
 <div class="fg">
-  <header style="position:sticky; top:0; z-index:60; background:rgba(15,15,15,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,253,247,.08)">
+  <header class="site-header">
     <div class="w site-header-inner">
-      <a class="site-brand" href="../index.html#home" data-page-href="../index.html#home" style="display:flex; align-items:center; gap:10px; text-decoration:none">
-        <img src="../assets/image-e78ea57a947d477b.png" alt="" style="height:36px; width:auto">
-        <span style="display:flex; flex-direction:column; gap:3px">
-          <img src="../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart" style="height:21px; width:auto">
+      <a class="site-brand" href="../index.html#home" data-page-href="../index.html#home">
+        <img src="../assets/image-e78ea57a947d477b.png" alt="">
+        <span>
+          <img src="../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart">
           <span class="site-brand-tagline" lang="en">Connecting Global Markets</span>
         </span>
       </a>
@@ -124,74 +124,74 @@
     </section>
 
   <!-- ================= CONTACT: quick form + full form ================= -->
-  <section id="contact" class="w sec-pad" style="padding-top:104px; padding-bottom:104px">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:40px; align-items:start">
-      <div style="display:flex; flex-direction:column; gap:24px">
+  <section id="contact" class="w sec-pad contact-section">
+    <div class="contact-grid">
+      <div class="contact-aside">
         <div>
-          <div class="eb" style="margin-bottom:18px"><span data-t="contactUs">Contact Us</span></div>
-          <h2 class="h2x" style="font-size:46px; line-height:1.06; font-weight:800; margin-bottom:16px"><span data-t="contactHeading">Let's talk about your trade.</span></h2>
-          <p class="tx" style="margin:0"><span data-t="contactIntro">Free consultation. We'll route your message to the right team.</span></p>
+          <div class="eb"><span data-t="contactUs">Contact Us</span></div>
+          <h2 class="h2x contact-heading"><span data-t="contactHeading">Let's talk about your trade.</span></h2>
+          <p class="tx contact-intro"><span data-t="contactIntro">Free consultation. We'll route your message to the right team.</span></p>
         </div>
 
         <!-- Quick form -->
-        <div style="background:#F1C243; border-radius:18px; padding:26px">
-          <div style="font-size:12px; font-weight:800; letter-spacing:.12em; margin-bottom:6px"><span data-t="quickRequest">QUICK REQUEST</span></div>
-          <h3 style="font-size:22px; font-weight:800; margin-bottom:6px"><span data-t="quickHeading">In a hurry? Leave your number.</span></h3>
-          <p style="margin:0 0 16px; font-size:14px; color:#3A2F10"><span data-t="quickCopy">We'll reach out on WhatsApp within business hours.</span></p>
-          <div id="quick-done" hidden><div style="background:#171717; color:#FFFDF7; border-radius:10px; padding:14px 16px; font-weight:600; font-size:14.5px"><span data-t="quickDone">✓ Thanks! Our team will contact you shortly.</span></div></div>
-          <form id="quick-form" onsubmit="return false"><div style="display:flex; gap:8px; flex-wrap:wrap">
-              <label for="q-wa" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)"><span data-t="whatsappNumber">WhatsApp number</span></label>
+        <div class="quick-card">
+          <div class="quick-kicker"><span data-t="quickRequest">QUICK REQUEST</span></div>
+          <h3 class="quick-heading"><span data-t="quickHeading">In a hurry? Leave your number.</span></h3>
+          <p class="quick-copy"><span data-t="quickCopy">We'll reach out on WhatsApp within business hours.</span></p>
+          <div id="quick-done" hidden><div class="quick-done-box"><span data-t="quickDone">✓ Thanks! Our team will contact you shortly.</span></div></div>
+          <form id="quick-form" onsubmit="return false"><div class="quick-row">
+              <label for="q-wa" class="sr-only"><span data-t="whatsappNumber">WhatsApp number</span></label>
               <input id="q-wa" class="qin" type="tel" placeholder="WhatsApp number" data-t-placeholder="whatsappNumber">
-              <button type="submit" id="quick-btn" style="background:#171717; color:#FFFDF7; border:0; border-radius:10px; padding:14px 20px; font:700 14px 'Inter', sans-serif; cursor:pointer"><span data-t="callBack">Call Me Back</span></button>
+              <button type="submit" id="quick-btn" class="quick-submit"><span data-t="callBack">Call Me Back</span></button>
             </div></form>
         </div>
 
-        <div style="display:grid; gap:14px">
-          <div style="display:flex; gap:14px; align-items:center"><span style="width:44px; height:44px; border-radius:12px; background:#171717; color:#F1C243; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px">WA</span><span><span style="display:block; font-size:13px; color:#667085">WhatsApp</span><a href="https://wa.me/6285810457888?text=Hello%20Fasmart%2C%20I%20would%20like%20a%20consultation." target="_blank" style="font-weight:700; color:#171717; text-decoration:none">+62 858-1045-7888</a></span></div>
-          <div style="display:flex; gap:14px; align-items:center"><span style="width:44px; height:44px; border-radius:12px; background:#171717; color:#F1C243; display:inline-flex; align-items:center; justify-content:center; font-weight:800">@</span><span><span style="display:block; font-size:13px; color:#667085"><span data-t="email">Email</span></span><span style="font-weight:700">hello@fasmart.id</span></span></div>
+        <div class="contact-channels">
+          <div class="contact-channel"><span class="contact-channel-badge contact-channel-badge--sm">WA</span><span><span class="contact-channel-label">WhatsApp</span><a href="https://wa.me/6285810457888?text=Hello%20Fasmart%2C%20I%20would%20like%20a%20consultation." target="_blank" class="contact-channel-link">+62 858-1045-7888</a></span></div>
+          <div class="contact-channel"><span class="contact-channel-badge">@</span><span><span class="contact-channel-label"><span data-t="email">Email</span></span><span class="contact-channel-value">hello@fasmart.id</span></span></div>
         </div>
       </div>
 
       <!-- Full form -->
-      <div style="background:#FFFFFF; border:1px solid #E5E1D5; border-radius:18px; padding:34px; display:grid; gap:18px">
-        <h3 style="font-size:22px; font-weight:800"><span data-t="sendHeading">Send us a message</span></h3>
+      <div class="contact-form-card">
+        <h3 class="contact-form-heading"><span data-t="sendHeading">Send us a message</span></h3>
         <div class="fld">
-          <span style="display:block; font-size:13px; font-weight:600; margin-bottom:6px"><span data-t="interest">I'm interested in</span></span>
-          <div id="f-need" style="display:flex; gap:8px; flex-wrap:wrap">
+          <span class="fld-label"><span data-t="interest">I'm interested in</span></span>
+          <div id="f-need" class="quick-row">
             <button type="button" class="need-chip" data-need="import" aria-pressed="false"><span data-t="importChina">Import from China</span></button>
               <button type="button" class="need-chip" data-need="hologram" aria-pressed="false"><span data-t="hologram">Custom Hologram</span></button>
               <button type="button" class="need-chip is-active" data-need="export" aria-pressed="true"><span data-t="exportIndonesia">Export from Indonesia</span></button>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:16px">
+        <div class="contact-fields-grid">
           <div class="fld"><label for="f-name"><span data-t="fullName">Full name</span></label><input id="f-name" type="text" placeholder="Your name" data-t-placeholder="yourName"></div>
-          <div class="fld"><label for="f-co"><span data-t="company">Company</span> <span class="slate" style="font-weight:400"><span data-t="optional">(optional)</span></span></label><input id="f-co" type="text" placeholder="Company name" data-t-placeholder="companyName"></div>
+          <div class="fld"><label for="f-co"><span data-t="company">Company</span> <span class="slate contact-optional"><span data-t="optional">(optional)</span></span></label><input id="f-co" type="text" placeholder="Company name" data-t-placeholder="companyName"></div>
           <div class="fld"><label for="f-mail"><span data-t="email">Email</span></label><input id="f-mail" type="email" placeholder="name@company.com"></div>
           <div class="fld"><label for="f-wa"><span data-t="whatsappPhone">WhatsApp / phone</span></label><input id="f-wa" type="tel" placeholder="+62 8xx xxxx xxxx"></div>
         </div>
-        <div class="fld"><label for="f-msg"><span data-t="message">Message</span></label><textarea id="f-msg" rows="4" placeholder="Product, specification, quantity, and destination port" style="resize:vertical"></textarea></div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+        <div class="fld"><label for="f-msg"><span data-t="message">Message</span></label><textarea id="f-msg" rows="4" placeholder="Product, specification, quantity, and destination port" class="contact-textarea"></textarea></div>
+        <div class="contact-actions">
           <a class="bg" href="#contact"><span data-t="sendMessage">Send Message</span></a>
           <a class="bo" href="https://wa.me/6285810457888?text=Hello%20Fasmart%2C%20I%20would%20like%20a%20consultation." target="_blank"><span data-t="whatsappChat">Chat on WhatsApp</span></a>
         </div>
-        <p class="slate" style="margin:0; font-size:12.5px"><span data-t="privacyLead">By sending, you agree to our</span> <a href="#contact" style="color:#172A46"><span data-t="privacy">Privacy Policy</span></a>.</p>
+        <p class="slate contact-privacy"><span data-t="privacyLead">By sending, you agree to our</span> <a href="#contact"><span data-t="privacy">Privacy Policy</span></a>.</p>
       </div>
     </div>
   </section>
 
   </main>
-  <footer class="ft" style="background:#0F0F0F; color:#C5C9D2; padding-top:72px; padding-bottom:32px">
+  <footer class="ft">
     <div class="w">
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand-logo">
-            <img src="../assets/image-e78ea57a947d477b.png" alt="" style="height:40px; width:auto">
-            <img src="../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart" style="height:24px; width:auto">
+            <img src="../assets/image-e78ea57a947d477b.png" alt="">
+            <img src="../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart">
           </div>
           <div class="footer-brand-tagline"><span data-t="footerTagline">Connecting Global Markets.</span></div>
           <p class="footer-brand-description"><span data-t="footerAbout">A Fastprint Group business unit for international trade.</span></p>
         </div>
-        <div><div style="color:#FFFDF7; font-weight:700; margin-bottom:14px"><span data-t="navBusiness">Our Business</span></div><div style="display:grid; gap:10px"><a href="../import/index.html" data-page-href="../import/index.html"><span data-t="fasmartImport">Fasmart Import</span></a><a href="../import/portfolio/index.html#custom-hologram" data-page-href="../import/portfolio/index.html#custom-hologram"><span data-t="hologram">Custom Hologram</span></a><a href="index.html" data-page-href="index.html"><span data-t="fasmartExport">Fasmart Export</span></a></div></div>
+        <div><div class="footer-col-title"><span data-t="navBusiness">Our Business</span></div><div class="footer-col-links"><a href="../import/index.html" data-page-href="../import/index.html"><span data-t="fasmartImport">Fasmart Import</span></a><a href="../import/portfolio/index.html#custom-hologram" data-page-href="../import/portfolio/index.html#custom-hologram"><span data-t="hologram">Custom Hologram</span></a><a href="index.html" data-page-href="index.html"><span data-t="fasmartExport">Fasmart Export</span></a></div></div>
         <div class="footer-follow-column">
           <div class="footer-follow-title" data-t="footerFollow">Follow Fasmart</div>
           <p data-t="footerFollowCopy">Updates on Fasmart services and recent projects.</p>
@@ -202,7 +202,7 @@
           </div>
         </div>
         <div>
-          <div style="color:#FFFDF7; font-weight:700; margin-bottom:14px"><span data-t="footerNetwork">Network</span></div>
+          <div class="footer-col-title"><span data-t="footerNetwork">Network</span></div>
           <dl class="footer-network">
             <dt data-t="footerCountryChina">China</dt>
             <dd data-t="footerGuangzhou">Guangzhou</dd>
