@@ -66,6 +66,7 @@ ol p { margin-top: .15rem; color: var(--muted); line-height: 1.38; }
 .freight strong small { font-size: .46em; letter-spacing: 0; }
 .freight.sea strong { color: var(--gold); }
 .freight p { line-height: 1.45; }
+.freight-table-wrap { overflow-x: auto; }
 .freight-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
 .freight-table caption { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .freight-table th,.freight-table td { overflow-wrap: anywhere; border: 1px solid var(--line); padding: clamp(.35rem,2vw,.85rem); vertical-align: top; }
@@ -81,5 +82,11 @@ ol p { margin-top: .15rem; color: var(--muted); line-height: 1.38; }
   .flow-route article { padding: 0 0 1.2rem 1.4rem; }
   .flow-route article:last-child { padding-bottom: 0; }
   .flow-route article:not(:last-child)::before { left: .42rem; right: auto; bottom: 0; border-top: 0; border-left: 2px solid #b89034; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 1.5rem); }
+  .sample { padding: .75rem; }
+  .freight-table { table-layout: auto; font-size: .875rem; }
+  .freight-table th, .freight-table td { padding: .35rem; overflow-wrap: normal; }
 }
 }

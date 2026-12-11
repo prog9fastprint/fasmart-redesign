@@ -292,7 +292,7 @@
     openImportDraft('serviceCallbackSubject', importDraftBody([['whatsappNumber', 'q-wa']]));
   });
   const HOME_SUBJECT = { import: 'importChina', hologram: 'hologram', export: 'exportIndonesia' };
-  document.getElementById('home-contact-form')?.addEventListener('submit', function (event) {
+  document.querySelector('#home-contact-form, #export-inquiry')?.addEventListener('submit', function (event) {
     event.preventDefault();
     const subject = HOME_SUBJECT[need] || 'contactUs';
     const body = importDraftBody([['fullName', 'f-name'], ['company', 'f-co'], ['email', 'f-mail'], ['whatsappPhone', 'f-wa'], ['message', 'f-msg']]);

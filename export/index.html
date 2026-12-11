@@ -62,24 +62,27 @@
     </div>
   </header>
 
-  <main>
-    <section class="w trade-page" id="panel-export" aria-labelledby="trade-title">
-      <nav class="trade-breadcrumb" aria-label="Breadcrumb" data-t-label="breadcrumbLabel">
-        <a href="../index.html" data-page-href="../index.html"><span data-t="navHome">Home</span></a>
-        <span aria-hidden="true">/</span>
-        <span data-t="fasmartExport">Fasmart Export</span>
-      </nav>
-      <div class="trade-hero-top export">
-        <div>
-          <div class="eb" data-t="fasmartExport">Fasmart Export</div>
-          <h1 id="trade-title" data-t="exportIndonesia">Export from Indonesia</h1>
-          <p data-t="detailExportIntro">Fasmart is developing sourcing and export services in Indonesia for international buyers. Explore our product portfolio or share what you need.</p>
-          <div class="trade-actions">
-            <a href="#contact" class="bg" data-set-need="export"><span data-t="navExportInquiry">Send an Export Inquiry</span></a>
-            <a href="#export-products" class="bo"><span data-t="exportPortfolio">Indonesian Product Portfolio</span></a>
+  <main class="ex-main">
+    <section id="panel-export" class="ex-hero" aria-labelledby="trade-title">
+      <div class="w">
+        <nav class="portfolio-breadcrumb" aria-label="Breadcrumb" data-t-label="breadcrumbLabel">
+          <a href="../index.html" data-page-href="../index.html"><span data-t="navHome">Home</span></a>
+          <span aria-hidden="true">/</span>
+          <span data-t="fasmartExport" aria-current="page">Fasmart Export</span>
+        </nav>
+        <div class="ex-stage">
+          <div class="ex-lead">
+            <div class="hm-tag hm-tag--dark" data-t="exportDevelopment">Export development · 2027</div>
+            <h1 id="trade-title" data-t="exportIndonesia">Export from Indonesia</h1>
+            <p class="tx" data-t="detailExportIntro">Fasmart is developing sourcing and export services in Indonesia for international buyers. Explore our product portfolio or share what you need.</p>
+            <div class="portfolio-actions">
+              <a href="#export-inquiry" class="bg" data-set-need="export"><span data-t="navExportInquiry">Send an Export Inquiry</span></a>
+              <a href="#export-products" class="bo-d"><span data-t="exportPortfolio">Indonesian Product Portfolio</span></a>
+            </div>
           </div>
+          <img class="ex-cover" src="../assets/business-export.webp" width="1020" height="770" alt="" fetchpriority="high">
         </div>
-        <div class="trade-side export" id="export-buyers">
+        <aside class="ex-buyers" id="export-buyers">
           <h2 data-t="navBuyers">International Buyers</h2>
           <ul class="trade-buyers">
             <li data-t="buyerImporters">Importers</li>
@@ -88,47 +91,50 @@
             <li data-t="buyerIndustry">Industrial buyers</li>
             <li data-t="buyerTrade">Trading companies</li>
           </ul>
-        </div>
+        </aside>
       </div>
-      <div class="trade-details">
-        <section id="export-capabilities" class="trade-detail-section">
-          <div class="eb" data-t="exportDevelopment">Export development · 2027</div>
-          <h2 data-t="exportCapabilities">Export Capabilities</h2>
-          <p data-t="exportDevelopmentCopy">Our export services are being developed for international buyers. Capabilities depend on supplier validation, operational readiness, and applicable requirements.</p>
-          <ul class="trade-capabilities">
-            <li><strong data-t="exportSourcing">Product sourcing in Indonesia</strong><p data-t="exportSourceCopy">Identify Indonesian products and suitable local suppliers.</p></li>
-            <li><strong data-t="exportSupplier">Supplier coordination</strong><p data-t="exportSupplierCopy">Coordinate buyer requirements with local supply partners.</p></li>
-            <li><strong data-t="exportQC">Quality management to spec</strong><p data-t="exportQualityCopy">Align product specifications and quality checks.</p></li>
-            <li><strong data-t="exportCoordination">Export coordination</strong><p data-t="exportShipmentCopy">Coordinate the documentation and shipment requirements.</p></li>
-</ul>
-        </section>
-        <section id="export-products" class="trade-detail-section">
-          <h2 data-t="exportPortfolio">Indonesian Product Portfolio</h2>
-          <p data-t="exportPortfolioCopy">We’re developing a portfolio of Indonesian products for international buyers. Pumice stone is our first pilot product.</p>
-          <article id="pumice-stone" class="trade-feature-card">
-            <div class="trade-feature-copy">
-              <div class="eb" data-t="pumicePilot">Pilot product · Natural minerals</div>
-              <h3 data-t="pumice">Indonesian Pumice Stone</h3>
-              <p data-t="pumiceIntro">Fasmart is developing pumice sourcing and export capabilities for international buyers. Share your intended use so we can review your requirements with suppliers.</p>
-              <p data-t="pumiceToConfirm">Grade, specifications, samples, minimum order, supply capacity, packaging, and shipment terms are confirmed with suppliers for each inquiry.</p>
-              <p data-t="pumiceBuyerInfo">Include the grade, size, quantity, packaging needs, and destination port in your inquiry.</p>
-              <a href="#contact" class="bg" data-set-need="export" data-inquiry-product="pumice"><span data-t="pumiceRFQ">Ask About Pumice Stone</span></a>
-            </div>
-            <figure>
-              <img src="../assets/image-bcf84cccd72a21a6.webp" width="730" height="730" alt="A close-up of porous pumice stones for reference" data-t-alt="pumiceAlt" loading="lazy">
-              <figcaption data-t="referencePhoto">Reference photo</figcaption>
-            </figure>
-          </article>
-        </section>
+    </section>
+    <section id="export-products" class="ex-band w" aria-labelledby="ex-products-title">
+      <header class="hm-section-head">
+        <h2 id="ex-products-title" data-t="exportPortfolio">Indonesian Product Portfolio</h2>
+        <p class="hm-section-head-aside tx" data-t="exportPortfolioCopy">We’re developing a portfolio of Indonesian products for international buyers. Pumice stone is our first pilot product.</p>
+      </header>
+      <article id="pumice-stone" class="ex-feature">
+        <div class="ex-feature-copy">
+          <div class="hm-tag" data-t="pumicePilot">Pilot product · Natural minerals</div>
+          <h3 data-t="pumice">Indonesian Pumice Stone</h3>
+          <p data-t="pumiceIntro">Fasmart is developing pumice sourcing and export capabilities for international buyers. Share your intended use so we can review your requirements with suppliers.</p>
+          <p data-t="pumiceToConfirm">Grade, specifications, samples, minimum order, supply capacity, packaging, and shipment terms are confirmed with suppliers for each inquiry.</p>
+          <p data-t="pumiceBuyerInfo">Include the grade, size, quantity, packaging needs, and destination port in your inquiry.</p>
+          <a href="#export-inquiry" class="bg" data-set-need="export" data-inquiry-product="pumice"><span data-t="pumiceRFQ">Ask About Pumice Stone</span></a>
+        </div>
+        <figure>
+          <img src="../assets/image-bcf84cccd72a21a6.webp" width="730" height="730" alt="A close-up of porous pumice stones for reference" data-t-alt="pumiceAlt" loading="lazy">
+          <figcaption data-t="referencePhoto">Reference photo</figcaption>
+        </figure>
+      </article>
+    </section>
+    <section id="export-capabilities" class="ex-band ex-capabilities" aria-labelledby="ex-capabilities-title">
+      <div class="w ex-service-layout">
+        <header>
+          <h2 id="ex-capabilities-title" data-t="exportCapabilities">Export Capabilities</h2>
+          <p class="tx" data-t="exportDevelopmentCopy">Our export services are being developed for international buyers. Capabilities depend on supplier validation, operational readiness, and applicable requirements.</p>
+        </header>
+        <ul class="ex-services">
+          <li class="hm-pillar-row"><strong data-t="exportSourcing">Product sourcing in Indonesia</strong><p data-t="exportSourceCopy">Identify Indonesian products and suitable local suppliers.</p></li>
+          <li class="hm-pillar-row"><strong data-t="exportSupplier">Supplier coordination</strong><p data-t="exportSupplierCopy">Coordinate buyer requirements with local supply partners.</p></li>
+          <li class="hm-pillar-row"><strong data-t="exportQC">Quality management to spec</strong><p data-t="exportQualityCopy">Align product specifications and quality checks.</p></li>
+          <li class="hm-pillar-row"><strong data-t="exportCoordination">Export coordination</strong><p data-t="exportShipmentCopy">Coordinate the documentation and shipment requirements.</p></li>
+        </ul>
       </div>
     </section>
 
   <!-- ================= CONTACT: quick form + full form ================= -->
-  <section id="contact" class="w sec-pad contact-section">
+  <section id="contact" class="w ex-band contact-section">
     <div class="contact-grid">
       <div class="contact-aside">
         <div>
-          <div class="eb"><span data-t="contactUs">Contact Us</span></div>
+          <div class="hm-tag"><span data-t="contactUs">Contact Us</span></div>
           <h2 class="h2x contact-heading"><span data-t="contactHeading">Let's talk about your trade.</span></h2>
           <p class="tx contact-intro"><span data-t="contactIntro">Free consultation. We'll route your message to the right team.</span></p>
         </div>
@@ -139,22 +145,22 @@
           <h3 class="quick-heading"><span data-t="quickHeading">In a hurry? Leave your number.</span></h3>
           <p class="quick-copy"><span data-t="quickCopy">We'll reach out on WhatsApp within business hours.</span></p>
           <div id="quick-done" hidden><div class="quick-done-box"><span data-t="quickDone">✓ Thanks! Our team will contact you shortly.</span></div></div>
-          <form id="quick-form" onsubmit="return false"><div class="quick-row">
+          <form id="quick-form"><div class="quick-row">
               <label for="q-wa" class="sr-only"><span data-t="whatsappNumber">WhatsApp number</span></label>
-              <input id="q-wa" class="qin" type="tel" placeholder="WhatsApp number" data-t-placeholder="whatsappNumber">
+              <input id="q-wa" required minlength="6" autocomplete="tel" class="qin" type="tel" placeholder="WhatsApp number" data-t-placeholder="whatsappNumber">
               <button type="submit" id="quick-btn" class="quick-submit"><span data-t="callBack">Call Me Back</span></button>
             </div></form>
         </div>
 
         <div class="contact-channels">
           <div class="contact-channel"><span class="contact-channel-badge contact-channel-badge--sm">WA</span><span><span class="contact-channel-label">WhatsApp</span><a href="https://wa.me/6285810457888?text=Hello%20Fasmart%2C%20I%20would%20like%20a%20consultation." target="_blank" class="contact-channel-link">+62 858-1045-7888</a></span></div>
-          <div class="contact-channel"><span class="contact-channel-badge">@</span><span><span class="contact-channel-label"><span data-t="email">Email</span></span><span class="contact-channel-value">hello@fasmart.id</span></span></div>
+          <div class="contact-channel"><span class="contact-channel-badge">@</span><span><span class="contact-channel-label"><span data-t="email">Email</span></span><a class="contact-channel-link" href="mailto:hello@fasmart.id">hello@fasmart.id</a></span></div>
         </div>
       </div>
 
       <!-- Full form -->
-      <div class="contact-form-card">
-        <h3 class="contact-form-heading"><span data-t="sendHeading">Send us a message</span></h3>
+      <form id="export-inquiry" class="contact-form-card" aria-labelledby="ex-inquiry-title">
+        <h3 id="ex-inquiry-title" class="contact-form-heading"><span data-t="sendHeading">Send us a message</span></h3>
         <div class="fld">
           <span class="fld-label"><span data-t="interest">I'm interested in</span></span>
           <div id="f-need" class="quick-row">
@@ -164,18 +170,18 @@
           </div>
         </div>
         <div class="contact-fields-grid">
-          <div class="fld"><label for="f-name"><span data-t="fullName">Full name</span></label><input id="f-name" type="text" placeholder="Your name" data-t-placeholder="yourName"></div>
+          <div class="fld"><label for="f-name"><span data-t="fullName">Full name</span></label><input id="f-name" required autocomplete="name" type="text" placeholder="Your name" data-t-placeholder="yourName"></div>
           <div class="fld"><label for="f-co"><span data-t="company">Company</span> <span class="slate contact-optional"><span data-t="optional">(optional)</span></span></label><input id="f-co" type="text" placeholder="Company name" data-t-placeholder="companyName"></div>
-          <div class="fld"><label for="f-mail"><span data-t="email">Email</span></label><input id="f-mail" type="email" placeholder="name@company.com"></div>
+          <div class="fld"><label for="f-mail"><span data-t="email">Email</span></label><input id="f-mail" required autocomplete="email" type="email" placeholder="name@company.com"></div>
           <div class="fld"><label for="f-wa"><span data-t="whatsappPhone">WhatsApp / phone</span></label><input id="f-wa" type="tel" placeholder="+62 8xx xxxx xxxx"></div>
         </div>
-        <div class="fld"><label for="f-msg"><span data-t="message">Message</span></label><textarea id="f-msg" rows="4" placeholder="Product, specification, quantity, and destination port" class="contact-textarea"></textarea></div>
+        <div class="fld"><label for="f-msg"><span data-t="message">Message</span></label><textarea id="f-msg" required rows="4" placeholder="Product, specification, quantity, and destination port" class="contact-textarea"></textarea></div>
         <div class="contact-actions">
-          <a class="bg" href="#contact"><span data-t="sendMessage">Send Message</span></a>
-          <a class="bo" href="https://wa.me/6285810457888?text=Hello%20Fasmart%2C%20I%20would%20like%20a%20consultation." target="_blank"><span data-t="whatsappChat">Chat on WhatsApp</span></a>
+          <button class="bg" type="submit"><span data-t="sendMessage">Send Message</span></button>
+          <button class="bo" type="submit" formnovalidate data-whatsapp="https://wa.me/6285810457888"><span data-t="whatsappChat">Chat on WhatsApp</span></button>
         </div>
         <p class="slate contact-privacy"><span data-t="privacyLead">By sending, you agree to our</span> <a href="#contact"><span data-t="privacy">Privacy Policy</span></a>.</p>
-      </div>
+      </form>
     </div>
   </section>
 
