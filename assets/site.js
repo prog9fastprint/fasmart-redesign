@@ -242,17 +242,27 @@
     document.getElementById('quick-done').hidden = false;
   });
 
-  const filters = [...document.querySelectorAll('[data-portfolio-filter]')];
-  const cards = [...document.querySelectorAll('[data-portfolio-product]')];
-  filters.forEach(function (button) {
-    button.addEventListener('click', function () {
-      const category = button.dataset.portfolioFilter;
-      setActive(filters, 'portfolioFilter', category);
-      cards.forEach(function (card) {
-        card.hidden = category !== 'portfolioAll' && card.dataset.portfolioProduct !== category;
+  const portfolioToolbar = document.querySelector('.portfolio-toolbar');
+  if (portfolioToolbar) {
+    const filters = [...portfolioToolbar.querySelectorAll('[data-portfolio-filter]')];
+    const products = [...document.querySelectorAll('[data-portfolio-product]')];
+    const count = document.getElementById('portfolio-result-count');
+    count.textContent = products.length;
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const category = button.dataset.portfolioFilter;
+        setActive(filters, 'portfolioFilter', category);
+        let visible = 0;
+        products.forEach(function (product) {
+          const matches = category === 'portfolioAll' || product.dataset.portfolioProduct === category;
+          product.hidden = !matches;
+          if (matches) visible++;
+        });
+        count.textContent = visible;
       });
     });
-  });
+    portfolioToolbar.hidden = false;
+  }
   function importDraftBody(fields) {
     return fields.map(function ([key, id]) {
       const value = document.getElementById(id)?.value.trim();
