@@ -50,7 +50,7 @@
           </div>
         </details>
         <a class="site-nav-label" href="../export/index.html" data-page-href="../export/index.html"><span data-t="navExport">Export</span></a>
-        <a href="#contact"><span data-t="navContact">Contact</span></a>
+        <a class="bg site-nav-mobile-cta" href="#contact"><span data-t="navTouch">Contact Us</span><svg class="site-cta-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
       </nav>
       <div class="site-header-actions">
         <div class="site-language" role="group" aria-label="Language" data-t-label="languageSelector">
@@ -58,162 +58,318 @@
           <button type="button" lang="id" data-language="id" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button>
           <button type="button" lang="zh-Hans" data-language="zh" aria-label="简体中文" aria-pressed="false">中文</button>
         </div>
-        <a class="bg site-contact-cta" href="#contact"><span data-t="navTouch">Get in Touch</span></a>
-        <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span data-t="navMenu">Menu</span></button>
+        <a class="bg site-contact-cta" href="#contact"><span data-t="navTouch">Contact Us</span><svg class="site-cta-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+        <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="site-nav-toggle-icon" aria-hidden="true"><span></span><span></span></span><span data-t="navMenu">Menu</span></button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="w trade-page" id="panel-import" aria-labelledby="trade-title">
-      <nav class="trade-breadcrumb" aria-label="Breadcrumb" data-t-label="breadcrumbLabel">
-        <a href="../index.html" data-page-href="../index.html"><span data-t="navHome">Home</span></a>
-        <span aria-hidden="true">/</span>
-        <span data-t="fasmartImport">Fasmart Import</span>
-      </nav>
-      <div class="trade-hero-top import service-hero" id="service-hero">
-        <div class="service-hero-copy">
-          <h1 id="trade-title"><span data-t="serviceHeroLead">Import from China</span> <strong><span data-t="serviceHeroTail">to Indonesia</span></strong></h1>
-          <p data-t="serviceHeroCopy">Fasmart handles the language barrier and manages everything from supplier communication to delivery.</p>
-          <div class="trade-actions">
-            <a href="#contact" class="bg" data-set-need="import"><span data-t="navImportQuote">Request an Import Quote</span></a>
-            <a href="#import-shipping" class="bo-d"><span data-t="serviceShipping">Shipping Options</span></a>
-          </div>
+    <!-- ================= HERO: Editorial Industrial Import Split ================= -->
+    <section class="imp-hero" id="panel-import" aria-labelledby="trade-title">
+      <div class="w imp-hero-shell">
+        <div class="imp-hero-bar">
+          <nav class="trade-breadcrumb imp-breadcrumb" aria-label="Breadcrumb" data-t-label="breadcrumbLabel">
+            <a href="../index.html" data-page-href="../index.html"><span data-t="navHome">Home</span></a>
+            <span aria-hidden="true">/</span>
+            <span data-t="fasmartImport">Fasmart Import</span>
+          </nav>
+          <span class="imp-route-code" aria-hidden="true">CN · GZ → ID · 6 HUBS</span>
         </div>
-        <picture class="service-hero-image">
-          <source media="(max-width: 760px)" srcset="../assets/import-container-terminal-mobile.webp" width="780" height="730">
-          <img src="../assets/import-container-terminal.webp" width="1600" height="1067" alt="" fetchpriority="high">
-        </picture>
+
+        <div class="imp-hero-stage" id="service-hero">
+          <div class="imp-hero-copy">
+            <h1 id="trade-title" class="imp-hero-title"><span data-t="serviceHeroLead">Import from China</span> <strong class="imp-hero-accent"><span data-t="serviceHeroTail">to Indonesia</span></strong></h1>
+            <div class="imp-hero-meta">
+              <p class="imp-hero-intro" data-t="serviceHeroCopy">Fasmart handles the language barrier and manages everything from supplier communication to delivery.</p>
+              <div class="trade-actions imp-hero-actions">
+                <a href="#contact" class="bg" data-set-need="import"><span data-t="navImportQuote">Request an Import Quote</span><svg class="site-cta-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+                <a href="#import-shipping" class="bo-d"><span data-t="serviceShipping">Shipping Options</span></a>
+              </div>
+              <div class="hm-hero-corridor imp-corridor" aria-hidden="true">
+                <span>CN · GZ</span>
+                <span class="hm-hero-corridor-line"></span>
+                <span>ID · 6 HUBS</span>
+              </div>
+            </div>
+          </div>
+          <figure class="imp-hero-media">
+            <picture>
+              <source media="(max-width: 760px)" srcset="../assets/import-container-terminal-mobile.webp" width="780" height="730">
+              <img src="../assets/import-container-terminal.webp" width="1600" height="1067" alt="" fetchpriority="high">
+            </picture>
+          </figure>
+        </div>
       </div>
-      <section id="import-benefits" class="hl-section import-benefits" aria-label="What Fasmart handles" data-t-label="serviceBenefits">
-        <ul class="hl-grid" role="list">
-          <li class="hl-item">
-            <span class="hl-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M8 10.5h5"/></svg></span>
-            <div><h2 data-t="importSourcing">Supplier sourcing</h2><p data-t="benefitSourcingCopy">Compare suppliers before you buy.</p></div>
+    </section>
+
+    <!-- ================= CAPABILITY LEDGER: Flush 4-Column Warm Stone Band ================= -->
+    <section id="import-benefits" class="imp-ledger-band" aria-label="What Fasmart handles" data-t-label="serviceBenefits">
+      <div class="w">
+        <ul class="imp-ledger-grid" role="list">
+          <li class="imp-ledger-cell">
+            <div class="imp-ledger-top">
+              <span class="imp-ledger-index" aria-hidden="true">01</span>
+              <span class="imp-ledger-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M8 10.5h5"/></svg></span>
+            </div>
+            <div class="imp-ledger-copy"><h2 data-t="importSourcing">Supplier sourcing</h2><p data-t="benefitSourcingCopy">Compare suppliers before you buy.</p></div>
           </li>
-          <li class="hl-item">
-            <span class="hl-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zM9 12l2 2 4-4"/></svg></span>
-            <div><h2 data-t="importQC">Two-stage quality checks</h2><p data-t="benefitQCCopy">Goods are checked in Guangzhou and Indonesia.</p></div>
+          <li class="imp-ledger-cell">
+            <div class="imp-ledger-top">
+              <span class="imp-ledger-index" aria-hidden="true">02</span>
+              <span class="imp-ledger-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zM9 12l2 2 4-4"/></svg></span>
+            </div>
+            <div class="imp-ledger-copy"><h2 data-t="importQC">Two-stage quality checks</h2><p data-t="benefitQCCopy">Goods are checked in Guangzhou and Indonesia.</p></div>
           </li>
-          <li class="hl-item">
-            <span class="hl-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13v11H1zm13 4h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
-            <div><h2 data-t="importFreight">Sea or air freight</h2><p data-t="benefitFreightCopy">Choose sea LCL or air when you approve the quote.</p></div>
+          <li class="imp-ledger-cell">
+            <div class="imp-ledger-top">
+              <span class="imp-ledger-index" aria-hidden="true">03</span>
+              <span class="imp-ledger-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13v11H1zm13 4h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+            </div>
+            <div class="imp-ledger-copy"><h2 data-t="importFreight">Sea or air freight</h2><p data-t="benefitFreightCopy">Choose sea LCL or air when you approve the quote.</p></div>
           </li>
-          <li class="hl-item">
-            <span class="hl-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 8h8m-8 4h5"/></svg></span>
-            <div><h2 data-t="importWarranty">Warranty claim support</h2><p data-t="benefitWarrantyCopy">Get help coordinating a claim with the seller.</p></div>
+          <li class="imp-ledger-cell">
+            <div class="imp-ledger-top">
+              <span class="imp-ledger-index" aria-hidden="true">04</span>
+              <span class="imp-ledger-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 8h8m-8 4h5"/></svg></span>
+            </div>
+            <div class="imp-ledger-copy"><h2 data-t="importWarranty">Warranty claim support</h2><p data-t="benefitWarrantyCopy">Get help coordinating a claim with the seller.</p></div>
           </li>
         </ul>
-      </section>
-<div class="trade-details">
-        <section id="import-shipping" class="trade-detail-section service-shipping">
-          <h2 data-t="serviceShipping" id="shipping-title">Shipping Options</h2>
-          <p data-t="serviceShippingCopy">Choose sea or air freight based on your shipment size and delivery needs.</p>
-          <div class="service-shipping-panels">
-            <article id="shipping-sea" class="service-shipping-panel service-shipping-sea">
-                <div class="service-shipping-heading"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17 2 11l10-4 10 4-2 6M7 9V5h10v4m-5-4V2m0 5v9m-9 4 2 1 3-1 4 1 4-1 3 1 2-1"/></svg><h3 data-t="serviceSea">Sea Freight · LCL</h3><strong data-t="seaDays">30–40 days</strong></div>
-                <p data-t="serviceSeaCopy">Less than Container Load (LCL) lets you ship goods without booking a full container.</p>
-                <ul><li data-t="serviceSeaOne">Suitable for small to medium shipments</li><li data-t="serviceSeaTwo">Your goods share container space with other shipments</li></ul>
-              </article>
-            <article id="shipping-air" class="service-shipping-panel service-shipping-air">
-                <div class="service-shipping-heading"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5c2-2 4-1 3 1l-4 5 3 7-2 2-5-6-3 3 1 3-1 1-3-4-4-3 1-1 3 1 3-3-6-5 2-2 7 3z"/></svg><h3 data-t="serviceAir">Air Freight</h3><strong data-t="airDays">8–14 days</strong></div>
-                <p data-t="serviceAirCopy">Air freight is suitable for smaller, lighter, or time-sensitive orders.</p>
-                <ul><li data-t="serviceAirOne">Shorter transit time than sea freight</li><li data-t="serviceAirTwo">Pricing depends on the shipment’s weight and dimensions</li></ul>
-              </article>
+      </div>
+    </section>
+
+    <!-- ================= SHIPPING OPTIONS: Dual Freight Manifest Split ================= -->
+    <section id="import-shipping" class="imp-shipping-band" aria-labelledby="shipping-title">
+      <div class="w">
+        <div class="imp-section-head">
+          <div>
+            <p class="imp-tag" aria-hidden="true">CN · GZ → ID</p>
+            <h2 data-t="serviceShipping" id="shipping-title">Shipping Options</h2>
           </div>
-          <p data-t="serviceFreightNote" class="service-freight-note">Estimates start when goods arrive at our Guangzhou warehouse. We confirm the estimate in your quote.</p>
-        </section>
-        <section id="import-process" class="trade-detail-section">
+          <div class="imp-section-head-aside">
+            <p data-t="serviceShippingCopy">Choose sea or air freight based on your shipment size and delivery needs.</p>
+          </div>
+        </div>
+
+        <div class="imp-freight-deck">
+          <article id="shipping-sea" class="imp-freight-card imp-freight-sea">
+            <div class="imp-freight-meta">
+              <span class="imp-freight-code" aria-hidden="true">01 · LCL</span>
+              <span class="imp-freight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 17 2 11l10-4 10 4-2 6M7 9V5h10v4m-5-4V2m0 5v9m-9 4 2 1 3-1 4 1 4-1 3 1 2-1"/></svg></span>
+            </div>
+            <div class="imp-freight-head">
+              <h3 data-t="serviceSea">Sea Freight · LCL</h3>
+              <strong class="imp-freight-days" data-t="seaDays">30–40 days</strong>
+            </div>
+            <div class="imp-freight-body">
+              <p data-t="serviceSeaCopy">Less than Container Load (LCL) lets you ship goods without booking a full container.</p>
+              <ul class="imp-freight-list">
+                <li data-t="serviceSeaOne">Suitable for small to medium shipments</li>
+                <li data-t="serviceSeaTwo">Your goods share container space with other shipments</li>
+              </ul>
+            </div>
+          </article>
+
+          <article id="shipping-air" class="imp-freight-card imp-freight-air">
+            <div class="imp-freight-meta">
+              <span class="imp-freight-code" aria-hidden="true">02 · AIR</span>
+              <span class="imp-freight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M18 5c2-2 4-1 3 1l-4 5 3 7-2 2-5-6-3 3 1 3-1 1-3-4-4-3 1-1 3 1 3-3-6-5 2-2 7 3z"/></svg></span>
+            </div>
+            <div class="imp-freight-head">
+              <h3 data-t="serviceAir">Air Freight</h3>
+              <strong class="imp-freight-days" data-t="airDays">8–14 days</strong>
+            </div>
+            <div class="imp-freight-body">
+              <p data-t="serviceAirCopy">Air freight is suitable for smaller, lighter, or time-sensitive orders.</p>
+              <ul class="imp-freight-list">
+                <li data-t="serviceAirOne">Shorter transit time than sea freight</li>
+                <li data-t="serviceAirTwo">Pricing depends on the shipment’s weight and dimensions</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="imp-freight-note">
+          <span class="imp-freight-note-tag" aria-hidden="true">GZ · ID</span>
+          <p data-t="serviceFreightNote">Estimates start when goods arrive at our Guangzhou warehouse. We confirm the estimate in your quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS: Dark Obsidian 7-Step Freight Route Manifest ================= -->
+    <section id="import-process" class="imp-process-band" aria-labelledby="process-title">
+      <div class="w imp-process-layout">
+        <div class="imp-process-rail">
+          <p class="imp-tag imp-tag--dark" aria-hidden="true">01 — 07</p>
           <h2 id="process-title" data-t="importProcess">How Import Works</h2>
-          <ol class="service-route" role="list">
-            <li>
-              <div class="service-route-title"><span class="service-route-phase" data-t="importPhasePrepare">Preparation</span><strong data-t="importStep1">Share your requirements</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-2M8 12h8m-8 4h6"/></svg></span>
-              <p data-t="importStep1Copy">Send the product name, photo, specifications, or link.</p>
-            </li>
-            <li>
-              <div class="service-route-title"><strong data-t="importStep2">Sourcing &amp; quotation</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
-              <p data-t="importStep2Copy">We compare suppliers and prepare a quote based on your requirements.</p>
-            </li>
-            <li>
-              <div class="service-route-title"><strong data-t="importStep3">Approve, choose shipping &amp; purchase</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 4h2l2.4 10.1a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.6L21 8H6m4 3 2 2 4-4"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></span>
-              <p data-t="importStep3Copy">Once you approve the quote, choose sea LCL or air freight. We then arrange the purchase.</p>
-            </li>
-            <li>
-              <div class="service-route-title"><span class="service-route-phase" data-t="importPhaseGuangzhou">Guangzhou, China</span><strong data-t="importStep4">Quality check in China</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zm0 0 9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5"/></svg></span>
-              <p data-t="importStep4Copy">We check the goods when they arrive at our Guangzhou warehouse.</p>
-            </li>
-            <li>
-              <div class="service-route-title"><strong data-t="importStep5">Ship from Guangzhou</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 17 2 11l10-4 10 4-2 6M7 9V5h10v4m-5-4V2m0 5v9m-9 4 2 1 3-1 4 1 4-1 3 1 2-1"/></svg></span>
-              <p data-t="importStep5Copy">After the warehouse check, we ship the goods using the method you selected.</p>
-            </li>
-            <li>
-              <div class="service-route-title"><span class="service-route-phase" data-t="importPhaseIndonesia">Indonesia</span><strong data-t="importStep6">Quality check in Indonesia</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zM9 12l2 2 4-4"/></svg></span>
-              <p data-t="importStep6Copy">We check the goods again according to your service terms.</p>
-            </li>
-            <li>
-              <div class="service-route-title"><strong data-t="importStep7">Delivery</strong></div>
-              <span class="service-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 6h13v11H1zm13 4h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
-              <p data-t="importStep7Copy">We forward the goods to your delivery address.</p>
-            </li>
-          </ol>
-        </section>
-        <section id="contact" class="trade-detail-section service-contact">
-          <header class="service-contact-heading">
-            <h2 data-t="serviceContactHeading" class="h2x">Plan your import with Fasmart.</h2>
-            <p data-t="importContactCopy">Tell us what you want to import. Share a product link, quantity, and destination so we can review your request.</p>
-          </header>
-          <div class="service-contact-copy">
-            <form id="import-callback-form" class="service-callback">
-              <div data-t="quickRequest" class="service-callback-label">QUICK REQUEST</div>
-              <h3 data-t="serviceQuickTitle">Start with your WhatsApp number.</h3>
-              <p data-t="serviceQuickCopy">Open an email draft with your number so our team knows how to contact you.</p>
-              <div class="service-callback-fields">
-                <label for="q-wa" class="service-visually-hidden"><span data-t="whatsappNumber">WhatsApp number</span></label>
-                <input id="q-wa" class="qin" type="tel" autocomplete="tel" required maxlength="32" data-t-placeholder="whatsappNumber" placeholder="WhatsApp number">
-                <button type="submit"><span data-t="portfolioDraft">Open Email Draft</span></button>
-              </div>
-            </form>
-            <ul class="service-channels">
-              <li><a class="service-email" href="mailto:hello@fasmart.id"><span aria-hidden="true">@</span><div><small data-t="email">Email</small><strong>hello@fasmart.id</strong></div></a></li>
-              <li><a class="service-email" href="https://wa.me/6285810457888"><span aria-hidden="true">WA</span><div><small>WhatsApp</small><strong>+62 858-1045-7888</strong></div></a></li>
-            </ul>
-            <a href="portfolio/index.html" data-page-href="portfolio/index.html" class="bo"><span data-t="serviceViewPortfolio">View Import Portfolio</span></a>
+          <div class="hm-hero-corridor imp-process-corridor" aria-hidden="true">
+            <span>CN · GZ</span>
+            <span class="hm-hero-corridor-line"></span>
+            <span>ID · 6 HUBS</span>
           </div>
-          <form id="import-contact-form" class="service-contact-form">
-            <h3 data-t="sendHeading">Send us a message</h3>
-            <div class="service-form-fields">
+        </div>
+
+        <ol class="imp-route-ledger" role="list">
+          <li class="imp-route-row imp-route-row--phase">
+            <span class="imp-route-num" aria-hidden="true">01</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7a2 2 0 0 0-2-2h-2M8 12h8m-8 4h6"/></svg></span>
+            <div class="imp-route-body">
+              <span class="imp-route-phase" data-t="importPhasePrepare">Preparation</span>
+              <strong data-t="importStep1">Share your requirements</strong>
+              <p data-t="importStep1Copy">Send the product name, photo, specifications, or link.</p>
+            </div>
+          </li>
+          <li class="imp-route-row">
+            <span class="imp-route-num" aria-hidden="true">02</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+            <div class="imp-route-body">
+              <strong data-t="importStep2">Sourcing &amp; quotation</strong>
+              <p data-t="importStep2Copy">We compare suppliers and prepare a quote based on your requirements.</p>
+            </div>
+          </li>
+          <li class="imp-route-row">
+            <span class="imp-route-num" aria-hidden="true">03</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 4h2l2.4 10.1a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.6L21 8H6m4 3 2 2 4-4"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></span>
+            <div class="imp-route-body">
+              <strong data-t="importStep3">Approve, choose shipping &amp; purchase</strong>
+              <p data-t="importStep3Copy">Once you approve the quote, choose sea LCL or air freight. We then arrange the purchase.</p>
+            </div>
+          </li>
+          <li class="imp-route-row imp-route-row--phase">
+            <span class="imp-route-num" aria-hidden="true">04</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zm0 0 9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5"/></svg></span>
+            <div class="imp-route-body">
+              <span class="imp-route-phase" data-t="importPhaseGuangzhou">Guangzhou, China</span>
+              <strong data-t="importStep4">Quality check in China</strong>
+              <p data-t="importStep4Copy">We check the goods when they arrive at our Guangzhou warehouse.</p>
+            </div>
+          </li>
+          <li class="imp-route-row">
+            <span class="imp-route-num" aria-hidden="true">05</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 17 2 11l10-4 10 4-2 6M7 9V5h10v4m-5-4V2m0 5v9m-9 4 2 1 3-1 4 1 4-1 3 1 2-1"/></svg></span>
+            <div class="imp-route-body">
+              <strong data-t="importStep5">Ship from Guangzhou</strong>
+              <p data-t="importStep5Copy">After the warehouse check, we ship the goods using the method you selected.</p>
+            </div>
+          </li>
+          <li class="imp-route-row imp-route-row--phase">
+            <span class="imp-route-num" aria-hidden="true">06</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s7-3 7-9V6l-7-3-7 3v7c0 6 7 9 7 9zM9 12l2 2 4-4"/></svg></span>
+            <div class="imp-route-body">
+              <span class="imp-route-phase" data-t="importPhaseIndonesia">Indonesia</span>
+              <strong data-t="importStep6">Quality check in Indonesia</strong>
+              <p data-t="importStep6Copy">We check the goods again according to your service terms.</p>
+            </div>
+          </li>
+          <li class="imp-route-row">
+            <span class="imp-route-num" aria-hidden="true">07</span>
+            <span class="imp-route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 6h13v11H1zm13 4h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+            <div class="imp-route-body">
+              <strong data-t="importStep7">Delivery</strong>
+              <p data-t="importStep7Copy">We forward the goods to your delivery address.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT: Architectural Import Trade Desk ================= -->
+    <section id="contact" class="imp-contact-band" aria-labelledby="imp-contact-heading">
+      <div class="w">
+        <div class="imp-contact-head">
+          <div class="imp-contact-lead">
+            <p class="imp-tag" data-t="fasmartImport">Fasmart Import</p>
+            <h2 id="imp-contact-heading" data-t="serviceContactHeading">Plan your import with Fasmart.</h2>
+            <p class="tx imp-contact-intro" data-t="importContactCopy">Tell us what you want to import. Share a product link, quantity, and destination so we can review your request.</p>
+            <div class="imp-contact-portfolio">
+              <a href="portfolio/index.html" data-page-href="portfolio/index.html" class="bo"><span data-t="serviceViewPortfolio">View Import Portfolio</span><svg class="site-cta-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+            </div>
+          </div>
+
+          <div class="imp-contact-directory">
+            <a class="imp-channel-row" href="https://wa.me/6285810457888">
+              <span class="imp-channel-meta">
+                <span class="imp-channel-label">WhatsApp</span>
+                <span class="imp-channel-link">+62 858-1045-7888</span>
+              </span>
+              <span class="imp-channel-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="imp-channel-row" href="mailto:hello@fasmart.id">
+              <span class="imp-channel-meta">
+                <span class="imp-channel-label" data-t="email">Email</span>
+                <span class="imp-channel-link">hello@fasmart.id</span>
+              </span>
+              <span class="imp-channel-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="imp-contact-desk">
+          <form id="import-callback-form" class="imp-quick-panel">
+            <div class="imp-quick-top">
+              <div data-t="quickRequest" class="quick-kicker">QUICK REQUEST</div>
+              <h3 data-t="serviceQuickTitle" class="quick-heading">Start with your WhatsApp number.</h3>
+              <p data-t="serviceQuickCopy" class="quick-copy">Open an email draft with your number so our team knows how to contact you.</p>
+            </div>
+            <div class="imp-quick-bottom">
+              <label for="q-wa" class="service-visually-hidden"><span data-t="whatsappNumber">WhatsApp number</span></label>
+              <input id="q-wa" class="qin" type="tel" autocomplete="tel" required maxlength="32" data-t-placeholder="whatsappNumber" placeholder="WhatsApp number">
+              <button type="submit" class="quick-submit"><span data-t="portfolioDraft">Open Email Draft</span></button>
+            </div>
+          </form>
+
+          <form id="import-contact-form" class="imp-contact-form-panel">
+            <h3 data-t="sendHeading" class="contact-form-heading">Send us a message</h3>
+            <div class="imp-form-fields">
               <div class="fld"><label for="f-name"><span data-t="fullName">Full name</span></label><input id="f-name" autocomplete="name" required maxlength="100" data-t-placeholder="yourName" placeholder="Your name"></div>
-              <div class="fld"><label for="f-co"><span data-t="company">Company</span> <span data-t="optional">(optional)</span></label><input id="f-co" autocomplete="organization" maxlength="100" data-t-placeholder="companyName" placeholder="Company name"></div>
-              <div class="fld"><label for="f-mail"><span data-t="email">Email</span> <span data-t="optional">(optional)</span></label><input id="f-mail" type="email" autocomplete="email" maxlength="160" placeholder="name@company.com"></div>
-              <div class="fld"><label for="f-wa"><span data-t="whatsappPhone">WhatsApp / phone</span> <span data-t="optional">(optional)</span></label><input id="f-wa" type="tel" autocomplete="tel" maxlength="32" placeholder="+62 8xx xxxx xxxx"></div>
+              <div class="fld"><label for="f-co"><span data-t="company">Company</span> <span class="contact-optional" data-t="optional">(optional)</span></label><input id="f-co" autocomplete="organization" maxlength="100" data-t-placeholder="companyName" placeholder="Company name"></div>
+              <div class="fld"><label for="f-mail"><span data-t="email">Email</span> <span class="contact-optional" data-t="optional">(optional)</span></label><input id="f-mail" type="email" autocomplete="email" maxlength="160" placeholder="name@company.com"></div>
+              <div class="fld"><label for="f-wa"><span data-t="whatsappPhone">WhatsApp / phone</span> <span class="contact-optional" data-t="optional">(optional)</span></label><input id="f-wa" type="tel" autocomplete="tel" maxlength="32" placeholder="+62 8xx xxxx xxxx"></div>
             </div>
             <div class="fld"><label for="f-msg"><span data-t="message">Message</span></label><textarea id="f-msg" rows="4" required maxlength="1500"></textarea></div>
             <div class="service-form-actions">
-              <button class="bo" type="submit" name="channel" value="email"><span data-t="serviceSendEmail">Continue by email</span></button>
               <button class="bg" type="submit" name="channel" value="whatsapp" data-whatsapp="https://wa.me/6285810457888"><span data-t="serviceSendWhatsApp">Continue via WhatsApp</span></button>
+              <button class="bo" type="submit" name="channel" value="email"><span data-t="serviceSendEmail">Continue by email</span></button>
             </div>
-            <p data-t="serviceSendHelp">Review and send your message in your email app or WhatsApp.</p>
+            <p class="imp-form-help" data-t="serviceSendHelp">Review and send your message in your email app or WhatsApp.</p>
           </form>
-        </section>
-        <section id="import-faq" class="trade-detail-section">
-          <h2 data-t="importFaq">Import FAQ</h2>
-          <div class="trade-faqs">
-            <details><summary data-t="faq1">Can I import any product?</summary><p data-t="faq1Copy">Eligibility depends on the product, applicable regulations, and service terms. We check before providing a quote.</p></details>
-            <details><summary data-t="faq2">Do I need a product link?</summary><p data-t="faq2Copy">A name, photo, or specifications are enough to get started. A link can speed up the search.</p></details>
-            <details><summary data-t="faq3">How do I get an import quote?</summary><p data-t="faq3Copy">Share your requirements and quantity. We prepare a quote after confirming the product details.</p></details>
-            <details><summary data-t="faq4">How long does shipping take?</summary><p data-t="faq4Copy">Air freight is estimated at 8–14 days and sea freight at 30–40 days. The quote confirms when the estimate starts.</p></details>
-            <details><summary data-t="faq5">What if there is an issue with my order?</summary><p data-t="faq5Copy">We can help coordinate warranty requests with the seller. Coverage follows the seller’s terms.</p></details>
-</div>
-        </section>
-</div>
-</section>
+        </div>
+      </div>
+    </section>
 
+    <!-- ================= FAQ: Warm Stone Editorial Accordion ================= -->
+    <section id="import-faq" class="imp-faq-band" aria-labelledby="imp-faq-heading">
+      <div class="w imp-faq-layout">
+        <div class="imp-faq-rail">
+          <p class="imp-tag" aria-hidden="true">01 — 05</p>
+          <h2 id="imp-faq-heading" data-t="importFaq">Import FAQ</h2>
+        </div>
+
+        <div class="imp-faq-list">
+          <details>
+            <summary><span class="imp-faq-q" data-t="faq1">Can I import any product?</span></summary>
+            <p data-t="faq1Copy">Eligibility depends on the product, applicable regulations, and service terms. We check before providing a quote.</p>
+          </details>
+          <details>
+            <summary><span class="imp-faq-q" data-t="faq2">Do I need a product link?</span></summary>
+            <p data-t="faq2Copy">A name, photo, or specifications are enough to get started. A link can speed up the search.</p>
+          </details>
+          <details>
+            <summary><span class="imp-faq-q" data-t="faq3">How do I get an import quote?</span></summary>
+            <p data-t="faq3Copy">Share your requirements and quantity. We prepare a quote after confirming the product details.</p>
+          </details>
+          <details>
+            <summary><span class="imp-faq-q" data-t="faq4">How long does shipping take?</span></summary>
+            <p data-t="faq4Copy">Air freight is estimated at 8–14 days and sea freight at 30–40 days. The quote confirms when the estimate starts.</p>
+          </details>
+          <details>
+            <summary><span class="imp-faq-q" data-t="faq5">What if there is an issue with my order?</span></summary>
+            <p data-t="faq5Copy">We can help coordinate warranty requests with the seller. Coverage follows the seller’s terms.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="ft">
     <div class="w">
@@ -253,5 +409,6 @@
   </footer>
 </div>
 <script src="../assets/site.js" defer></script>
+<script type="module" src="../assets/motion-init.js"></script>
 </body>
 </html>

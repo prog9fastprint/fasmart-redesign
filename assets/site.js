@@ -29,6 +29,7 @@
     export: { label: 'exportQuestion', placeholder: 'exportPlaceholder', cta: 'navExportInquiry' }
   };
   const NEED = { import: 'needImport', hologram: 'needHologram', export: 'needExport' };
+  const siteHeader = document.querySelector('.site-header');
   const header = document.querySelector('.site-header-inner');
   const nav = document.getElementById('site-nav');
   const navToggle = document.querySelector('.site-nav-toggle');
@@ -161,8 +162,22 @@
       }
     });
   });
+  function syncHeaderScroll() {
+    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  const desktopNavMedia = window.matchMedia('(min-width: 1041px)');
+  desktopNavMedia.addEventListener?.('change', function (event) {
+    if (event.matches) showMobileNav(false);
+  });
+
   document.addEventListener('click', function (event) {
-    if (!header.contains(event.target)) showMobileNav(false);
+    if (!header.contains(event.target)) {
+      showMobileNav(false);
+    } else if (!event.target.closest('.site-menu')) {
+      closeTradeMenus();
+    }
   });
   header.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;

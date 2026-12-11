@@ -57,8 +57,8 @@ This document defines the visual language established in the Fasmart homepage re
 
 ## 4. Radius & Elevation
 
-- **Structural Containers (`border-radius: 0`):** `.hm-dispatch`, `.hm-dossier`, `.hm-schematic`, `.hm-contact-desk`, `.hm-quick-panel`, `.hm-contact-form-panel`. Framed by `1px solid` borders instead of drop shadows.
-- **Interactive Controls (`border-radius: 4px`):** `.bg`, `.bo`, `.hin`, `.qin`, `.fld input/textarea`, `.need-chip`, `.hm-ledger-icon`, `.hm-pillar-icon`, `.hm-channel-arrow`, `.site-language`, `.site-nav-toggle`.
+- **Structural Containers (`border-radius: 0`):** `.site-submenu`, `.hm-dispatch`, `.hm-dossier`, `.hm-schematic`, `.hm-contact-desk`, `.hm-quick-panel`, `.hm-contact-form-panel`. Framed by `1px solid` borders instead of drop shadows.
+- **Interactive Controls (`border-radius: 4px`):** `.bg`, `.bo`, `.hin`, `.qin`, `.fld input/textarea`, `.need-chip`, `.hm-ledger-icon`, `.hm-pillar-icon`, `.hm-channel-arrow`, `.site-language`, `.site-contact-cta`, `.site-nav-toggle`.
 
 ---
 
@@ -66,6 +66,7 @@ This document defines the visual language established in the Fasmart homepage re
 
 | Pattern | Classes | Structure |
 |---|---|---|
+| **Global Header Rail** | `.site-header`, `.site-nav`, `.site-submenu`, `.site-language` | Sticky `68px` obsidian rail (`is-scrolled` deepened surface), `1px`-partitioned center nav compartments with `2px` `#F1C243` top active rail, `radius: 0` manifest dropdown (`01–02`), quiet `#141412` locale switcher with gold bottom indicator, and single Signal Gold CTA (`↗`) + full-bleed mobile manifest drawer |
 | **Section Tag** | `.hm-tag` / `.hm-tag--dark` | Uppercase `0.78rem` label with `1.5rem × 2px` `#F1C243` bar (`::before`) |
 | **Asymmetric Masthead** | `.hm-section-head` | `1.35fr / 0.65fr` header with bottom `1px solid #171717` rule and vertical aside divider |
 | **Docked Dispatch Bar** | `.hm-dispatch`, `.hm-dispatch-tabs` | Integrated `0.38fr / 0.62fr` channel switcher + inline quote input at the bottom of the hero |
