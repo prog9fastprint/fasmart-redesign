@@ -1,158 +1,164 @@
-import { animate, inView, scroll, stagger, hover, press } from "https://cdn.jsdelivr.net/npm/motion@12/+esm";
+import { animate, scroll, hover, press } from "https://cdn.jsdelivr.net/npm/motion@12/+esm";
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const prefersReducedMotion = reducedMotionQuery.matches;
+const easeOutExpo = [0.16, 1, 0.3, 1];
 
-if (!prefersReducedMotion) {
-  const easeOutExpo = [0.22, 1, 0.36, 1];
+// 1. Sticky header scroll progress hairline (all modes — purely informational scroll position)
+const header = document.querySelector("header");
+if (header) {
+  const progressBar = document.createElement("div");
+  progressBar.setAttribute("aria-hidden", "true");
+  Object.assign(progressBar.style, {
+    position: "absolute",
+    left: "0",
+    bottom: "0",
+    height: "2px",
+    width: "100%",
+    background: "#F1C243",
+    transformOrigin: "left center",
+    transform: "scaleX(0)",
+    pointerEvents: "none"
+  });
+  header.appendChild(progressBar);
+  scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: "linear" }));
+}
 
-  // 1. Scroll progress bar di tepi bawah sticky header
-  const header = document.querySelector("header");
-  if (header) {
-    const progressBar = document.createElement("div");
-    progressBar.setAttribute("aria-hidden", "true");
-    Object.assign(progressBar.style, {
-      position: "absolute",
-      left: "0",
-      bottom: "0",
-      height: "2px",
-      width: "100%",
-      background: "#F1C243",
-      transformOrigin: "left center",
-      transform: "scaleX(0)",
-      pointerEvents: "none"
-    });
-    header.appendChild(progressBar);
-    scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: "linear" }));
-  }
-
-  // 2. Hero entrance (tidak menyembunyikan foto utama agar LCP tetap cepat)
-  const heroTargets = document.querySelectorAll(
-    ".hero-review-title, .hero-review-intro, .hero-review-inquiry"
-  );
-  if (heroTargets.length) {
-    animate(
-      heroTargets,
-      { opacity: [0, 1], y: [18, 0] },
-      { duration: 0.65, delay: stagger(0.09), ease: easeOutExpo }
+// 2. Viewport-gated corridor pulse (pauses automatically when offscreen)
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  const corridorTargets = document.querySelectorAll(".hm-hero-corridor, .hm-schematic");
+  if (corridorTargets.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.dataset.inView = String(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
     );
+    corridorTargets.forEach((el) => observer.observe(el));
   }
+}
 
-  const heroImg = document.querySelector(".hero-review-photo img");
-  if (heroImg) {
-    animate(heroImg, { scale: [1.04, 1] }, { duration: 0.9, ease: easeOutExpo });
-  }
+// 3. Shared-element sliding gold rail on Hero Dispatch Tabs + channel copy transition
+const dispatchTabsWrap = document.querySelector(".hm-dispatch-tabs");
+const heroTabs = [...document.querySelectorAll(".hero-tab")];
+const heroLabel = document.getElementById("hero-label");
+const heroCta = document.getElementById("hero-cta");
+let indicatorAnim = null;
 
-  // Subtle transition saat user berpindah tab Import / Export di hero
-  const heroLabel = document.getElementById("hero-label");
-  const heroCta = document.getElementById("hero-cta");
-  document.querySelectorAll(".hero-tab").forEach((tab) => {
+if (dispatchTabsWrap && heroTabs.length > 1) {
+  const indicator = document.createElement("span");
+  indicator.className = "hm-tab-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  dispatchTabsWrap.classList.add("has-indicator");
+  dispatchTabsWrap.appendChild(indicator);
+
+  const positionIndicator = (instant) => {
+    const activeTab = dispatchTabsWrap.querySelector(".hero-tab.is-active") || heroTabs[0];
+    if (!activeTab) return;
+    const x = activeTab.offsetLeft;
+    const width = activeTab.offsetWidth;
+    if (instant || prefersReducedMotion) {
+      indicatorAnim?.stop?.();
+      indicator.style.width = `${width}px`;
+      indicator.style.transform = `translateX(${x}px)`;
+      return;
+    }
+    indicatorAnim?.stop?.();
+    indicatorAnim = animate(
+      indicator,
+      { x, width },
+      { duration: 0.28, ease: easeOutExpo }
+    );
+  };
+
+  positionIndicator(true);
+  window.addEventListener("resize", () => positionIndicator(true), { passive: true });
+
+  heroTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
+      requestAnimationFrame(() => positionIndicator(false));
       if (heroLabel) {
-        animate(heroLabel, { opacity: [0.35, 1], y: [4, 0] }, { duration: 0.25, ease: easeOutExpo });
+        if (prefersReducedMotion) {
+          animate(heroLabel, { opacity: [0.45, 1] }, { duration: 0.15 });
+        } else {
+          animate(heroLabel, { opacity: [0.35, 1], y: [5, 0] }, { duration: 0.24, ease: easeOutExpo });
+        }
       }
-      if (heroCta) {
-        animate(heroCta, { scale: [0.97, 1] }, { duration: 0.22, ease: easeOutExpo });
+      if (heroCta && !prefersReducedMotion) {
+        animate(heroCta, { scale: [0.98, 1] }, { duration: 0.2, ease: easeOutExpo });
       }
     });
   });
+}
 
-  // Helper: scroll-triggered reveal untuk elemen tunggal
-  const revealOnScroll = (selector, options = {}) => {
-    const elements = document.querySelectorAll(selector);
-    if (!elements.length) return;
-
-    elements.forEach((el) => {
-      el.style.opacity = "0";
-    });
-
-    inView(
-      selector,
-      (element) => {
-        animate(
-          element,
-          { opacity: [0, 1], y: [options.y ?? 22, 0] },
-          { duration: options.duration ?? 0.6, delay: options.delay ?? 0, ease: easeOutExpo }
-        );
-      },
-      { margin: "0px 0px -60px 0px" }
+// 4. Scroll-linked spatial parallax + hover micro-interaction on Business Dossiers
+if (!prefersReducedMotion) {
+  document.querySelectorAll(".hm-dossier-media").forEach((media) => {
+    const img = media.querySelector("img");
+    if (!img) return;
+    scroll(
+      animate(img, { y: ["-4.5%", "4.5%"] }, { ease: "linear" }),
+      { target: media, offset: ["start end", "end start"] }
     );
-  };
+  });
 
-  // Helper: scroll-triggered stagger untuk grup kartu/item
-  const revealGroup = (containerSelector, itemSelector, staggerStep = 0.08) => {
-    const container = document.querySelector(containerSelector);
-    if (!container) return;
-    const items = container.querySelectorAll(itemSelector);
-    if (!items.length) return;
-
-    items.forEach((el) => {
-      el.style.opacity = "0";
-    });
-
-    inView(
-      container,
-      () => {
-        animate(
-          items,
-          { opacity: [0, 1], y: [20, 0] },
-          { duration: 0.55, delay: stagger(staggerStep), ease: easeOutExpo }
-        );
-      },
-      { margin: "0px 0px -60px 0px" }
-    );
-  };
-
-  // 3. Scroll reveal tiap section utama di homepage
-  revealGroup(".hl-grid", ".hl-item", 0.09);
-  revealOnScroll(".home-business-heading");
-  revealGroup(".home-business-grid", ".home-business-card", 0.12);
-  revealOnScroll(".why-heading");
-  revealOnScroll(".why-highlight");
-  revealGroup(".why-pillar-list", ".why-pillar", 0.08);
-  revealOnScroll(".partner-intro");
-  revealGroup("#partner-testimonials-track", ".partner-testimonial", 0.05);
-  revealGroup("#contact > div", ":scope > div", 0.12);
-
-  // 4. Micro-interaction hover pada kartu bisnis & item pilar
-  hover(".home-business-card", (card) => {
+  hover(".hm-dossier", (card) => {
     const arrow = card.querySelector(".home-business-arrow");
-    const img = card.querySelector("img");
-    if (arrow) animate(arrow, { x: 5 }, { duration: 0.25, ease: easeOutExpo });
-    if (img) animate(img, { scale: 1.03 }, { duration: 0.45, ease: easeOutExpo });
+    if (arrow) animate(arrow, { x: 6 }, { duration: 0.28, ease: easeOutExpo });
 
     return () => {
-      if (arrow) animate(arrow, { x: 0 }, { duration: 0.25, ease: easeOutExpo });
-      if (img) animate(img, { scale: 1 }, { duration: 0.45, ease: easeOutExpo });
+      if (arrow) animate(arrow, { x: 0 }, { duration: 0.24, ease: easeOutExpo });
     };
   });
+}
 
-  hover(".why-pillar", (item) => {
-    const icon = item.querySelector(".why-pillar-icon");
-    animate(item, { y: -2 }, { duration: 0.2, ease: easeOutExpo });
-    if (icon) animate(icon, { scale: 1.06 }, { duration: 0.25, ease: easeOutExpo });
-
-    return () => {
-      animate(item, { y: 0 }, { duration: 0.2, ease: easeOutExpo });
-      if (icon) animate(icon, { scale: 1 }, { duration: 0.25, ease: easeOutExpo });
-    };
+// 5. Directional Editorial Spotlight transition (click, Prev/Next, and keyboard arrows)
+const storiesTrack = document.getElementById("partner-testimonials-track");
+let storyAnim = null;
+if (storiesTrack) {
+  storiesTrack.addEventListener("fasmart:story-change", (event) => {
+    const activeSlide = storiesTrack.querySelector(".partner-testimonial.is-active");
+    if (!activeSlide) return;
+    const dir = event.detail?.direction ?? 1;
+    storyAnim?.stop?.();
+    if (prefersReducedMotion) {
+      storyAnim = animate(activeSlide, { opacity: [0.4, 1] }, { duration: 0.16 });
+    } else {
+      storyAnim = animate(
+        activeSlide,
+        {
+          opacity: [0.22, 1],
+          x: [dir * 20, 0],
+          filter: ["blur(3px)", "blur(0px)"]
+        },
+        { duration: 0.36, ease: easeOutExpo }
+      );
+    }
   });
+}
 
-  // 5. Tactile press feedback untuk tombol CTA, tab, dan chip
+// 6. Tactile press feedback + Quick Callback confirmation
+if (!prefersReducedMotion) {
   press(".bg, .bo, .hero-tab, .need-chip, #quick-btn, .partner-carousel-controls button", (el) => {
-    animate(el, { scale: 0.97 }, { duration: 0.1 });
+    animate(el, { scale: 0.98 }, { duration: 0.1 });
     return () => animate(el, { scale: 1 }, { duration: 0.2, ease: easeOutExpo });
   });
+}
 
-  // 6. Animasi konfirmasi saat Quick Request dikirim
-  const quickForm = document.getElementById("quick-form");
-  const quickDone = document.getElementById("quick-done");
-  if (quickForm && quickDone) {
-    quickForm.addEventListener("submit", () => {
-      requestAnimationFrame(() => {
-        if (!quickDone.hidden) {
-          animate(quickDone, { opacity: [0, 1], y: [10, 0] }, { duration: 0.35, ease: easeOutExpo });
+const quickForm = document.getElementById("quick-form");
+const quickDone = document.getElementById("quick-done");
+if (quickForm && quickDone) {
+  quickForm.addEventListener("submit", () => {
+    requestAnimationFrame(() => {
+      if (!quickDone.hidden) {
+        if (prefersReducedMotion) {
+          animate(quickDone, { opacity: [0, 1] }, { duration: 0.16 });
+        } else {
+          animate(quickDone, { opacity: [0, 1], y: [8, 0] }, { duration: 0.3, ease: easeOutExpo });
         }
-      });
+      }
     });
-  }
+  });
 }

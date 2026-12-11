@@ -44,6 +44,7 @@
   let heroLine = 'import';
   let need = page === 'export' ? 'export' : 'import';
   let suggestedInquiry = '';
+  let lastHeroInquiry = '';
 
   function getInitialLanguage() {
     const requested = new URLSearchParams(window.location.search).get('lang');
@@ -131,6 +132,7 @@
     setActive(languageButtons, 'language', locale);
     if (heroCta) showHeroInquiry(heroLine);
     showNeed(need);
+    syncPartnerIndexLabels();
   }
   function closeTradeMenus() {
     menus.forEach(function (menu) { menu.open = false; });
@@ -180,10 +182,21 @@
   heroButtons.forEach(function (button) {
     button.addEventListener('click', function () { showHeroInquiry(button.dataset.hero); });
   });
+  heroInput?.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    heroCta?.click();
+  });
   heroCta?.addEventListener('click', function () {
     showNeed(heroLine);
     const value = heroInput.value.trim();
-    if (value && !message.value) message.value = value;
+    if (value && (!message.value.trim() || message.value === lastHeroInquiry)) {
+      message.value = value;
+      lastHeroInquiry = value;
+    }
+    setTimeout(function () {
+      document.getElementById('f-name')?.focus({ preventScroll: true });
+    }, 150);
   });
   needButtons.forEach(function (button) {
     button.addEventListener('click', function () { showNeed(button.dataset.need); });
@@ -197,9 +210,20 @@
       }
     });
   });
+  const quickInput = document.getElementById('q-wa');
+  quickInput?.addEventListener('input', function () {
+    const done = document.getElementById('quick-done');
+    if (done) done.hidden = true;
+  });
   document.getElementById('quick-form')?.addEventListener('submit', function (event) {
     event.preventDefault();
-    document.getElementById('quick-form').hidden = true;
+    const input = document.getElementById('q-wa');
+    if (input && !input.reportValidity()) return;
+    const phone = input?.value.trim() || '';
+    const text = localized('quickRequest') + ': ' + phone;
+    const url = new URL('https://wa.me/6285810457888');
+    url.searchParams.set('text', text);
+    window.open(url.href, '_blank', 'noopener,noreferrer');
     document.getElementById('quick-done').hidden = false;
   });
 
@@ -242,26 +266,111 @@
     event.preventDefault();
     openImportDraft('serviceCallbackSubject', importDraftBody([['whatsappNumber', 'q-wa']]));
   });
+  const HOME_SUBJECT = { import: 'importChina', hologram: 'hologram', export: 'exportIndonesia' };
+  document.getElementById('home-contact-form')?.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const subject = HOME_SUBJECT[need] || 'contactUs';
+    const body = importDraftBody([['fullName', 'f-name'], ['company', 'f-co'], ['email', 'f-mail'], ['whatsappPhone', 'f-wa'], ['message', 'f-msg']]);
+    const whatsapp = event.submitter?.dataset.whatsapp;
+    if (whatsapp) {
+      const url = new URL(whatsapp);
+      const messageText = body ? localized(subject) + '\n\n' + body : localized(subject);
+      url.searchParams.set('text', messageText);
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    } else {
+      openImportDraft(subject, body);
+    }
+  });
   const testimonialTrack = document.getElementById('partner-testimonials-track');
+  const partnerIndexContainer = document.getElementById('partner-stories-index');
+  let syncPartnerIndexLabels = function () {};
   if (testimonialTrack) {
     const controls = document.querySelector('.partner-carousel-controls');
-    const next = controls.querySelector('[data-testimonial-next]');
-    function syncTestimonialControls() {
-      controls.hidden = testimonialTrack.scrollWidth - testimonialTrack.clientWidth <= 1;
-    }
-    next.addEventListener('click', function () {
-      const limit = testimonialTrack.scrollWidth - testimonialTrack.clientWidth;
-      if (limit <= 1) return;
-      if (testimonialTrack.scrollLeft >= limit - 1) {
-        testimonialTrack.scrollBy({ left: -testimonialTrack.scrollLeft });
-        return;
+    const prev = controls?.querySelector('[data-testimonial-prev]');
+    const next = controls?.querySelector('[data-testimonial-next]');
+    const counter = controls?.querySelector('.partner-counter');
+    const progressFill = controls?.querySelector('.partner-progress-fill');
+    const slides = [...testimonialTrack.querySelectorAll('.partner-testimonial')];
+    const total = slides.length;
+    const pad = function (value) { return String(value).padStart(2, '0'); };
+    let activeIndex = 0;
+    let indexButtons = [];
+
+    if (partnerIndexContainer && total > 0) {
+      document.body.classList.add('has-spotlight-stories');
+      partnerIndexContainer.innerHTML = '';
+      indexButtons = slides.map(function (slide, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hm-story-tab';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(idx === 0));
+        const num = document.createElement('span');
+        num.className = 'hm-story-tab-num';
+        num.textContent = pad(idx + 1);
+        const label = document.createElement('span');
+        label.className = 'hm-story-tab-role';
+        label.textContent = slide.querySelector('figcaption')?.textContent.trim() || '';
+        btn.append(num, label);
+        btn.addEventListener('click', function () {
+          setActiveStory(idx, true, idx >= activeIndex ? 1 : -1);
+        });
+        partnerIndexContainer.appendChild(btn);
+        return btn;
+      });
+
+      syncPartnerIndexLabels = function () {
+        slides.forEach(function (slide, idx) {
+          const roleEl = indexButtons[idx]?.querySelector('.hm-story-tab-role');
+          if (roleEl) roleEl.textContent = slide.querySelector('figcaption')?.textContent.trim() || '';
+        });
+      };
+
+      function setActiveStory(nextIdx, scrollTabIntoView, explicitDir) {
+        const previousIndex = activeIndex;
+        activeIndex = ((nextIdx % total) + total) % total;
+        const changed = previousIndex !== activeIndex;
+        const direction = explicitDir ?? (activeIndex >= previousIndex ? 1 : -1);
+        slides.forEach(function (slide, idx) {
+          const active = idx === activeIndex;
+          slide.classList.toggle('is-active', active);
+          slide.hidden = !active;
+        });
+        indexButtons.forEach(function (btn, idx) {
+          const active = idx === activeIndex;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        if (scrollTabIntoView && indexButtons[activeIndex]) {
+          indexButtons[activeIndex].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+        }
+        if (counter) counter.textContent = pad(activeIndex + 1) + ' / ' + pad(total);
+        if (progressFill) {
+          const scale = (activeIndex + 1) / total;
+          progressFill.style.transform = 'scaleX(' + scale.toFixed(4) + ')';
+        }
+        if (changed) {
+          testimonialTrack.dispatchEvent(new CustomEvent('fasmart:story-change', {
+            bubbles: true,
+            detail: { index: activeIndex, direction }
+          }));
+        }
       }
-      const [first, second] = testimonialTrack.children;
-      const step = second ? second.offsetLeft - first.offsetLeft : testimonialTrack.clientWidth;
-      testimonialTrack.scrollBy({ left: Math.min(step, limit - testimonialTrack.scrollLeft) });
-    });
-    window.addEventListener('resize', syncTestimonialControls);
-    syncTestimonialControls();
+
+      if (controls) controls.hidden = total <= 1;
+      prev?.addEventListener('click', function () { setActiveStory(activeIndex - 1, true, -1); });
+      next?.addEventListener('click', function () { setActiveStory(activeIndex + 1, true, 1); });
+      testimonialTrack.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          setActiveStory(activeIndex - 1, true, -1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          setActiveStory(activeIndex + 1, true, 1);
+        }
+      });
+      setActiveStory(0, false);
+    }
   }
   window.addEventListener('hashchange', followLegacyLink);
   showLanguage(locale);
