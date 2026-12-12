@@ -192,7 +192,6 @@
   background: linear-gradient(transparent, rgba(12,12,11,.76) 68%, rgba(12,12,11,.92));
 }
 .trade-hero-media figcaption .hm-tag.hm-tag--dark { margin: 0; }
-.trade-hero-media .hm-hero-corridor,
 .portfolio-caption { width: min(100%, 21rem); }
 .portfolio-caption {
   display: flex;
@@ -1646,9 +1645,8 @@ body[data-page="home"] .bo {
   color: #F1C243;
 }
 
-/* Import and home route indicator */
-body[data-page="home"] .hm-hero-corridor,
-body[data-page="import"] .hm-hero-corridor {
+/* Home route indicator */
+body[data-page="home"] .hm-hero-corridor {
   display: flex;
   align-items: center;
   gap: .85rem;
@@ -1656,8 +1654,7 @@ body[data-page="import"] .hm-hero-corridor {
   letter-spacing: .16em;
   color: #F1C243;
 }
-body[data-page="home"] .hm-hero-corridor-line,
-body[data-page="import"] .hm-hero-corridor-line {
+body[data-page="home"] .hm-hero-corridor-line {
   position: relative;
   flex: 1 1 auto;
   max-width: 11rem;
@@ -1665,8 +1662,7 @@ body[data-page="import"] .hm-hero-corridor-line {
   overflow: hidden;
   background: rgba(241, 194, 67, .24);
 }
-body[data-page="home"] .hm-hero-corridor-line::after,
-body[data-page="import"] .hm-hero-corridor-line::after {
+body[data-page="home"] .hm-hero-corridor-line::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -1676,8 +1672,7 @@ body[data-page="import"] .hm-hero-corridor-line::after {
   animation: hm-corridor-sweep 3.6s cubic-bezier(.4, 0, .2, 1) infinite;
   animation-play-state: paused;
 }
-body[data-page="home"] .hm-hero-corridor[data-in-view="true"] .hm-hero-corridor-line::after,
-body[data-page="import"] .hm-hero-corridor[data-in-view="true"] .hm-hero-corridor-line::after {
+body[data-page="home"] .hm-hero-corridor[data-in-view="true"] .hm-hero-corridor-line::after {
   animation-play-state: running;
 }
 @keyframes hm-corridor-sweep {
@@ -3174,11 +3169,6 @@ body[data-page="import"] .imp-process-rail h2 {
   color: #FFFDF7;
   text-wrap: balance;
 }
-body[data-page="import"] .imp-process-corridor {
-  width: min(100%, 24rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 253, 247, .14);
-}
 body[data-page="import"] .imp-route-ledger {
   --route-py: clamp(1.35rem, 2.4vw, 2rem);
   --route-icon: 2.75rem;
@@ -3872,7 +3862,6 @@ body[data-page="import"] .footer-bottom {
     transform: none;
   }
   body[data-page="home"] .hm-hero-corridor-line::after,
-  body[data-page="import"] .hm-hero-corridor-line::after,
   body[data-page="home"] .hm-schematic-bridge path:first-child,
   body[data-page="home"] .hm-schematic-bridge circle,
   body[data-page="home"] .hm-schematic .why-network-dot,
