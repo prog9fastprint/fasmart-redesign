@@ -3953,6 +3953,7 @@ body[data-page="import"] .footer-bottom {
 .portfolio-feature-media {
   margin: 0;
   background: #F4EFE2;
+  border-bottom: 1px solid var(--portfolio-rule);
 }
 .portfolio-feature-media img {
   display: block;
@@ -3961,11 +3962,9 @@ body[data-page="import"] .footer-bottom {
   object-fit: cover;
   object-position: center;
 }
-.portfolio-feature-media figcaption {
-  padding: .65rem var(--portfolio-inset);
-  border-block: 1px solid var(--portfolio-rule);
-  color: #5E6575;
-  font-size: .78rem;
+.portfolio-feature-media figcaption,
+[data-t="referencePhoto"] {
+  display: none;
 }
 .portfolio-feature-copy {
   display: grid;
