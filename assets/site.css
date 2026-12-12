@@ -3015,7 +3015,7 @@ body[data-page="import"] .imp-freight-card {
   flex-direction: column;
   gap: clamp(1.5rem, 2.6vw, 2.25rem);
   padding: clamp(1.85rem, 3.4vw, 3rem);
-  color: #FFFDF7;
+  color: #171717;
 }
 body[data-page="import"] .imp-freight-card::before {
   content: "";
@@ -3032,11 +3032,11 @@ body[data-page="import"] .imp-freight-card:hover::before {
   transform: scaleX(1);
 }
 body[data-page="import"] .imp-freight-sea {
-  background: #0F1A28;
+  background: #FFFFFF;
 }
 body[data-page="import"] .imp-freight-air {
-  background: #111110;
-  border-left: 1px solid rgba(255, 253, 247, .16);
+  background: #F4EFE2;
+  border-left: 1px solid #171717;
 }
 body[data-page="import"] .imp-freight-meta {
   display: flex;
@@ -3044,23 +3044,27 @@ body[data-page="import"] .imp-freight-meta {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 253, 247, .14);
+  border-bottom: 1px solid #D3CAB6;
 }
 body[data-page="import"] .imp-freight-code {
   font: 700 .76rem/1 ui-monospace, Menlo, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: .14em;
-  color: #F1C243;
+  color: #7A5C14;
 }
 body[data-page="import"] .imp-freight-icon {
   display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid rgba(241, 194, 67, .42);
+  border: 1px solid #171717;
   border-radius: 4px;
-  color: #F1C243;
-  background: rgba(241, 194, 67, .08);
+  color: #171717;
+  background: #FBE8A6;
+  transition: background-color .2s ease;
+}
+body[data-page="import"] .imp-freight-card:hover .imp-freight-icon {
+  background: #F1C243;
 }
 body[data-page="import"] .imp-freight-head {
   display: grid;
@@ -3070,7 +3074,7 @@ body[data-page="import"] .imp-freight-head h3 {
   font-size: clamp(1.3rem, 1.9vw, 1.7rem);
   font-weight: 700;
   line-height: 1.18;
-  color: #FFFDF7;
+  color: #171717;
 }
 body[data-page="import"] .imp-freight-days {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -3079,28 +3083,21 @@ body[data-page="import"] .imp-freight-days {
   line-height: 1.04;
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
-  color: #F1C243;
+  color: #171717;
 }
 body[data-page="import"] .imp-freight-body {
   display: grid;
   gap: 1.15rem;
   padding-top: 1.35rem;
-  border-top: 1px solid rgba(255, 253, 247, .14);
+  border-top: 1px solid #D3CAB6;
 }
 body[data-page="import"] .imp-freight-body p {
   margin: 0;
   font-size: 1rem;
   line-height: 1.62;
   max-width: 44ch;
+  color: #3F4555;
   text-wrap: pretty;
-}
-body[data-page="import"] .imp-freight-sea .imp-freight-body p,
-body[data-page="import"] .imp-freight-sea .imp-freight-list {
-  color: #D6DFEC;
-}
-body[data-page="import"] .imp-freight-air .imp-freight-body p,
-body[data-page="import"] .imp-freight-air .imp-freight-list {
-  color: #D8D3C9;
 }
 body[data-page="import"] .imp-freight-list {
   list-style: none;
@@ -3108,6 +3105,7 @@ body[data-page="import"] .imp-freight-list {
   padding: 0;
   display: grid;
   gap: .65rem;
+  color: #3F4555;
   font-size: .94rem;
   line-height: 1.5;
 }
@@ -3120,7 +3118,7 @@ body[data-page="import"] .imp-freight-list li {
 body[data-page="import"] .imp-freight-list li::before {
   content: "✓";
   font-weight: 800;
-  color: #F1C243;
+  color: #7A5C14;
 }
 body[data-page="import"] .imp-freight-note {
   display: flex;
@@ -3129,14 +3127,15 @@ body[data-page="import"] .imp-freight-note {
   padding: 1rem clamp(1.15rem, 2.4vw, 1.75rem);
   border: 1px solid #171717;
   border-top: 0;
-  background: #F4EFE2;
+  background: #FFFDF7;
 }
 body[data-page="import"] .imp-freight-note-tag {
   flex: 0 0 auto;
   padding: .35rem .6rem;
+  border: 1px solid #171717;
   border-radius: 4px;
-  background: #171717;
-  color: #F1C243;
+  background: #FBE8A6;
+  color: #171717;
   font: 700 .7rem/1 ui-monospace, Menlo, monospace;
   letter-spacing: .12em;
 }
@@ -3147,7 +3146,7 @@ body[data-page="import"] .imp-freight-note p {
   line-height: 1.55;
 }
 
-/* ---------- 4. PROCESS: Dark Obsidian 7-Step Freight Route Manifest ---------- */
+/* ---------- 4. PROCESS: Dark Obsidian 7-Step Alternating Center-Spine Timeline ---------- */
 body[data-page="import"] .imp-process-band {
   padding-block: clamp(4.25rem, 7.5vw, 7rem);
   background: #0C0C0B;
@@ -3156,16 +3155,17 @@ body[data-page="import"] .imp-process-band {
 }
 body[data-page="import"] .imp-process-layout {
   display: grid;
-  grid-template-columns: minmax(0, .38fr) minmax(0, .62fr);
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 4.5vw, 4rem);
   align-items: start;
 }
 body[data-page="import"] .imp-process-rail {
-  position: sticky;
-  top: 6rem;
   display: grid;
-  gap: 1.5rem;
-  max-width: 24rem;
+  gap: 1.25rem;
+  justify-items: center;
+  text-align: center;
+  max-width: 46rem;
+  margin-inline: auto;
 }
 body[data-page="import"] .imp-process-rail h2 {
   font-size: clamp(2.15rem, 3.6vw, 3.35rem);
@@ -3175,68 +3175,189 @@ body[data-page="import"] .imp-process-rail h2 {
   text-wrap: balance;
 }
 body[data-page="import"] .imp-process-corridor {
+  width: min(100%, 24rem);
   padding-top: 1.25rem;
   border-top: 1px solid rgba(255, 253, 247, .14);
 }
 body[data-page="import"] .imp-route-ledger {
-  margin: 0;
-  padding: 0;
+  --route-py: clamp(1.35rem, 2.4vw, 2rem);
+  --route-icon: 2.75rem;
+  position: relative;
+  margin: 0 auto;
+  padding: .75rem 0 0;
+  width: min(100%, 68rem);
   list-style: none;
-  border-top: 1px solid rgba(255, 253, 247, .2);
+}
+body[data-page="import"] .imp-route-ledger::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(241, 194, 67, .55),
+    rgba(255, 253, 247, .18) 10%,
+    rgba(255, 253, 247, .18) 90%,
+    rgba(255, 253, 247, .04)
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 body[data-page="import"] .imp-route-row {
   position: relative;
   display: grid;
-  grid-template-columns: 2.5rem 2.75rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 5vw, 5rem) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(1rem, 2.5vw, 2.25rem);
+  row-gap: .45rem;
   align-items: start;
-  gap: clamp(.9rem, 2vw, 1.5rem);
-  padding: clamp(1.35rem, 2.4vw, 1.95rem) 0;
-  border-bottom: 1px solid rgba(255, 253, 247, .12);
+  padding: var(--route-py) 0;
 }
-body[data-page="import"] .imp-route-row--phase:not(:first-child) {
-  border-top: 1px solid rgba(241, 194, 67, .35);
-}
-body[data-page="import"] .imp-route-row::after {
+body[data-page="import"] .imp-route-row::before {
   content: "";
   position: absolute;
-  inset: auto 0 -1px 0;
+  top: calc(var(--route-py) + var(--route-icon) / 2);
   height: 2px;
-  background: #F1C243;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+  width: clamp(.75rem, 2vw, 1.75rem);
+  transform: translateY(-50%);
+  background-size: 220% 100%;
+  transition: background-position .32s cubic-bezier(.16, 1, .3, 1), box-shadow .28s ease;
   pointer-events: none;
+  z-index: 1;
 }
-body[data-page="import"] .imp-route-row:hover::after {
-  transform: scaleX(1);
+body[data-page="import"] .imp-route-row:nth-child(odd)::before {
+  right: calc(50% + var(--route-icon) / 2);
+  background-image: linear-gradient(to left, #F1C243 0%, #F1C243 48%, rgba(255, 253, 247, .22) 52%, rgba(255, 253, 247, .22) 100%);
+  background-position: 0% 0;
+}
+body[data-page="import"] .imp-route-row:nth-child(even)::before {
+  left: calc(50% + var(--route-icon) / 2);
+  background-image: linear-gradient(to right, #F1C243 0%, #F1C243 48%, rgba(255, 253, 247, .22) 52%, rgba(255, 253, 247, .22) 100%);
+  background-position: 100% 0;
+}
+body[data-page="import"] .imp-route-row:nth-child(odd):hover::before {
+  background-position: 100% 0;
+  box-shadow: 0 0 10px rgba(241, 194, 67, .55);
+}
+body[data-page="import"] .imp-route-row:nth-child(even):hover::before {
+  background-position: 0% 0;
+  box-shadow: 0 0 10px rgba(241, 194, 67, .55);
+}
+body[data-page="import"] .imp-route-row:has(~ .imp-route-row:hover)::before {
+  background-image: none;
+  background-color: rgba(241, 194, 67, .55);
+}
+body[data-page="import"] .imp-route-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--route-py) + var(--route-icon) / 2);
+  bottom: calc(-1 * (var(--route-py) + var(--route-icon) / 2));
+  width: 2px;
+  background: linear-gradient(to bottom, #F1C243, #D99E16 55%, #F1C243);
+  box-shadow: 0 0 12px rgba(241, 194, 67, .55);
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  transition: transform .36s cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+body[data-page="import"] .imp-route-row:not(:last-child):has(~ .imp-route-row:hover)::after {
+  transform: translateX(-50%) scaleY(1);
 }
 body[data-page="import"] .imp-route-num {
-  padding-top: .55rem;
+  padding-top: .2rem;
   font: 700 .8rem/1 ui-monospace, Menlo, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: .12em;
   color: #F1C243;
 }
 body[data-page="import"] .imp-route-icon {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: center;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid rgba(255, 253, 247, .2);
+  width: var(--route-icon);
+  height: var(--route-icon);
+  border: 1px solid rgba(255, 253, 247, .22);
   border-radius: 4px;
-  background: #141412;
+  background: #0C0C0B;
+  box-shadow: 0 0 0 6px #0C0C0B;
   color: #D8D3C9;
-  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+  transition: border-color .22s ease, background-color .22s ease, color .22s ease, box-shadow .28s cubic-bezier(.16, 1, .3, 1);
+}
+body[data-page="import"] .imp-route-row--phase .imp-route-icon {
+  border-color: rgba(241, 194, 67, .55);
+  color: #F1C243;
+}
+body[data-page="import"] .imp-route-row:has(~ .imp-route-row:hover) .imp-route-icon {
+  border-color: #F1C243;
+  background: #1C1910;
+  color: #F1C243;
+  box-shadow: 0 0 0 6px #0C0C0B, 0 0 12px rgba(241, 194, 67, .25);
 }
 body[data-page="import"] .imp-route-row:hover .imp-route-icon {
   border-color: #F1C243;
-  background: #1C1B18;
-  color: #F1C243;
+  background: #F1C243;
+  color: #0C0C0B;
+  box-shadow: 0 0 0 5px #0C0C0B, 0 0 0 7px rgba(241, 194, 67, .55), 0 0 22px rgba(241, 194, 67, .42);
 }
 body[data-page="import"] .imp-route-body {
+  position: relative;
   display: grid;
   gap: .38rem;
   min-width: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 253, 247, .12);
+}
+body[data-page="import"] .imp-route-body::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: #F1C243;
+  transform: scaleX(0);
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+}
+body[data-page="import"] .imp-route-row:hover .imp-route-body::after {
+  transform: scaleX(1);
+}
+body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-num {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+}
+body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-body {
+  grid-column: 1;
+  grid-row: 2;
+  justify-items: end;
+  text-align: right;
+}
+body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-body::after {
+  transform-origin: right center;
+}
+body[data-page="import"] .imp-route-row:nth-child(even) .imp-route-num {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  text-align: left;
+}
+body[data-page="import"] .imp-route-row:nth-child(even) .imp-route-body {
+  grid-column: 3;
+  grid-row: 2;
+  justify-items: start;
+  text-align: left;
+}
+body[data-page="import"] .imp-route-row:nth-child(even) .imp-route-body::after {
+  transform-origin: left center;
 }
 body[data-page="import"] .imp-route-phase {
   display: inline-flex;
@@ -3247,6 +3368,9 @@ body[data-page="import"] .imp-route-phase {
   letter-spacing: .14em;
   text-transform: uppercase;
   color: #F1C243;
+}
+body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-phase {
+  flex-direction: row-reverse;
 }
 body[data-page="import"] .imp-route-phase::before {
   content: "";
@@ -3264,7 +3388,7 @@ body[data-page="import"] .imp-route-body strong {
 }
 body[data-page="import"] .imp-route-body p {
   margin: 0;
-  max-width: 54ch;
+  max-width: 44ch;
   color: #C4BFB6;
   font-size: .95rem;
   line-height: 1.6;
@@ -3599,12 +3723,10 @@ body[data-page="import"] .footer-bottom {
   body[data-page="import"] .imp-ledger-cell:nth-child(n+3) {
     border-top: 1px solid #D3CAB6;
   }
-  body[data-page="import"] .imp-process-layout,
   body[data-page="import"] .imp-faq-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
   }
-  body[data-page="import"] .imp-process-rail,
   body[data-page="import"] .imp-faq-rail {
     position: static;
     max-width: 36rem;
@@ -3627,7 +3749,7 @@ body[data-page="import"] .footer-bottom {
   }
   body[data-page="import"] .imp-freight-air {
     border-left: 0;
-    border-top: 1px solid rgba(255, 253, 247, .16);
+    border-top: 1px solid #171717;
   }
   body[data-page="import"] .imp-contact-head {
     gap: 1.75rem;
@@ -3635,6 +3757,54 @@ body[data-page="import"] .footer-bottom {
   body[data-page="import"] .imp-contact-form-panel {
     border-left: 0;
     border-top: 1px solid #171717;
+  }
+  body[data-page="import"] .imp-process-rail {
+    justify-items: start;
+    text-align: left;
+    margin-inline: 0;
+    max-width: 36rem;
+  }
+  body[data-page="import"] .imp-route-ledger {
+    --route-py: 1.25rem;
+  }
+  body[data-page="import"] .imp-route-ledger::before {
+    left: 1.375rem;
+    transform: none;
+  }
+  body[data-page="import"] .imp-route-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    padding: var(--route-py) 0;
+  }
+  body[data-page="import"] .imp-route-row::before {
+    display: none;
+  }
+  body[data-page="import"] .imp-route-row:not(:last-child)::after {
+    left: calc(var(--route-icon) / 2);
+  }
+  body[data-page="import"] .imp-route-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-num,
+  body[data-page="import"] .imp-route-row:nth-child(even) .imp-route-num {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+  }
+  body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-body,
+  body[data-page="import"] .imp-route-row:nth-child(even) .imp-route-body {
+    grid-column: 2;
+    grid-row: 2;
+    justify-items: start;
+    text-align: left;
+  }
+  body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-body::after {
+    transform-origin: left center;
+  }
+  body[data-page="import"] .imp-route-row:nth-child(odd) .imp-route-phase {
+    flex-direction: row;
   }
 }
 
@@ -3650,12 +3820,15 @@ body[data-page="import"] .footer-bottom {
   body[data-page="import"] .imp-ledger-cell + .imp-ledger-cell {
     border-top: 1px solid #D3CAB6;
   }
-  body[data-page="import"] .imp-route-row {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    gap: .5rem 1rem;
+  body[data-page="import"] .imp-route-ledger {
+    --route-icon: 2.35rem;
   }
-  body[data-page="import"] .imp-route-icon {
-    display: none;
+  body[data-page="import"] .imp-route-ledger::before {
+    left: 1.175rem;
+  }
+  body[data-page="import"] .imp-route-row {
+    grid-template-columns: var(--route-icon) minmax(0, 1fr);
+    column-gap: 1rem;
   }
   body[data-page="import"] .imp-freight-note {
     align-items: flex-start;
@@ -3717,7 +3890,10 @@ body[data-page="import"] .footer-bottom {
   }
   body[data-page="import"] .imp-ledger-cell::after,
   body[data-page="import"] .imp-freight-card::before,
+  body[data-page="import"] .imp-route-row::before,
   body[data-page="import"] .imp-route-row::after,
+  body[data-page="import"] .imp-route-icon,
+  body[data-page="import"] .imp-route-body::after,
   body[data-page="import"] .imp-faq-list summary::after {
     transition: none !important;
   }
@@ -3813,11 +3989,6 @@ body[data-page="import"] .footer-bottom {
   max-width: 46ch;
   margin: 0 0 .65rem;
 }
-.portfolio-feature + .portfolio-feature .portfolio-feature-copy {
-  background: #0F1A28;
-  color: #FFFDF7;
-}
-.portfolio-feature + .portfolio-feature :is(.hm-tag, .tx) { color: #D8D3C9; }
 
 .portfolio-catalog {
   border-block: 1px solid var(--portfolio-rule);
