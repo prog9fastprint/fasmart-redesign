@@ -259,18 +259,55 @@
         </div>
 
         <div class="imp-contact-desk">
-          <form id="import-callback-form" class="imp-quick-panel">
+          <div class="imp-quick-panel">
             <div class="imp-quick-top">
               <div data-t="quickRequest" class="quick-kicker">QUICK REQUEST</div>
               <h3 data-t="serviceQuickTitle" class="quick-heading">Start with your WhatsApp number.</h3>
               <p data-t="serviceQuickCopy" class="quick-copy">Open an email draft with your number so our team knows how to contact you.</p>
+              <form id="import-callback-form" class="hm-quick-form">
+                <div class="hm-quick-fields">
+                  <label for="q-wa" class="service-visually-hidden"><span data-t="whatsappNumber">WhatsApp number</span></label>
+                  <input id="q-wa" class="qin" type="tel" autocomplete="tel" required maxlength="32" data-t-placeholder="whatsappNumber" placeholder="WhatsApp number">
+                  <button type="submit" class="quick-submit"><span data-t="portfolioDraft">Open Email Draft</span></button>
+                </div>
+              </form>
             </div>
-            <div class="imp-quick-bottom">
-              <label for="q-wa" class="service-visually-hidden"><span data-t="whatsappNumber">WhatsApp number</span></label>
-              <input id="q-wa" class="qin" type="tel" autocomplete="tel" required maxlength="32" data-t-placeholder="whatsappNumber" placeholder="WhatsApp number">
-              <button type="submit" class="quick-submit"><span data-t="portfolioDraft">Open Email Draft</span></button>
+
+            <div class="hm-quick-next">
+              <div class="hm-quick-section-label">
+                <span data-t="quickNextTitle">WHAT HAPPENS NEXT</span>
+              </div>
+              <ul class="hm-quick-steps">
+                <li>
+                  <span class="hm-quick-step-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                  <span data-t="quickNextReply">Reply in 15–30 mins during business hours</span>
+                </li>
+                <li>
+                  <span class="hm-quick-step-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span data-t="quickNextSpecialist">Direct chat with a sourcing specialist</span>
+                </li>
+                <li>
+                  <span class="hm-quick-step-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <span data-t="quickNextNoSpam">No spam or automated broadcasts</span>
+                </li>
+              </ul>
             </div>
-          </form>
+
+            <dl class="hm-quick-meta">
+              <div class="hm-quick-meta-row">
+                <dt data-t="quickHoursLabel">Business hours</dt>
+                <dd data-t="quickHoursValue">Mon–Fri, 09:00–17:00 WIB</dd>
+              </div>
+              <div class="hm-quick-meta-row">
+                <dt data-t="quickHubsLabel">Hubs</dt>
+                <dd data-t="quickHubsValue">Guangzhou &amp; 6 Indonesia branches</dd>
+              </div>
+              <div class="hm-quick-meta-row">
+                <dt data-t="email">Email</dt>
+                <dd><a href="mailto:hello@fasmart.id">hello@fasmart.id</a></dd>
+              </div>
+            </dl>
+          </div>
 
           <form id="import-contact-form" class="imp-contact-form-panel">
             <h3 data-t="sendHeading" class="contact-form-heading">Send us a message</h3>

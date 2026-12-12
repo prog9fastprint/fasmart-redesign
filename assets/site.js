@@ -217,7 +217,7 @@
     const filters = [...portfolioToolbar.querySelectorAll('[data-portfolio-filter]')];
     const products = [...document.querySelectorAll('[data-portfolio-product]')];
     const count = document.getElementById('portfolio-result-count');
-    count.textContent = products.length;
+    if (count) count.textContent = products.length;
     filters.forEach(function (button) {
       button.addEventListener('click', function () {
         const category = button.dataset.portfolioFilter;
@@ -228,7 +228,7 @@
           product.hidden = !matches;
           if (matches) visible++;
         });
-        count.textContent = visible;
+        if (count) count.textContent = visible;
       });
     });
     portfolioToolbar.hidden = false;
@@ -285,6 +285,56 @@
       clone.setAttribute('aria-hidden', 'true');
       track.appendChild(clone);
     });
+  }
+  const routeLedger = document.querySelector('body[data-page="import"] .imp-route-ledger');
+  if (routeLedger) {
+    const routeRows = [...routeLedger.querySelectorAll('.imp-route-row')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let routeRaf = 0;
+
+    function updateRouteTimeline() {
+      routeRaf = 0;
+      if (!routeRows.length) return;
+      const vh = window.innerHeight || 800;
+      const triggerY = vh * 0.58;
+      const centers = routeRows.map(function (row) {
+        const icon = row.querySelector('.imp-route-icon') || row;
+        const rect = icon.getBoundingClientRect();
+        return rect.top + rect.height / 2;
+      });
+      const lastRect = routeRows[routeRows.length - 1].getBoundingClientRect();
+      const atBottom = lastRect.bottom <= vh * 0.92;
+
+      let activeIdx = -1;
+      for (let i = 0; i < centers.length; i += 1) {
+        if (centers[i] <= triggerY) activeIdx = i;
+      }
+      if (atBottom) activeIdx = routeRows.length - 1;
+
+      routeRows.forEach(function (row, idx) {
+        row.classList.toggle('is-active', idx === activeIdx);
+        row.classList.toggle('is-reached', idx < activeIdx);
+        if (idx < routeRows.length - 1) {
+          let progress = 0;
+          if (atBottom || idx < activeIdx) {
+            progress = 1;
+          } else if (idx === activeIdx) {
+            const span = centers[idx + 1] - centers[idx];
+            progress = span > 0 ? Math.max(0, Math.min(1, (triggerY - centers[idx]) / span)) : 1;
+          }
+          if (reducedMotion.matches) progress = idx < activeIdx ? 1 : 0;
+          row.style.setProperty('--seg-progress', progress.toFixed(4));
+        }
+      });
+    }
+
+    function scheduleRouteTimeline() {
+      if (!routeRaf) routeRaf = window.requestAnimationFrame(updateRouteTimeline);
+    }
+
+    window.addEventListener('scroll', scheduleRouteTimeline, { passive: true });
+    window.addEventListener('resize', scheduleRouteTimeline, { passive: true });
+    updateRouteTimeline();
   }
   window.addEventListener('hashchange', followLegacyLink);
   showLanguage(locale);
