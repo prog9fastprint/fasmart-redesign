@@ -26,7 +26,7 @@ if (header) {
 
 // 2. Viewport-gated corridor pulse (pauses automatically when offscreen)
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
-  const corridorTargets = document.querySelectorAll(".hm-hero-corridor, .hm-schematic");
+  const corridorTargets = document.querySelectorAll(".hm-hero-corridor, .hm-schematic, .hm-marquee-stage");
   if (corridorTargets.length) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -114,34 +114,9 @@ if (!prefersReducedMotion) {
   });
 }
 
-// 5. Directional Editorial Spotlight transition (click, Prev/Next, and keyboard arrows)
-const storiesTrack = document.getElementById("partner-testimonials-track");
-let storyAnim = null;
-if (storiesTrack) {
-  storiesTrack.addEventListener("fasmart:story-change", (event) => {
-    const activeSlide = storiesTrack.querySelector(".partner-testimonial.is-active");
-    if (!activeSlide) return;
-    const dir = event.detail?.direction ?? 1;
-    storyAnim?.stop?.();
-    if (prefersReducedMotion) {
-      storyAnim = animate(activeSlide, { opacity: [0.4, 1] }, { duration: 0.16 });
-    } else {
-      storyAnim = animate(
-        activeSlide,
-        {
-          opacity: [0.22, 1],
-          x: [dir * 20, 0],
-          filter: ["blur(3px)", "blur(0px)"]
-        },
-        { duration: 0.36, ease: easeOutExpo }
-      );
-    }
-  });
-}
-
-// 6. Tactile press feedback + Quick Callback confirmation
+// 5. Tactile press feedback + Quick Callback confirmation
 if (!prefersReducedMotion) {
-  press(".bg, .bo, .hero-tab, .need-chip, #quick-btn, .partner-carousel-controls button", (el) => {
+  press(".bg, .bo, .hero-tab, .need-chip, #quick-btn", (el) => {
     animate(el, { scale: 0.98 }, { duration: 0.1 });
     return () => animate(el, { scale: 1 }, { duration: 0.2, ease: easeOutExpo });
   });

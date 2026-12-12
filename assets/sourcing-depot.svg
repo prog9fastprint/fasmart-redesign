@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156">
+  <defs>
+    <linearGradient id="roof" x2=".25" y2="1">
+      <stop stop-color="#658199"/><stop offset="1" stop-color="#2a4056"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#89949a"/><stop offset=".35" stop-color="#c1cacc"/><stop offset="1" stop-color="#899ba6"/>
+    </linearGradient>
+    <pattern id="ribs" width="5" height="10" patternUnits="userSpaceOnUse">
+      <path stroke="#304155" stroke-opacity=".27" d="M1 0v10"/>
+      <path stroke="white" stroke-opacity=".38" d="M2 0v10"/>
+    </pattern>
+    <g id="crate">
+      <path fill="#ae6c2f" d="M0 0l14 4v14L0 14z"/>
+      <path fill="#e9ab51" d="M14 4l14-4v14l-14 4z"/>
+      <path fill="#ffda8e" d="M0 0l14-4 14 4-14 4z"/>
+      <path fill="#ffe9b3" d="M5-1.5l4-1L23 1v6l-4 1V3z"/>
+      <path fill="#704524" d="M2 9l6 2v3l-6-2z"/>
+    </g>
+    <g id="wheel">
+      <ellipse rx="8" ry="10" fill="#14202c"/>
+      <ellipse cx="3" rx="7" ry="10" fill="#253440"/>
+      <ellipse cx="3" rx="3.8" ry="5.4" fill="#aeb8b7"/>
+      <ellipse cx="3" rx="2" ry="3" fill="#35465a"/>
+    </g>
+  </defs>
+  <path fill="#2e3e4f" opacity=".12" d="M0 111l98 33 139-33-101-32z"/>
+  <path fill="#647480" d="M6 108l96 30 105-31v-6l-90-25L6 102z"/>
+  <g transform="matrix(1 .29 0 1 12 44)">
+    <path fill="url(#steel)" d="M0 0h90v62H0z"/>
+    <path fill="url(#ribs)" d="M0 0h90v62H0z"/>
+    <path fill="#24364b" d="M0 0h90v9H0zM0 54h90v8H0z"/>
+    <path fill="#e6a51e" d="M0 9h90v5H0z"/>
+    <path fill="#22364c" stroke="#e1e6e2" stroke-width="2" d="M7 21h74v13H7z"/>
+    <path stroke="#7794a6" stroke-width="4" d="M9 25h70"/>
+    <path stroke="#cbd3d3" stroke-width="2" d="M17 21v13m11-13v13m11-13v13m11-13v13m11-13v13m11-13v13"/>
+    <path stroke="#45576a" stroke-width="3" d="M2 14v42m42-42v42m43-42v42"/>
+  </g>
+  <path fill="#293e52" d="M61 6l51 8 94 27-52-6z"/>
+  <path stroke="#526c82" stroke-width="1.4" d="M78 10l45 7m-27-2 45 7m-26-1 45 7m-26-1 45 7"/>
+  <path fill="url(#roof)" d="M7 43 61 6l96 28-54 37z"/>
+  <path stroke="#a6bbc3" stroke-width="1.5" opacity=".65" d="M16 46 70 9M27 49 81 12M38 52 92 15M49 55 103 18M60 58 114 21M71 61 125 24M82 64 136 27M93 67 147 30"/>
+  <path fill="#d8e6e8" d="M35 41l24-16 9 2-24 17zm42 12 24-16 9 2-24 17z"/>
+  <g transform="matrix(1 -.29 0 1 102 70)">
+    <path fill="#edece0" d="M0 0 50-21 100 0v62H0z"/>
+    <path fill="url(#ribs)" opacity=".55" d="M0 0 50-21 100 0v62H0z"/>
+    <path fill="#394c5e" d="M0 54h100v8H0zM37-7h26v7H37z"/>
+    <path fill="#fac43d" d="M0 7h100v6H0z"/>
+    <path fill="#182536" d="M9 17h58v45H9zM76 26h16v33H76z"/>
+    <path fill="#5e7786" d="M78 29h12v10H78z"/>
+    <path fill="#8da2af" d="M12 20h52v9H12z"/>
+    <path stroke="#dce3de" d="M12 21h52m-52 4h52"/>
+    <path stroke="#f1ae1e" stroke-width="4" d="M8 63V40m60 0v23"/>
+    <path stroke="#27384b" stroke-width="5" fill="none" d="M-3 2 50-20 104 2"/>
+  </g>
+  <use href="#crate" x="117" y="109"/>
+  <use href="#crate" x="117" y="94"/>
+  <use href="#crate" x="69" y="125"/>
+  <use href="#crate" x="69" y="110"/>
+  <path fill="#273848" opacity=".24" d="M115 142l79-27 39 9-77 25z"/>
+  <!-- Forklift, lifting mast and pallet -->
+  <path fill="#233448" d="M165 138l-29-6v-3l24 3-5-49 5-1 6 48 8-2-6-49 5-1 6 55z"/>
+  <use href="#crate" x="130" y="114"/>
+  <path fill="#e49a16" d="M168 112l33-10 23 5 2 19-35 12-22-8z"/>
+  <path fill="#ffc332" d="M190 117l35-10v18l-35 12z"/>
+  <path fill="#364558" d="M181 115l-4-28 22-6 13 25-14 4-4-13-8 3 3 13z"/>
+  <path fill="#b8d3d6" d="M185 90l13-4 6 14-17 5z"/>
+  <path fill="#263447" d="M170 87l25-8 15 3-26 9zM214 115l11-3v5l-11 3z"/>
+  <use href="#wheel" x="185" y="135"/>
+  <use href="#wheel" transform="translate(216 126) scale(.8)"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156">
+  <defs>
+    <linearGradient id="front" x2=".2" y2="1">
+      <stop stop-color="#edb764"/><stop offset="1" stop-color="#c38441"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#b47235"/><stop offset="1" stop-color="#80502d"/>
+    </linearGradient>
+    <linearGradient id="clip" x2="0" y2="1">
+      <stop stop-color="#f0f3f1"/><stop offset=".54" stop-color="#a6b6bf"/><stop offset=".6" stop-color="#e7edef"/><stop offset="1" stop-color="#899aa8"/>
+    </linearGradient>
+    <g id="tick">
+      <rect x="0" y="0" width="11" height="11" fill="#ffce50"/>
+      <path d="M2 4l4 5L14-2" fill="none" stroke="#17374a" stroke-width="2.6"/>
+      <path d="M20 3h26" stroke="#3a5266" stroke-width="3"/>
+      <path d="M20 9h20" stroke="#b6c3c8" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="#304252" opacity=".15" d="M3 114l86 33 84-10 24 6 41-6-41-27-88-13z"/>
+  <path fill="#5e4636" opacity=".17" d="M5 105l84 39 68-21 27 18 37-2-54-48z"/>
+  <!-- Shipping carton and folded tape -->
+  <path fill="#ffda91" d="M8 36 97 9l82 28-89 29z"/>
+  <path fill="url(#front)" d="M8 36l82 30v75l-82-32z"/>
+  <path fill="url(#side)" d="M90 66l89-29v76l-89 28z"/>
+  <path fill="#ffeec5" d="M40 26 60 20l83 29-21 7z"/>
+  <path fill="#926331" d="M49 23l83 29 2-.6-83-29z"/>
+  <path fill="#d69f5b" d="M122 56l21-7v25l-7 1-5 4-4-1-5 2z"/>
+  <path fill="#ffce76" d="M8 36l82 30v3L8 39z"/>
+  <path fill="#9e6739" d="M8 104l82 32v5l-82-32z"/>
+  <g transform="matrix(1 .37 0 1 18 52)">
+    <rect width="52" height="31" fill="#fffdf4"/>
+    <path fill="#294155" d="M4 4h18v4H4zm0 7h26v2H4zm0 4h19v2H4zm32-11h12v12H36z"/>
+    <path stroke="#152a37" stroke-width="7" stroke-dasharray="1 2 3 1 1 2 2 1" d="M5 24h43"/>
+    <path stroke="#483823" stroke-width="2.4" fill="none" d="M2 56h17M6 52V40l-4 6m4-6 4 6m5 6V40l-4 6m4-6 4 6M27 40v7q6 6 12 0v-7M33 50v7m-5 0h10"/>
+  </g>
+  <path fill="#52351c" opacity=".28" d="M109 140l13-88 57 23v39z"/>
+  <!-- Inspection checklist -->
+  <g transform="matrix(1 -.1 -.16 1 131 47)">
+    <rect x="-3" y="2" width="78" height="99" rx="4" fill="#112235"/>
+    <rect width="78" height="99" rx="4" fill="#314962"/>
+    <path fill="#8798a1" d="M7 10h64v82H7z"/>
+    <path fill="#fdfbf3" d="M7 8h64v72l-10 10H7z"/>
+    <path fill="#d6dbdc" d="M61 90V80h10z"/>
+    <path fill="#20374a" d="M16 22h37v5H16z"/>
+    <path fill="url(#clip)" stroke="#6b7a83" d="M21 14V2h10c0-11 16-11 16 0h10v12z"/>
+    <circle cx="39" cy="1" r="3.3" fill="#304456"/>
+    <use href="#tick" x="16" y="35"/>
+    <use href="#tick" x="16" y="53"/>
+    <use href="#tick" x="16" y="71"/>
+  </g>
+  <g transform="translate(225 66) rotate(24)">
+    <path fill="#d69212" d="M-5 2H5v67l-5 14-5-14z"/>
+    <path fill="#ffcf43" d="M-5 6h6v63h-6z"/>
+    <path fill="#283d51" d="M-5 0H5v9H-5zM-2 77h4l-2 6z"/>
+    <path fill="#fee1a5" d="M-5 69H5l-3 8h-4z"/>
+    <path fill="#9aa8ad" d="M-5 9H5v5H-5z"/>
+  </g>
+</svg>

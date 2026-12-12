@@ -32,11 +32,7 @@
   <header class="site-header">
     <div class="w site-header-inner">
       <a class="site-brand" href="../../index.html#home" data-page-href="../../index.html#home">
-        <img src="../../assets/image-e78ea57a947d477b.png" alt="">
-        <span>
-          <img src="../../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart">
-          <span class="site-brand-tagline" lang="en">Connecting Global Markets</span>
-        </span>
+        <img src="../../assets/FASMART-light.png" alt="Fasmart — Connecting Global Markets">
       </a>
       <nav class="nv site-nav" id="site-nav" aria-label="Main navigation" data-t-label="mainNav">
         <a href="../../index.html" data-page-href="../../index.html"><span data-t="navHome">Home</span></a>
@@ -63,33 +59,33 @@
   </header>
 
   <main class="portfolio-main">
-    <section class="portfolio-hero" id="portfolio" aria-labelledby="trade-title">
-      <div class="w portfolio-shell">
-        <nav class="portfolio-breadcrumb" aria-label="Breadcrumb" data-t-label="breadcrumbLabel">
-          <a href="../../index.html" data-page-href="../../index.html"><span data-t="navHome">Home</span></a>
-          <span aria-hidden="true">/</span>
-          <a href="../index.html" data-page-href="../index.html"><span data-t="importService">Import Service</span></a>
-          <span aria-hidden="true">/</span>
-          <span data-t="importPortfolio" aria-current="page">Import Portfolio</span>
-        </nav>
-        <div class="portfolio-hero-stage">
-          <div class="portfolio-hero-copy">
-            <h1 data-t="portfolioTitle" id="trade-title">Products We’ve Imported</h1>
-            <p data-t="portfolioIntro" class="tx">See examples of products sourced and imported through Fasmart, from electronics to equipment for businesses.</p>
-            <div class="portfolio-actions">
-              <a href="#portfolio-layout" class="bg"><span data-t="portfolioBrowse">Browse Products</span><span aria-hidden="true">↓</span></a>
-              <a href="#contact" class="bo-d"><span data-t="portfolioContactHeading">Request a Similar Import</span></a>
-            </div>
+    <section id="portfolio" class="trade-hero" aria-labelledby="trade-title">
+      <div class="trade-hero-stage">
+        <div class="trade-hero-copy">
+          <nav class="trade-hero-breadcrumb" aria-label="Breadcrumb" data-t-label="breadcrumbLabel">
+            <a href="../../index.html" data-page-href="../../index.html"><span data-t="navHome">Home</span></a>
+            <span aria-hidden="true">/</span>
+            <a href="../index.html" data-page-href="../index.html"><span data-t="importService">Import Service</span></a>
+            <span aria-hidden="true">/</span>
+            <span data-t="importPortfolio" aria-current="page">Import Portfolio</span>
+          </nav>
+          <h1 data-t="portfolioTitle" id="trade-title">Products We’ve Imported</h1>
+          <p data-t="portfolioIntro">See examples of products sourced and imported through Fasmart, from electronics to equipment for businesses.</p>
+          <div class="trade-hero-actions">
+            <a href="#portfolio-layout" class="bg"><span data-t="portfolioBrowse">Browse Products</span><span aria-hidden="true">↓</span></a>
+            <a href="#contact" class="trade-hero-link"><span data-t="portfolioContactHeading">Request a Similar Import</span></a>
           </div>
-          <figure class="portfolio-hero-media">
-            <img src="../../assets/business-import.webp" width="1020" height="770" alt="" fetchpriority="high">
-            <figcaption>
+        </div>
+        <figure class="trade-hero-media">
+          <img src="../../assets/business-import.webp" width="1020" height="770" alt="" fetchpriority="high">
+          <figcaption>
+            <div class="portfolio-caption">
               <span data-t="footerCountryChina">China</span>
               <span class="portfolio-route" aria-hidden="true"></span>
               <span data-t="footerCountryIndonesia">Indonesia</span>
-            </figcaption>
-          </figure>
-        </div>
+            </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -132,43 +128,45 @@
         <header class="hm-section-head">
           <h2 data-t="portfolioCatalog" id="portfolio-catalog-title">Import Catalog</h2>
           <p class="hm-section-head-aside portfolio-results" role="status" aria-atomic="true">
-            <strong id="portfolio-result-count">11</strong> <span data-t="portfolioResults">products shown</span>
+            <strong id="portfolio-result-count">16</strong> <span data-t="portfolioResults">products shown</span>
           </p>
         </header>
         <div class="portfolio-catalog-layout">
           <div class="portfolio-toolbar" hidden>
             <div class="portfolio-filter" role="group" data-t-label="catalogCategory" aria-label="Category">
-              <button type="button" data-portfolio-filter="portfolioAll" aria-pressed="true" aria-controls="portfolio-products"><span data-t="portfolioAll">All Products (11)</span></button>
-              <button type="button" data-portfolio-filter="portfolioElectronics" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioElectronics">Electronics &amp; Audio</span></button>
-              <button type="button" data-portfolio-filter="portfolioModification" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioModification">Modifications &amp; Measuring Tools</span></button>
-              <button type="button" data-portfolio-filter="portfolioLifestyle" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioLifestyle">Lifestyle &amp; Business</span></button>
+              <button type="button" data-portfolio-filter="portfolioAll" aria-pressed="true" aria-controls="portfolio-products"><span data-t="portfolioAll">All Products (16)</span></button>
+              <button type="button" data-portfolio-filter="portfolioCustom" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioCustom">Custom</span></button>
+              <button type="button" data-portfolio-filter="portfolioElectronics" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioElectronics">Electronic &amp; Gadget</span></button>
+              <button type="button" data-portfolio-filter="portfolioBusiness" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioBusiness">Business Equipment</span></button>
+              <button type="button" data-portfolio-filter="portfolioLifestyle" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioLifestyle">Lifestyle &amp; Hobby</span></button>
+              <button type="button" data-portfolio-filter="portfolioAutomotive" aria-pressed="false" aria-controls="portfolio-products"><span data-t="portfolioAutomotive">Automotive</span></button>
             </div>
           </div>
           <div class="portfolio-ledger" id="portfolio-products">
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioElectronics">
-              <div class="portfolio-row-meta"><span data-t="portfolioElectronics" class="portfolio-category">Electronics &amp; Audio</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioCustom">
+              <div class="portfolio-row-meta"><span data-t="portfolioCustom" class="portfolio-category">Custom</span><span data-t="statusCustom" class="portfolio-status">Custom Order</span></div>
               <div class="portfolio-row-title">
-                <h3 data-t="productCasio" id="product-1">Casio FX-CG50</h3>
-                <p data-t="productDesc1">A precision graphing calculator for academic and professional use.</p>
+                <h3 data-t="hologram" id="product-1">Custom Hologram</h3>
+                <p data-t="holoDetail">Custom hologram seals for product authentication. Share a design or reference, the size, quantity, and how you plan to use the seal.</p>
               </div>
               <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productCasio" aria-labelledby="ask-1 product-1"><span data-t="portfolioSimilar" id="ask-1">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="hologram" data-inquiry-product="hologram" aria-labelledby="ask-1 product-1"><span data-t="portfolioSimilar" id="ask-1">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioCustom">
+              <div class="portfolio-row-meta"><span data-t="portfolioCustom" class="portfolio-category">Custom</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productIMac" id="product-2">iMac 5K Monitor Conversion</h3>
+                <p data-t="productDesc4">Conversion components for turning an older iMac into a 5K monitor.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productIMac" aria-labelledby="ask-2 product-2"><span data-t="portfolioSimilar" id="ask-2">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
             <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioElectronics">
-              <div class="portfolio-row-meta"><span data-t="portfolioElectronics" class="portfolio-category">Electronics &amp; Audio</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
-              <div class="portfolio-row-title">
-                <h3 data-t="productSpeaker" id="product-2">KEF LSX-I Speaker</h3>
-                <p data-t="productDesc2">A compact wireless hi-fi speaker system.</p>
-              </div>
-              <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productSpeaker" aria-labelledby="ask-2 product-2"><span data-t="portfolioSimilar" id="ask-2">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
-                <span data-t="portfolioVia">Imported through Fasmart</span>
-              </div>
-            </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioElectronics">
-              <div class="portfolio-row-meta"><span data-t="portfolioElectronics" class="portfolio-category">Electronics &amp; Audio</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-meta"><span data-t="portfolioElectronics" class="portfolio-category">Electronic &amp; Gadget</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
               <div class="portfolio-row-title">
                 <h3 data-t="productSoundpeats" id="product-3">TWS SoundPEATS Air6 HS Black</h3>
                 <p data-t="productDesc3">Black wireless earbuds for everyday listening.</p>
@@ -178,91 +176,146 @@
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioModification">
-              <div class="portfolio-row-meta"><span data-t="portfolioModification" class="portfolio-category">Modifications &amp; Measuring Tools</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioElectronics">
+              <div class="portfolio-row-meta"><span data-t="portfolioElectronics" class="portfolio-category">Electronic &amp; Gadget</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
               <div class="portfolio-row-title">
-                <h3 data-t="productIMac" id="product-4">iMac 5K Monitor Conversion</h3>
-                <p data-t="productDesc4">Conversion components for turning an older iMac into a 5K monitor.</p>
+                <h3 data-t="productCasio" id="product-4">Casio FX-CG50 Graphing Calculator</h3>
+                <p data-t="productDesc1">A precision graphing calculator for academic and professional use.</p>
               </div>
               <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productIMac" aria-labelledby="ask-4 product-4"><span data-t="portfolioSimilar" id="ask-4">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productCasio" aria-labelledby="ask-4 product-4"><span data-t="portfolioSimilar" id="ask-4">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioModification">
-              <div class="portfolio-row-meta"><span data-t="portfolioModification" class="portfolio-category">Modifications &amp; Measuring Tools</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioElectronics">
+              <div class="portfolio-row-meta"><span data-t="portfolioElectronics" class="portfolio-category">Electronic &amp; Gadget</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
               <div class="portfolio-row-title">
-                <h3 data-t="productScaleSmall" id="product-5">Shinko Gold Scale 2000 g / 0.01 g</h3>
+                <h3 data-t="productSpeaker" id="product-5">KEF LSX-II Speaker</h3>
+                <p data-t="productDesc2">A compact wireless hi-fi speaker system.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productSpeaker" aria-labelledby="ask-5 product-5"><span data-t="portfolioSimilar" id="ask-5">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioBusiness">
+              <div class="portfolio-row-meta"><span data-t="portfolioBusiness" class="portfolio-category">Business Equipment</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productScaleSmall" id="product-6">Shinko Gold Scale 2000 g / 0.01 g</h3>
                 <p data-t="productDesc5">A precision gold scale with 2,000 g capacity and 0.01 g resolution.</p>
               </div>
               <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productScaleSmall" aria-labelledby="ask-5 product-5"><span data-t="portfolioSimilar" id="ask-5">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productScaleSmall" aria-labelledby="ask-6 product-6"><span data-t="portfolioSimilar" id="ask-6">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioModification">
-              <div class="portfolio-row-meta"><span data-t="portfolioModification" class="portfolio-category">Modifications &amp; Measuring Tools</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioBusiness">
+              <div class="portfolio-row-meta"><span data-t="portfolioBusiness" class="portfolio-category">Business Equipment</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
               <div class="portfolio-row-title">
-                <h3 data-t="productScaleLarge" id="product-6">Shinko Gold Scale 3000 g / 0.01 g</h3>
+                <h3 data-t="productScaleLarge" id="product-7">Shinko Gold Scale 3000 g / 0.01 g</h3>
                 <p data-t="productDesc6">A precision gold scale with 3,000 g capacity and 0.01 g resolution.</p>
               </div>
               <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productScaleLarge" aria-labelledby="ask-6 product-6"><span data-t="portfolioSimilar" id="ask-6">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productScaleLarge" aria-labelledby="ask-7 product-7"><span data-t="portfolioSimilar" id="ask-7">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
-              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Business</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioBusiness">
+              <div class="portfolio-row-meta"><span data-t="portfolioBusiness" class="portfolio-category">Business Equipment</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
               <div class="portfolio-row-title">
-                <h3 data-t="productMagazine" id="product-7">Vogue F4 Magazine + Photocard</h3>
-                <p data-t="productDesc7">A collectible Vogue F4 magazine and matching photocard.</p>
-              </div>
-              <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productMagazine" aria-labelledby="ask-7 product-7"><span data-t="portfolioSimilar" id="ask-7">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
-                <span data-t="portfolioVia">Imported through Fasmart</span>
-              </div>
-            </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
-              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Business</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
-              <div class="portfolio-row-title">
-                <h3 data-t="productStarBag" id="product-8">Star Bag</h3>
-                <p data-t="productDesc8">A fashion bag previously imported in purple and white.</p>
-              </div>
-              <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productStarBag" aria-labelledby="ask-8 product-8"><span data-t="portfolioSimilar" id="ask-8">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
-                <span data-t="portfolioVia">Imported through Fasmart</span>
-              </div>
-            </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
-              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Business</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
-              <div class="portfolio-row-title">
-                <h3 data-t="productMojo" id="product-9">Mojo Carrot Plush + Bag</h3>
-                <p data-t="productDesc9">A Mojo Carrot plush with its companion bag.</p>
-              </div>
-              <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productMojo" aria-labelledby="ask-9 product-9"><span data-t="portfolioSimilar" id="ask-9">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
-                <span data-t="portfolioVia">Imported through Fasmart</span>
-              </div>
-            </article>
-            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
-              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Business</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
-              <div class="portfolio-row-title">
-                <h3 data-t="productSealer" id="product-10">Deli Vacuum Sealer</h3>
+                <h3 data-t="productSealer" id="product-8">Deli Vacuum Sealer</h3>
                 <p data-t="productDesc10">A vacuum sealer for preparing and storing packaged products.</p>
               </div>
               <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productSealer" aria-labelledby="ask-10 product-10"><span data-t="portfolioSimilar" id="ask-10">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productSealer" aria-labelledby="ask-8 product-8"><span data-t="portfolioSimilar" id="ask-8">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioBusiness">
+              <div class="portfolio-row-meta"><span data-t="portfolioBusiness" class="portfolio-category">Business Equipment</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productGrill" id="product-9">1.6 m Cart + 1.4 m Steel BBQ Grill</h3>
+                <p data-t="productDesc11">A cart paired with a steel barbecue grill for food businesses.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productGrill" aria-labelledby="ask-9 product-9"><span data-t="portfolioSimilar" id="ask-9">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioBusiness">
+              <div class="portfolio-row-meta"><span data-t="portfolioBusiness" class="portfolio-category">Business Equipment</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productOilMachine" id="product-10">45 L Oil Filtration Machine</h3>
+                <p data-t="productDesc12">A 45-liter oil filtration machine for commercial kitchen operations.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productOilMachine" aria-labelledby="ask-10 product-10"><span data-t="portfolioSimilar" id="ask-10">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioBusiness">
+              <div class="portfolio-row-meta"><span data-t="portfolioBusiness" class="portfolio-category">Business Equipment</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productOilPaper" id="product-11">Oil Filter Paper</h3>
+                <p data-t="productDesc13">Replacement filter paper for commercial oil filtration machines.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productOilPaper" aria-labelledby="ask-11 product-11"><span data-t="portfolioSimilar" id="ask-11">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
             <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
-              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Business</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Hobby</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
               <div class="portfolio-row-title">
-                <h3 data-t="productGrill" id="product-11">1.6 m Cart + 1.4 m Steel BBQ Grill</h3>
-                <p data-t="productDesc11">A cart paired with a steel barbecue grill for food businesses.</p>
+                <h3 data-t="productMagazine" id="product-12">Vogue F4 Magazine + Photocard</h3>
+                <p data-t="productDesc7">A collectible Vogue F4 magazine and matching photocard.</p>
               </div>
               <div class="portfolio-row-action">
-                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productGrill" aria-labelledby="ask-11 product-11"><span data-t="portfolioSimilar" id="ask-11">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productMagazine" aria-labelledby="ask-12 product-12"><span data-t="portfolioSimilar" id="ask-12">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
+              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Hobby</span><span data-t="statusStock" class="portfolio-status">Confirm Stock</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productStarBag" id="product-13">Star Bag</h3>
+                <p data-t="productDesc8">2 units in stock (purple and white). Confirm availability with our team.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productStarBag" aria-labelledby="ask-13 product-13"><span data-t="portfolioSimilar" id="ask-13">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioLifestyle">
+              <div class="portfolio-row-meta"><span data-t="portfolioLifestyle" class="portfolio-category">Lifestyle &amp; Hobby</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productMojo" id="product-14">Mojo Carrot Plush + Bag</h3>
+                <p data-t="productDesc9">A Mojo Carrot plush with its companion bag.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productMojo" aria-labelledby="ask-14 product-14"><span data-t="portfolioSimilar" id="ask-14">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioAutomotive">
+              <div class="portfolio-row-meta"><span data-t="portfolioAutomotive" class="portfolio-category">Automotive</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productSteering" id="product-15">Power Steering for 2011 Honda CR-V</h3>
+                <p data-t="productDesc14">A replacement power steering unit for the 2011 Honda CR-V.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productSteering" aria-labelledby="ask-15 product-15"><span data-t="portfolioSimilar" id="ask-15">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
+                <span data-t="portfolioVia">Imported through Fasmart</span>
+              </div>
+            </article>
+            <article class="hm-pillar-row portfolio-row" data-portfolio-product="portfolioAutomotive">
+              <div class="portfolio-row-meta"><span data-t="portfolioAutomotive" class="portfolio-category">Automotive</span><span data-t="statusImported" class="portfolio-status">Previously Imported</span></div>
+              <div class="portfolio-row-title">
+                <h3 data-t="productTire" id="product-16">Bridgestone Tire 245/50R20 102V</h3>
+                <p data-t="productDesc15">A Bridgestone automotive tire in size 245/50R20 102V.</p>
+              </div>
+              <div class="portfolio-row-action">
+                <a class="bo portfolio-row-link" href="#import-contact-form" data-set-need="import" data-inquiry-product="productTire" aria-labelledby="ask-16 product-16"><span data-t="portfolioSimilar" id="ask-16">Request a Similar Product</span><span aria-hidden="true">↗</span></a>
                 <span data-t="portfolioVia">Imported through Fasmart</span>
               </div>
             </article>
@@ -319,8 +372,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand-logo">
-            <img src="../../assets/image-e78ea57a947d477b.png" alt="">
-            <img src="../../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart">
+            <img src="../../assets/FASMART-light.png" alt="Fasmart — Connecting Global Markets">
           </div>
           <div class="footer-brand-tagline"><span data-t="footerTagline">Connecting Global Markets.</span></div>
           <p class="footer-brand-description"><span data-t="footerAbout">A Fastprint Group business unit for international trade.</span></p>

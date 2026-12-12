@@ -24,10 +24,6 @@
     '#pumice-stone': 'export/index.html#pumice-stone',
     '#export-buyers': 'export/index.html#export-buyers'
   };
-  const HERO = {
-    import: { label: 'importQuestion', placeholder: 'importPlaceholder', cta: 'navImportQuote' },
-    export: { label: 'exportQuestion', placeholder: 'exportPlaceholder', cta: 'navExportInquiry' }
-  };
   const NEED = { import: 'needImport', hologram: 'needHologram', export: 'needExport' };
   const siteHeader = document.querySelector('.site-header');
   const header = document.querySelector('.site-header-inner');
@@ -36,16 +32,11 @@
   const menus = [...nav.querySelectorAll('.site-menu')];
   const languageButtons = [...document.querySelectorAll('[data-language]')];
   const pageLinks = [...document.querySelectorAll('a[data-page-href]')];
-  const heroButtons = [...document.querySelectorAll('[data-hero]')];
-  const heroCta = document.getElementById('hero-cta');
-  const heroInput = document.getElementById('hero-in');
   const needButtons = [...document.querySelectorAll('[data-need]')];
   const message = document.getElementById('f-msg');
   let locale = getInitialLanguage();
-  let heroLine = 'import';
   let need = page === 'export' ? 'export' : 'import';
   let suggestedInquiry = '';
-  let lastHeroInquiry = '';
 
   function getInitialLanguage() {
     const requested = new URLSearchParams(window.location.search).get('lang');
@@ -86,14 +77,6 @@
       button.setAttribute('aria-pressed', String(selected));
     });
   }
-  function showHeroInquiry(line) {
-    heroLine = line;
-    const copy = HERO[line];
-    setActive(heroButtons, 'hero', line);
-    document.getElementById('hero-label').textContent = localized(copy.label);
-    heroInput.placeholder = localized(copy.placeholder);
-    heroCta.textContent = localized(copy.cta);
-  }
   function showNeed(type) {
     need = type;
     setActive(needButtons, 'need', type);
@@ -131,9 +114,7 @@
       link.href = localizedUrl(link.dataset.pageHref);
     });
     setActive(languageButtons, 'language', locale);
-    if (heroCta) showHeroInquiry(heroLine);
     showNeed(need);
-    syncPartnerIndexLabels();
   }
   function closeTradeMenus() {
     menus.forEach(function (menu) { menu.open = false; });
@@ -194,25 +175,6 @@
     link.addEventListener('click', function () { showMobileNav(false); });
   });
 
-  heroButtons.forEach(function (button) {
-    button.addEventListener('click', function () { showHeroInquiry(button.dataset.hero); });
-  });
-  heroInput?.addEventListener('keydown', function (event) {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    heroCta?.click();
-  });
-  heroCta?.addEventListener('click', function () {
-    showNeed(heroLine);
-    const value = heroInput.value.trim();
-    if (value && (!message.value.trim() || message.value === lastHeroInquiry)) {
-      message.value = value;
-      lastHeroInquiry = value;
-    }
-    setTimeout(function () {
-      document.getElementById('f-name')?.focus({ preventScroll: true });
-    }, 150);
-  });
   needButtons.forEach(function (button) {
     button.addEventListener('click', function () { showNeed(button.dataset.need); });
   });
@@ -225,6 +187,12 @@
       }
     });
   });
+  const quickNeedButtons = [...document.querySelectorAll('#q-need [data-quick-need]')];
+  quickNeedButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setActive(quickNeedButtons, 'quickNeed', button.dataset.quickNeed);
+    });
+  });
   const quickInput = document.getElementById('q-wa');
   quickInput?.addEventListener('input', function () {
     const done = document.getElementById('quick-done');
@@ -235,7 +203,9 @@
     const input = document.getElementById('q-wa');
     if (input && !input.reportValidity()) return;
     const phone = input?.value.trim() || '';
-    const text = localized('quickRequest') + ': ' + phone;
+    const needKey = document.querySelector('#q-need .is-active')?.dataset.quickNeed;
+    const label = needKey ? localized('quickRequest') + ' (' + localized(needKey) + ')' : localized('quickRequest');
+    const text = label + ': ' + phone;
     const url = new URL('https://wa.me/6285810457888');
     url.searchParams.set('text', text);
     window.open(url.href, '_blank', 'noopener,noreferrer');
@@ -306,96 +276,15 @@
       openImportDraft(subject, body);
     }
   });
-  const testimonialTrack = document.getElementById('partner-testimonials-track');
-  const partnerIndexContainer = document.getElementById('partner-stories-index');
-  let syncPartnerIndexLabels = function () {};
-  if (testimonialTrack) {
-    const controls = document.querySelector('.partner-carousel-controls');
-    const prev = controls?.querySelector('[data-testimonial-prev]');
-    const next = controls?.querySelector('[data-testimonial-next]');
-    const counter = controls?.querySelector('.partner-counter');
-    const progressFill = controls?.querySelector('.partner-progress-fill');
-    const slides = [...testimonialTrack.querySelectorAll('.partner-testimonial')];
-    const total = slides.length;
-    const pad = function (value) { return String(value).padStart(2, '0'); };
-    let activeIndex = 0;
-    let indexButtons = [];
-
-    if (partnerIndexContainer && total > 0) {
-      document.body.classList.add('has-spotlight-stories');
-      partnerIndexContainer.innerHTML = '';
-      indexButtons = slides.map(function (slide, idx) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hm-story-tab';
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', String(idx === 0));
-        const num = document.createElement('span');
-        num.className = 'hm-story-tab-num';
-        num.textContent = pad(idx + 1);
-        const label = document.createElement('span');
-        label.className = 'hm-story-tab-role';
-        label.textContent = slide.querySelector('figcaption')?.textContent.trim() || '';
-        btn.append(num, label);
-        btn.addEventListener('click', function () {
-          setActiveStory(idx, true, idx >= activeIndex ? 1 : -1);
-        });
-        partnerIndexContainer.appendChild(btn);
-        return btn;
-      });
-
-      syncPartnerIndexLabels = function () {
-        slides.forEach(function (slide, idx) {
-          const roleEl = indexButtons[idx]?.querySelector('.hm-story-tab-role');
-          if (roleEl) roleEl.textContent = slide.querySelector('figcaption')?.textContent.trim() || '';
-        });
-      };
-
-      function setActiveStory(nextIdx, scrollTabIntoView, explicitDir) {
-        const previousIndex = activeIndex;
-        activeIndex = ((nextIdx % total) + total) % total;
-        const changed = previousIndex !== activeIndex;
-        const direction = explicitDir ?? (activeIndex >= previousIndex ? 1 : -1);
-        slides.forEach(function (slide, idx) {
-          const active = idx === activeIndex;
-          slide.classList.toggle('is-active', active);
-          slide.hidden = !active;
-        });
-        indexButtons.forEach(function (btn, idx) {
-          const active = idx === activeIndex;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-selected', String(active));
-        });
-        if (scrollTabIntoView && indexButtons[activeIndex]) {
-          indexButtons[activeIndex].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-        }
-        if (counter) counter.textContent = pad(activeIndex + 1) + ' / ' + pad(total);
-        if (progressFill) {
-          const scale = (activeIndex + 1) / total;
-          progressFill.style.transform = 'scaleX(' + scale.toFixed(4) + ')';
-        }
-        if (changed) {
-          testimonialTrack.dispatchEvent(new CustomEvent('fasmart:story-change', {
-            bubbles: true,
-            detail: { index: activeIndex, direction }
-          }));
-        }
-      }
-
-      if (controls) controls.hidden = total <= 1;
-      prev?.addEventListener('click', function () { setActiveStory(activeIndex - 1, true, -1); });
-      next?.addEventListener('click', function () { setActiveStory(activeIndex + 1, true, 1); });
-      testimonialTrack.addEventListener('keydown', function (event) {
-        if (event.key === 'ArrowLeft') {
-          event.preventDefault();
-          setActiveStory(activeIndex - 1, true, -1);
-        } else if (event.key === 'ArrowRight') {
-          event.preventDefault();
-          setActiveStory(activeIndex + 1, true, 1);
-        }
-      });
-      setActiveStory(0, false);
-    }
+  const marqueeStage = document.getElementById('partner-marquee-stage');
+  if (marqueeStage) {
+    marqueeStage.querySelectorAll('.hm-marquee-track').forEach(function (track) {
+      const group = track.querySelector('.hm-marquee-group');
+      if (!group || track.children.length > 1) return;
+      const clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
   }
   window.addEventListener('hashchange', followLegacyLink);
   showLanguage(locale);

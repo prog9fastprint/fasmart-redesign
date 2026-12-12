@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156">
+  <defs>
+    <linearGradient id="hull" x2=".1" y2="1">
+      <stop stop-color="#435d76"/><stop offset=".38" stop-color="#2b425b"/><stop offset="1" stop-color="#122137"/>
+    </linearGradient>
+    <linearGradient id="sea">
+      <stop stop-color="#a9c3c9" stop-opacity=".15"/><stop offset=".48" stop-color="#83a5ae"/><stop offset="1" stop-color="#d5ded7" stop-opacity=".2"/>
+    </linearGradient>
+    <g id="unit">
+      <path fill="currentColor" d="M0 0h38v17H0z"/>
+      <path fill="currentColor" d="M38 0l14-6v16l-14 7zM0 0l14-6h38L38 0z"/>
+      <path fill="#fff" opacity=".38" d="M0 0l14-6h38L38 0z"/>
+      <path fill="#162330" opacity=".42" d="M38 0l14-6v16l-14 7z"/>
+      <path stroke="#090f1a" opacity=".32" stroke-width="2" d="M4 2v13M9 2v13M14 2v13M19 2v13M24 2v13M29 2v13M34 2v13"/>
+      <path fill="none" stroke="#162436" stroke-width=".9" d="M0 0h38v17H0zM38 0l14-6v16l-14 7M0 0l14-6h38"/>
+      <path stroke="#fff" opacity=".52" d="M41 0v13m7-16v13"/>
+    </g>
+  </defs>
+  <path fill="url(#sea)" d="M0 120l84-24 153 18-29 7 32 4-95 25-28-5-42 2 25-6z"/>
+  <path fill="#6e929e" opacity=".54" d="M10 115l160 23 59-26-55 31-92-13 18-1z"/>
+  <!-- Bridge and stern -->
+  <path fill="#263b51" d="M17 85V40h15v46z"/>
+  <path fill="#e8a72d" d="M17 46h15v16H17z"/>
+  <path fill="#e8e5d9" d="M29 85V32l32 5v54z"/>
+  <path fill="#95a5ac" d="M61 37l12-6v55l-12 5z"/>
+  <path fill="#283c51" d="M23 27l41 6v9l-41-6zM64 33l13-6v9l-13 6z"/>
+  <path fill="#b0c3cd" d="M23 27l14-6 40 6-13 6z"/>
+  <path stroke="#faf4df" stroke-width="2" d="M29 28v9m8-8v9m8-8v9m8-8v9m8-8v9M70 30v9"/>
+  <path stroke="#253a4c" stroke-width="2.5" d="M45 25V5m-9 9h18m-13-4h8M28 24V14m30 13V15"/>
+  <path stroke="#344c63" stroke-width="4" stroke-dasharray="4 4" d="M32 47l24 4M32 57l24 4M32 67l24 4"/>
+  <path fill="#344756" d="M9 79l33-13 173 20-41 24z"/>
+  <g transform="matrix(1 .145 0 1 48 53)">
+    <use href="#unit" color="#b55838" x="16" y="-16"/>
+    <use href="#unit" color="#507788" x="55" y="-16"/>
+    <use href="#unit" color="#dc9827" x="94" y="-16"/>
+    <use href="#unit" color="#d78039" x="0" y="17"/>
+    <use href="#unit" color="#df9b25" x="39" y="17"/>
+    <use href="#unit" color="#496980" x="78" y="17"/>
+    <use href="#unit" color="#d16138" x="117" y="17"/>
+    <use href="#unit" color="#688692"/>
+    <use href="#unit" color="#c75f39" x="39"/>
+    <use href="#unit" color="#f6bc39" x="78"/>
+    <use href="#unit" color="#507184" x="117"/>
+    <use href="#unit" color="#f5b730" x="39" y="-17"/>
+    <use href="#unit" color="#c66944" x="78" y="-17"/>
+  </g>
+  <!-- Raised bow with a gold sheer stripe -->
+  <path fill="#16293b" d="M175 89l35-16 22 1-4 23-40 17z"/>
+  <path fill="#394e5b" d="M174 89l36-16 22 1-40 18z"/>
+  <path stroke="#233749" stroke-width="2" d="M216 78V49m-6 9h12m-22 23V68"/>
+  <path fill="#da5734" d="M216 50l-15-3 2 8 13 2z"/>
+  <path fill="url(#hull)" d="M8 77l146 21 13-10 24 1 41-15c-7 28-18 46-38 58l-26 8-142-24z"/>
+  <path fill="#0f2032" d="M191 89l41-15c-7 28-18 46-38 58l-26 8z"/>
+  <path fill="#f5bc36" d="M8 77l146 21 13-10 24 1 41-15-1 5-39 15-24-1-13 10L10 82z"/>
+  <path fill="#ab4b33" d="M21 105l153 26 29-9-10 11-25 7-142-24z"/>
+  <path fill="#ffdb85" d="M24 89l13 2v3l-13-2zM152 111l21 3v3l-21-3z"/>
+  <path stroke="#8fa3a9" stroke-width="3" stroke-dasharray="4 4" d="M43 94l96 14"/>
+  <path fill="#050f1a" d="M202 98l12-5-2 6-12 5z"/>
+  <path fill="#fffdf7" d="M0 110l49 8 11-1 49 12-42-5 11 3-60-13zm106 24 36 2-9-6 35 7 17-11-2 5 35-17-12 11 29-6-44 15 8-6-31 14z"/>
+  <path stroke="#638a98" stroke-width="1.6" d="M23 128l28 4m15 3 25 5m75 6 41-11m-96 9 22 3"/>
+</svg>

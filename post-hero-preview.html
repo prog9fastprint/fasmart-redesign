@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fasmart • Post-hero comparison</title>
+<link rel="icon" type="image/png" href="assets/image-dfb758f0c84d92a9.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html {scroll-behavior:auto}
+.review {position:sticky;top:0;z-index:70;background:#fffdf7;border-bottom:1px solid #171717;font:600 14px Inter,Arial,sans-serif}
+.review .w,.choices {display:flex;align-items:center;gap:6px}
+.review .w {padding-block:10px;justify-content:space-between}
+.review button,.review select {color:#171717;background:transparent;border:1px solid #d3cab6;border-radius:4px;font:inherit;cursor:pointer;min-height:40px;padding:0 14px}
+.review button:hover {background:#f4efe2}
+.review button[aria-pressed=true] {background:#171717;color:#fffdf7;border-color:#171717}
+.review :focus-visible {outline:3px solid #3466bc;outline-offset:-3px}
+.review b {font-size:16px;letter-spacing:-.03em}
+.review select {padding-inline:8px}
+@media(max-width:1080px){
+  .review b {display:none}
+  .review button {padding-inline:8px}
+}
+@media(max-width:800px){
+  .review .w {padding-inline:10px}
+  .review button {min-width:40px}
+  .review button span {display:none}
+  .review select {width:86px}
+}
+@media(max-width:369px){
+  .review .w,.choices {gap:3px}
+  .review button {min-width:32px;padding-inline:5px}
+  .review select {width:72px;padding-inline:3px}
+}
+#comparison {overflow-anchor:none}
+#business {min-height:65vh}
+
+/* Original design for comparison with the homepage */
+body[data-page=home] [data-layout=current] .hm-ledger-band.hl-section {background:#f4efe2}
+body[data-page=home] [data-layout=current] .hm-ledger-cell {grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-block:clamp(1.85rem,3.2vw,2.85rem)}
+body[data-page=home] [data-layout=current] .hm-ledger-copy h2 {font-size:clamp(1.1rem,1.35vw,1.28rem)}
+body[data-page="home"] .hm-ledger-cell:hover .hm-ledger-icon {
+  background: #171717;
+  color: #F1C243;
+}
+body[data-page="home"] .hm-ledger-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid #171717;
+  border-radius: 4px;
+  background: transparent;
+  color: #171717;
+  transition: background .2s ease, color .2s ease;
+}
+body[data-page="home"] .hm-ledger-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid #D8D0BE;
+}
+body[data-page="home"] .hm-ledger-index {
+  font: 700 .78rem/1 ui-monospace, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+  color: #7A5C14;
+}
+body[data-page="home"] .hm-ledger-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.schedule h2 {font-size:clamp(24px,2.45vw,44px);line-height:1.14;text-wrap:balance}
+.schedule p {font-size:1rem;line-height:1.55;margin:0;max-width:49ch;text-wrap:pretty}
+
+/* C — China to Indonesia shipping times */
+.schedule {background:#0f1a28;color:#fffdf7;border-top:3px solid #f1c243}
+.schedule .w {display:grid;grid-template-columns:1.45fr 1fr 1fr;align-items:center;padding-block:clamp(30px,3.2vw,60px)}
+.schedule p {color:#d8d3c9;font-size:.94rem;margin-top:12px;padding-right:3vw}
+.schedule .hm-tag {margin-bottom:14px;color:#f1c243}
+.schedule dl {margin:0;border-left:1px solid #ffffff40;padding:8px 0 8px 4vw}
+.schedule dt {font:700 14px ui-monospace,monospace;letter-spacing:.08em;color:#f1c243;display:flex;align-items:center;gap:14px}
+.schedule svg {width:36px;height:36px}
+.schedule dd {margin:14px 0 0;font:700 clamp(30px,3.1vw,60px)/1.1 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:-.04em}
+@media(max-width:900px){
+  .schedule .w {grid-template-columns:1fr 1fr}
+  .schedule header {grid-column:1/-1;padding-bottom:22px}
+  .schedule dl:first-of-type {border:none;padding-left:0}
+  .schedule dt {gap:8px;font-size:12px}
+  .schedule dd {font-size:clamp(22px,6.4vw,36px)}
+  .schedule svg {width:28px;height:28px}
+}
+
+/* A and D share their copy. Only D uses the illustrated freight scenes. */
+main[data-active="a"] .freight-scene,
+main[data-active="d"] .hm-ledger-cell > svg {display: none}
+.freight-scene {
+  display: block;
+  width: clamp(132px, 11vw, 176px);
+  height: auto;
+}
+@media (width > 900px) {
+  main[data-active="d"] #comparison {
+    margin-top: calc(-1 * var(--panel-overlap, 0px));
+  }
+  main[data-active="d"] .trade-hero-copy {
+    padding-bottom: calc(var(--panel-overlap, 0px) + 32px);
+  }
+}
+main[data-active="d"] .hm-ledger-band {
+  width: min(85%, 1440px);
+  margin-inline: auto;
+  border: 1px solid #171717;
+  box-shadow: 0 12px 28px -12px rgba(15, 26, 40, .22);
+}
+main[data-active="d"] .hm-ledger-band > .w {padding-inline: 0}
+main[data-active="d"] .hm-ledger-grid .hm-ledger-cell {
+  padding-block: clamp(20px, 1.8vw, 32px);
+  padding-inline: clamp(20px, 1.85vw, 32px);
+}
+@media(max-width:900px){
+  main[data-active="d"] #comparison {margin-top: -48px}
+  main[data-active="d"] .hm-ledger-band {width: calc(100% - 32px)}
+  main[data-active="d"] .hm-ledger-grid .hm-ledger-cell {
+    grid-template-columns: clamp(72px, 22vw, 132px) minmax(0, 1fr);
+    padding: 20px clamp(14px, 4vw, 28px);
+    gap: 12px;
+  }
+  .freight-scene {width: 100%}
+}
+</style>
+</head>
+<body data-page="home">
+<header class="review" lang="en">
+  <div class="w">
+    <b>Fasmart / Post-hero</b>
+    <div class="choices" role="group" aria-label="Compare layouts">
+      <button data-switch="current" aria-pressed="false">Original</button>
+      <button data-switch="a" aria-pressed="false">A<span> · Services</span></button>
+      <button data-switch="b" aria-pressed="false">B<span> · Trade links</span></button>
+      <button data-switch="c" aria-pressed="false">C<span> · Transit</span></button>
+      <button data-switch="d" aria-pressed="true" aria-label="D · Floating Services">D<span> · Floating Services</span></button>
+    </div>
+    <select aria-label="Preview language">
+      <option value="en">English</option>
+      <option value="id">Indonesia</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+</header>
+<main class="fg" data-active="d">
+  <section id="home" class="trade-hero" aria-labelledby="hero-title">
+    <div class="trade-hero-stage">
+      <div class="trade-hero-copy">
+        <div class="hm-hero-corridor" aria-hidden="true">
+          <span>CN · GZ</span>
+          <span class="hm-hero-corridor-line"></span>
+          <span>ID · 6 HUBS</span>
+        </div>
+        <h1 id="hero-title"><span data-t="heroHeadingLead">End-to-End Sourcing,</span> <span data-t="heroHeadingTail">Import &amp; Export Solutions</span></h1>
+        <p data-t="heroIntro">With 20 years of experience in import operations and warehouse support across China and Indonesia, Fasmart is your trusted partner for global trade and product sourcing</p>
+        <div class="trade-hero-actions">
+          <a class="bg" href="index.html#contact"><span data-t="heroQuote">Get a Quote</span><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <!-- Docked container ship photograph by Griffin Wooldridge, Pexels (4940274). -->
+      <figure class="trade-hero-media">
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/image-1fd3d93ab54fe3bc.webp">
+          <img src="assets/image-8c67b1acdb61d3a1.webp" width="1760" height="1173" alt="Container ship moored at a lit cargo terminal at night" data-t-alt="heroPhoto" fetchpriority="high">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+
+<div id="comparison">
+<div data-layout="a d">
+  <section class="hl-section hm-ledger-band" aria-label="Fasmart sourcing and trade services" data-t-label="homeHighlightsLabel">
+    <div class="w">
+      <div class="hl-grid hm-ledger-grid">
+        <div class="hl-item hm-ledger-cell">
+          <img class="freight-scene" src="assets/sourcing-depot.svg" width="240" height="156" alt="">
+          <svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M4 64h103M11 59h80M13 59V28l26-15 27 15v31M13 28h53M7 28 39 9l32 19"/>
+<path fill="#f1c243" d="M22 59V35h34v24z"/><path d="M22 41h34m-34 6h34m-34 6h34M35 22h8"/>
+<circle cx="74" cy="35" r="17" fill="#fffdf7"/><circle cx="74" cy="35" r="12" fill="#f1c243"/>
+<path d="m69 35 4 4 7-8M86 47l13 13" stroke-width="4"/>
+          </svg>
+          <div class="hm-ledger-copy"><h2><span data-t="homeSourcingTitle">AI-Powered China Sourcing</span></h2><p><span data-t="homeSourcingCopyLead">Smart price and supplier screening backed by our local </span><em class="hl-term" data-t="homeSourcingCopyTerm">purchasing</em><span data-t="homeSourcingCopyTail"> team in China.</span></p></div>
+        </div>
+        <div class="hl-item hm-ledger-cell">
+          <img class="freight-scene" src="assets/export-vessel.svg" width="240" height="156" alt="">
+          <svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M9 60q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0M17 66h24m24 0h27"/>
+<path fill="#f1c243" d="M9 40h61l7-5h27L91 55H19z"/><path d="M19 48h73M83 41h10M18 40V21h17v19m-20-19h22M23 21v-8h6v8m-3-8V7M22 27h8M41 40V27h40v8M41 27V15h26v12M54 15v25m13-13v13M75 21 91 5M78 5h13v13"/>
+          </svg>
+          <div class="hm-ledger-copy"><h2><span data-t="homeExportTitle">Cross-Border Export Support</span></h2><p><span data-t="homeExportCopy">Dedicated export channels bringing Indonesian commodities and goods into China and global markets.</span></p></div>
+        </div>
+        <div class="hl-item hm-ledger-cell">
+          <img class="freight-scene" src="assets/parcel-inspection.svg" width="240" height="156" alt="">
+          <svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M6 62h101M17 62v-9m78 9v-9"/><rect x="9" y="43" width="94" height="11" rx="5.5"/>
+<path d="M17 48h1m10 0h1m10 0h1m10 0h1m10 0h1m10 0h1m10 0h1m10 0h1" stroke-width="3"/>
+<path fill="#f1c243" d="M25 43V10h43v33z"/><path fill="#fffdf7" d="M41 10h11v13l-5.5-3-5.5 3z"/><path d="M31 37h9M31 33h5m-19-4H5m12-6h-7"/>
+<circle cx="77" cy="25" r="16" fill="#fffdf7"/><path d="m69 25 6 6 10-12" stroke-width="3"/>
+          </svg>
+          <div class="hm-ledger-copy"><h2><span data-t="homeTransitTitle">Dual QC &amp; Flexible Transit</span></h2><p><span data-t="homeTransitCopyLead">Inspected at origin and destination, shipped via air (8–14 days) or sea (30–40 days) with </span><em class="hl-term" data-t="homeTransitCopyTerm">custom</em><span data-t="homeTransitCopyTail"> order support.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div data-layout="b" hidden>
+<section class="hm-trade-links" data-t-label="tradeService">
+  <div class="w">
+    <a href="import/index.html">
+      <h2><span data-t="importChina">Import from China</span></h2>
+      <p><span data-t="businessImportIntro">AI-assisted sourcing, two-stage QC, and air or sea freight from China to Indonesia.</span></p>
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 21 21 3M4 3h17v17"/></svg>
+    </a>
+    <a href="export/index.html">
+      <h2><span data-t="exportIndonesia">Export from Indonesia</span></h2>
+      <p><span data-t="businessExportIntro">Connecting Indonesian commodities and products to China and international markets.</span></p>
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 21 21 3M4 3h17v17"/></svg>
+    </a>
+  </div>
+</section>
+</div>
+<div data-layout="c" hidden>
+<section class="schedule" aria-labelledby="shipping-title">
+  <div class="w">
+    <header>
+      <div class="hm-tag hm-tag--dark"><span data-t="importChina">Import from China</span></div>
+      <h2 id="shipping-title"><span data-t="faq4">How long does shipping take?</span></h2>
+      <p><span data-t="serviceFreightNote">Estimates start when goods arrive at our Guangzhou warehouse. We confirm the estimate in your quote.</span></p>
+    </header>
+    <dl>
+      <dt><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true">
+        <path d="M30 3q5-1 3 4l-9 10 2 13-3 2-6-11-7 6v5l-2 1-3-6-4-3 2-2 5 1 6-8L3 9l2-3 14 3Z"/>
+      </svg><span data-t="byAir">BY AIR</span></dt>
+      <dd><span data-t="airDays">8–14 days</span></dd>
+    </dl>
+    <dl>
+      <dt><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true">
+        <path d="M3 20 18 15l15 5-4 9M7 29 3 20m5-2V9h20v9M13 9V4h10v5M18 15v12M2 31q4 3 8 0 4-3 8 0t8 0 8 0"/>
+      </svg><span data-t="bySea">BY SEA</span></dt>
+      <dd><span data-t="seaDays">30–40 days</span></dd>
+    </dl>
+  </div>
+</section>
+</div>
+<div data-layout="current" hidden>
+  <section class="hl-section hm-ledger-band" aria-label="Fasmart sourcing and trade services" data-t-label="homeHighlightsLabel">
+    <div class="w">
+      <div class="hl-grid hm-ledger-grid">
+        <div class="hl-item hm-ledger-cell">
+          <div class="hm-ledger-top">
+            <span class="hm-ledger-index" aria-hidden="true">01</span>
+            <span class="hl-icon hm-ledger-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 13v6m3-3h-6M5 3v4m2-2H3"/></svg></span>
+          </div>
+          <div class="hm-ledger-copy"><h2><span data-t="homeSourcingTitle">AI-Powered China Sourcing</span></h2><p><span data-t="homeSourcingCopyLead">Smart price and supplier screening backed by our local </span><em class="hl-term" data-t="homeSourcingCopyTerm">purchasing</em><span data-t="homeSourcingCopyTail"> team in China.</span></p></div>
+        </div>
+        <div class="hl-item hm-ledger-cell">
+          <div class="hm-ledger-top">
+            <span class="hm-ledger-index" aria-hidden="true">02</span>
+            <span class="hl-icon hm-ledger-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="12" r="8"/><path d="M3 12h16M11 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16m5-1h5v5m-5 0 5-5"/></svg></span>
+          </div>
+          <div class="hm-ledger-copy"><h2><span data-t="homeExportTitle">Cross-Border Export Support</span></h2><p><span data-t="homeExportCopy">Dedicated export channels bringing Indonesian commodities and goods into China and global markets.</span></p></div>
+        </div>
+        <div class="hl-item hm-ledger-cell">
+          <div class="hm-ledger-top">
+            <span class="hm-ledger-index" aria-hidden="true">03</span>
+            <span class="hl-icon hm-ledger-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4v10l-8 4-8-4V7zm-8 4 8 4 8-4m-8 4v4m-4 1 2 2 5-5"/></svg></span>
+          </div>
+          <div class="hm-ledger-copy"><h2><span data-t="homeTransitTitle">Dual QC &amp; Flexible Transit</span></h2><p><span data-t="homeTransitCopyLead">Inspected at origin and destination, shipped via air (8–14 days) or sea (30–40 days) with </span><em class="hl-term" data-t="homeTransitCopyTerm">custom</em><span data-t="homeTransitCopyTail"> order support.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+  <section id="business" class="w home-business hm-business" aria-labelledby="business-title">
+    <header class="home-business-heading hm-section-head">
+      <div class="hm-section-head-main">
+        <p class="home-business-eyebrow hm-tag" data-t="businessLines">BUSINESS LINES</p>
+        <h2 class="h2x" id="business-title" data-t="businessHeading">Built for China Imports and Indonesian Exports.</h2>
+      </div>
+      <div class="hm-section-head-aside">
+        <p class="home-business-intro" data-t="businessIntro">Select a trade channel to explore Fasmart operations.</p>
+      </div>
+    </header>
+  </section>
+</main>
+<script>
+// Snapshot of the site's translations so the comparison also works over file://.
+const translations = {
+  "en": {
+    "heroHeadingLead": "End-to-End Sourcing,",
+    "heroHeadingTail": "Import & Export Solutions",
+    "heroIntro": "With 20 years of experience in import operations and warehouse support across China and Indonesia, Fasmart is your trusted partner for global trade and product sourcing",
+    "heroQuote": "Get a Quote",
+    "heroPhoto": "Container ship moored at a lit cargo terminal at night",
+    "homeHighlightsLabel": "Fasmart sourcing and trade services",
+    "homeSourcingTitle": "AI-Powered China Sourcing",
+    "homeSourcingCopyLead": "Smart price and supplier screening backed by our local ",
+    "homeSourcingCopyTerm": "purchasing",
+    "homeSourcingCopyTail": " team in China.",
+    "homeExportTitle": "Cross-Border Export Support",
+    "homeExportCopy": "Dedicated export channels bringing Indonesian commodities and goods into China and global markets.",
+    "homeTransitTitle": "Dual QC & Flexible Transit",
+    "homeTransitCopyLead": "Inspected at origin and destination, shipped via air (8–14 days) or sea (30–40 days) with ",
+    "homeTransitCopyTerm": "custom",
+    "homeTransitCopyTail": " order support.",
+    "tradeService": "Trade service",
+    "importChina": "Import from China",
+    "businessImportIntro": "AI-assisted sourcing, two-stage QC, and air or sea freight from China to Indonesia.",
+    "exportIndonesia": "Export from Indonesia",
+    "businessExportIntro": "Connecting Indonesian commodities and products to China and international markets.",
+    "faq4": "How long does shipping take?",
+    "serviceFreightNote": "Estimates start when goods arrive at our Guangzhou warehouse. We confirm the estimate in your quote.",
+    "byAir": "BY AIR",
+    "airDays": "8–14 days",
+    "bySea": "BY SEA",
+    "seaDays": "30–40 days",
+    "businessLines": "BUSINESS LINES",
+    "businessHeading": "Built for China Imports and Indonesian Exports.",
+    "businessIntro": "Select a trade channel to explore Fasmart operations."
+  },
+  "id": {
+    "heroHeadingLead": "jasa impor, titip beli",
+    "heroHeadingTail": "dan export terpadu",
+    "heroIntro": "Berpengalaman 20 tahun dalam operasional impor dan dukungan gudang di China serta Indonesia, Fasmart adalah partner tepercaya Anda untuk perdagangan global dan pengadaan produk.",
+    "heroQuote": "Minta Penawaran",
+    "heroPhoto": "Kapal kontainer bersandar di terminal kargo pada malam hari",
+    "homeHighlightsLabel": "Layanan pengadaan dan perdagangan Fasmart",
+    "homeSourcingTitle": "Sourcing China Berbasis AI",
+    "homeSourcingCopyLead": "Penyaringan harga dan supplier secara cerdas yang divalidasi langsung oleh tim ",
+    "homeSourcingCopyTerm": "purchasing",
+    "homeSourcingCopyTail": " kami di China.",
+    "homeExportTitle": "Dukungan Ekspor Lintas Negara",
+    "homeExportCopy": "Jalur ekspor terarah untuk membawa komoditas dan produk Indonesia menembus pasar China dan global.",
+    "homeTransitTitle": "QC Ganda & Jalur Kirim Fleksibel",
+    "homeTransitCopyLead": "Inspeksi di asal dan tujuan, pengiriman udara (8–14 hari) atau laut (30–40 hari), serta dukungan pesanan ",
+    "homeTransitCopyTerm": "custom",
+    "homeTransitCopyTail": ".",
+    "tradeService": "Layanan perdagangan",
+    "importChina": "Impor dari China",
+    "businessImportIntro": "Sourcing berbasis AI, QC dua tahap, serta pengiriman udara atau laut dari China ke Indonesia.",
+    "exportIndonesia": "Ekspor dari Indonesia",
+    "businessExportIntro": "Menghubungkan komoditas dan produk Indonesia ke pasar China serta internasional.",
+    "faq4": "Berapa lama pengirimannya?",
+    "serviceFreightNote": "Estimasi dihitung sejak barang tiba di gudang kami di Guangzhou. Durasi dikonfirmasi dalam penawaran.",
+    "byAir": "UDARA",
+    "airDays": "8–14 hari",
+    "bySea": "LAUT",
+    "seaDays": "30–40 hari",
+    "businessLines": "LINI BISNIS",
+    "businessHeading": "Dirancang untuk Impor China dan Ekspor Indonesia.",
+    "businessIntro": "Pilih jalur layanan untuk melihat operasional Fasmart."
+  },
+  "zh": {
+    "heroHeadingLead": "一站式采购、",
+    "heroHeadingTail": "进口与出口解决方案",
+    "heroIntro": "凭借 20 年进口运营经验和中国、印度尼西亚两地的仓储支持，Fasmart 是您值得信赖的全球贸易和产品采购合作伙伴。",
+    "heroQuote": "获取报价",
+    "heroPhoto": "夜间停靠在灯火通明的货运码头的集装箱船",
+    "homeHighlightsLabel": "Fasmart 采购与贸易服务",
+    "homeSourcingTitle": "AI 驱动的中国采购",
+    "homeSourcingCopyLead": "智能筛选价格与供应商，由我们在中国的",
+    "homeSourcingCopyTerm": "采购",
+    "homeSourcingCopyTail": "团队核实。",
+    "homeExportTitle": "跨境出口支持",
+    "homeExportCopy": "通过专门的出口渠道，将印度尼西亚的大宗商品和产品引入中国及全球市场。",
+    "homeTransitTitle": "双重质检与灵活运输",
+    "homeTransitCopyLead": "在始发地和目的地验货，提供空运（8–14 天）或海运（30–40 天），并支持",
+    "homeTransitCopyTerm": "定制",
+    "homeTransitCopyTail": "订单。",
+    "tradeService": "贸易服务",
+    "importChina": "从中国进口",
+    "businessImportIntro": "提供 AI 辅助采购、两阶段质检，以及从中国到印度尼西亚的空运或海运。",
+    "exportIndonesia": "从印度尼西亚出口",
+    "businessExportIntro": "将印度尼西亚的大宗商品和产品连接至中国及国际市场。",
+    "faq4": "运输需要多长时间？",
+    "serviceFreightNote": "预计时效从货物到达广州仓库起算，具体时效以报价为准。",
+    "byAir": "空运",
+    "airDays": "8–14 天",
+    "bySea": "海运",
+    "seaDays": "30–40 天",
+    "businessLines": "业务板块",
+    "businessHeading": "专注中国进口与印度尼西亚出口。",
+    "businessIntro": "选择贸易服务，了解 Fasmart 如何开展业务。"
+  }
+};
+const language = document.querySelector('select');
+const section = document.getElementById('comparison');
+const preview = document.querySelector('main');
+const services = section.querySelector('[data-layout~="d"] .hm-ledger-band');
+function sizeOverlap() {
+  if (preview.dataset.active === 'd') {
+    preview.style.setProperty('--panel-overlap', services.getBoundingClientRect().height / 2 + 'px');
+  }
+}
+new ResizeObserver(sizeOverlap).observe(services);
+function frameSection() {
+  sizeOverlap();
+  const offset = document.querySelector('.review').offsetHeight + Math.min(180, innerHeight * .18);
+  const bounds = section.getBoundingClientRect();
+  let top = bounds.top - offset;
+  if (preview.dataset.active === 'd' && innerWidth > 900) {
+    // Show as much of the hero as fits above the entire floating panel.
+    top = Math.min(top, bounds.bottom + 24 - innerHeight);
+  }
+  window.scrollTo(0, window.scrollY + top);
+}
+function switchLayout(id) {
+  preview.dataset.active = id;
+  document.querySelectorAll('[data-layout]').forEach(panel => panel.hidden = !panel.dataset.layout.split(' ').includes(id));
+  document.querySelectorAll('[data-switch]').forEach(button => button.setAttribute('aria-pressed', button.dataset.switch === id));
+  frameSection();
+}
+function translate() {
+  const lang = language.value;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  for (const [attr,target] of [['data-t','textContent'],['data-t-label','ariaLabel'],['data-t-alt','alt']]) {
+    document.querySelectorAll('['+attr+']').forEach(el => el[target] = translations[lang][el.getAttribute(attr)]);
+  }
+  document.querySelectorAll('main a').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('lang',lang);
+    link.href = url.href;
+  });
+  frameSection();
+}
+document.querySelectorAll('[data-switch]').forEach(button => {
+  button.addEventListener('click', () => switchLayout(button.dataset.switch));
+});
+language.addEventListener('change', translate);
+translate();
+document.fonts.ready.then(frameSection);
+</script>
+</body>
+</html>
