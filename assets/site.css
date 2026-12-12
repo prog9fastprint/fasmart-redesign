@@ -3957,10 +3957,9 @@ body[data-page="import"] .footer-bottom {
 .portfolio-feature-media img {
   display: block;
   width: 100%;
-  height: clamp(14rem, 25vw, 25rem);
-  padding: clamp(.75rem, 2vw, 1.75rem);
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  height: clamp(14rem, 21vw, 21rem);
+  object-fit: cover;
+  object-position: center;
 }
 .portfolio-feature-media figcaption {
   padding: .65rem var(--portfolio-inset);
