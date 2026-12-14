@@ -1,0 +1,17 @@
+﻿.fas-hero{box-sizing:border-box;position:relative;isolation:isolate;background:#0d0d0b;color:#fffef9;display:flex;align-items:center;min-height:clamp(540px,47.5vw,680px);padding:72px 0 42px;width:100%;overflow:hidden}
+.fas-hero picture{position:absolute;inset:0 0 0 36%;z-index:-2}
+.fas-hero img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.fas-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0d0b 36%,#0d0d0bf9 43%,#0d0d0b94 52%,transparent 68%);z-index:-1}
+.fas-hero .fas-inner{width:min(85%,1320px);margin:auto}
+.fas-hero h1{color:inherit;font:700 clamp(46px,4.35vw,72px)/1.09 "Plus Jakarta Sans",Inter,Arial,sans-serif;letter-spacing:-.04em;max-width:50%;margin:0;text-transform:none}
+.fas-hero p{font:400 clamp(17px,1.31vw,20px)/1.58 Inter,Arial,sans-serif;max-width:47.5%;margin:24px 0 36px;color:#e0dcd4}
+.fas-hero .fas-link{display:inline-flex;align-items:center;gap:11px;min-height:50px;padding:0 22px;background:#f1c243;border-radius:4px;color:#171713;font:700 15px/1.4 Inter,Arial,sans-serif;text-decoration:none}
+.fas-link:hover{background:#ffda69}.fas-link:focus-visible{outline:3px solid white;outline-offset:4px}
+.fas-trail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:600 14px/1.45 Inter,Arial,sans-serif;margin-bottom:32px;color:#fffdf9}
+.fas-trail a{color:#e5e0da;text-decoration:none}.fas-trail a:hover{text-decoration:underline}.fas-trail i{color:#beb9b0;font-style:normal}
+#panel-import.trade-page{padding-top:0}#import-benefits{position:relative;z-index:1}#featured{scroll-margin-top:70px}
+@media(max-width:899px){.fas-hero{padding:56px 0;min-height:490px}.fas-hero .fas-inner{width:88%}.fas-hero picture{left:20%}.fas-hero:before{background:linear-gradient(90deg,#0d0d0b 20%,#0d0d0bde 45%,#0d0d0b22 100%)}.fas-hero h1,.fas-hero p{max-width:66%}}
+@media(max-width:640px){.fas-hero{padding:clamp(140px,40vw,230px) 0 46px;min-height:0}.fas-hero picture{inset:0 0 auto;height:clamp(285px,74vw,480px)}.fas-hero:before{background:linear-gradient(#0d0d0b05 0%,#0d0d0b66 31%,#0d0d0b 94%);height:clamp(285px,74vw,480px)}.fas-hero h1,.fas-hero p{max-width:100%}.fas-hero h1{font-size:clamp(36px,9.6vw,48px);text-wrap:balance}.fas-hero p{font-size:16px;margin:18px 0 26px}.fas-trail{font-size:12px;margin-bottom:18px;gap:7px;text-shadow:0 1px 4px #000}.fas-hero .fas-inner{text-shadow:0 1px 6px #0008}.fas-link{text-shadow:none}}
+.fas-hero h1 [data-t="serviceHeroTail"]{display:block}
+@media(min-width:900px){.fas-hero{min-height:clamp(540px,46.875vw,680px)}}
+@media(max-width:640px){.fas-hero{padding-bottom:70px}.fas-hero .fas-link{max-width:100%}.fas-hero h1 [data-t="serviceHeroTail"]{display:inline}}

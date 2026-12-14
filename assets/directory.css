@@ -1,0 +1,41 @@
+﻿#locations .china{display:grid;grid-template-columns:32% 1fr auto;gap:clamp(16px,2vw,32px);padding:0 3% 0 0;margin:0 0 64px;overflow:hidden;border-radius:16px;border:1px solid #e8dfcc;background:white;box-shadow:0 8px 24px #422e000c}
+#locations .china>div:first-child{background:#f3c445;padding:32px 9%;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#locations .china h2{font-size:clamp(26px,2.2vw,34px);margin:0}
+#locations .china>div:nth-child(2){padding:32px 0}
+#locations .china h3{margin:0 0 10px}
+#locations .china address{margin:0}
+#locations .china>a{border-radius:9px;padding:15px 18px}
+#locations .china>a:before{display:none}
+#locations .china>a:hover{background:#39372f;text-decoration:none}
+#locations .panorama{background:linear-gradient(90deg,#11110ffa,#151512ed 42%,#10100f77),url(import-container-terminal.webp) center 55%/cover;color:white;border:0}
+#locations .panorama>div:first-child{background:none;color:white}
+#locations .panorama svg{color:#f3c445}
+#locations .panorama address{color:#fff}
+#locations .panorama>a{background:#f3c445;color:#171715}
+#locations .panorama>a:hover{background:#ffdb75}
+@media(max-width:1000px){
+#locations .china{grid-template-columns:36% 1fr;gap:0 24px}
+#locations .china>div:first-child{grid-row:span 2}
+#locations .china>div:nth-child(2){padding:25px 0 16px}
+#locations .china>a{justify-self:start;margin-bottom:24px}
+}
+@media(max-width:760px){
+#locations .china{grid-template-columns:1fr;padding:0;margin-bottom:36px}
+#locations .china>div:first-child{flex-direction:row;justify-content:start;align-items:center;padding:20px}
+#locations .china>div:nth-child(2){padding:20px}
+#locations .china>a{margin-left:20px}
+#locations .china>div:first-child svg{width:32px}
+#locations .panorama>div:first-child{padding-bottom:0}
+}
+
+@media(min-width:1001px){#locations .china{grid-template-columns:33% 1fr auto}}
+
+#locations .branches h3 small{font:500 13px Inter,Arial;letter-spacing:0;text-transform:none;color:#67645d;margin-top:5px}
+#locations .branches article{box-shadow:0 5px 16px #39280009}
+#locations .branches a{display:inline-block}
+@media(max-width:680px){
+#locations .branches{gap:12px;margin-top:20px}
+#locations .branches article{padding:18px}
+#locations .branches h3{font-size:22px;margin-bottom:12px}
+#locations .branches address{margin-bottom:12px}
+}
