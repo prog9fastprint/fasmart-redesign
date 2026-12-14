@@ -29,7 +29,7 @@
 </style><style>
 .options{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.options span{padding:3px 9px;border:1px solid #ccc6ba;border-radius:4px;font-size:12px;font-weight:600;background:#fffdf8}
 .variants{border:0;padding:0;margin:22px 0 0}.variants legend{padding:0;font-size:14px;font-weight:700;margin-bottom:9px}.variants label{position:relative;display:inline-block;margin-right:8px;cursor:pointer}.variants input{position:absolute;opacity:0}.variants span{display:inline-block;padding:10px 18px;border-radius:4px;border:1px solid #cdc6b7;font-size:14px;font-weight:600}.variants input:checked+span{color:white;background:#191916;border-color:#191916;box-shadow:inset 0 -3px #f1c243}.variants input:focus-visible+span{outline:2px solid #06c;outline-offset:3px}
-</style><link rel="stylesheet" href="../../assets/fonts.css"><link rel="stylesheet" href="../../assets/navigation.css"><script defer src="../../assets/navigation.js"></script><header class="site-header" data-portfolio>
+</style><link rel="stylesheet" href="../../assets/fonts.css"><link rel="stylesheet" href="../../assets/navigation.css"><script defer src="../../assets/portfolio-i18n.js"></script><script defer src="../../assets/navigation.js"></script><header class="site-header" data-portfolio>
     <div class="w site-header-inner">
       <a class="site-brand" href="../../index.html#home" data-page-href="../../index.html#home">
         <img src="../../assets/FASMART-light.png" alt="Fasmart — Connecting Global Markets">
@@ -86,8 +86,8 @@ if(photos.length>1){
  photos.forEach(photo=>{const b=document.createElement('button');b.append(photo.cloneNode(true));strip.append(b)});big.after(strip);
 }
 setup();
-const label=c.closest('fieldset').querySelector('legend').textContent.slice(6);
-for(const dt of document.querySelectorAll('.pair dt'))if(dt.textContent===label)dt.nextElementSibling.textContent=c.nextElementSibling.textContent;
+const label=c.dataset.summary.split(':')[0];
+for(const dt of document.querySelectorAll('.pair dt'))if((dt.dataset.variantKey||dt.textContent)===label)dt.nextElementSibling.textContent=c.nextElementSibling.textContent;
 }
 if(choices.length){
 choose(choices.find(c=>c.value===new URLSearchParams(location.search).get('varian'))||choices[0]);
@@ -178,39 +178,7 @@ big.ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(buttons.length&&
 <label>WhatsApp / telepon <em>(opsional)</em><input name="phone" type="tel" autocomplete="tel" placeholder="+62 8xx xxxx xxxx"></label>
 <label>Pesan<textarea name="message" required placeholder="Tuliskan kebutuhan Anda atau tempel tautan produk"></textarea></label></div>
 <div class="send"><button class="btn" value="wa">Lanjut via WhatsApp</button><button class="btn outline" value="email">Lanjut via Email</button></div><p>Periksa dan kirim pesan di aplikasi email atau WhatsApp Anda.</p></form></div></div></div>
-<script>
-const quickPhone=document.getElementById('quick-phone');
-quickPhone.addEventListener('input',()=>quickPhone.setCustomValidity(''));
-function contactURL(form,method){
-const data=new FormData(form);
-const lines=['Halo Fasmart, saya ingin mengajukan permintaan impor Mesin Penyaring Minyak 45 L.'];
-if(form.id==='quick'){
- lines[0]='Halo Fasmart, saya tertarik dengan layanan '+data.get('need')+'.';
- if(' Mesin Penyaring Minyak 45 L'.trim() && data.get('need')!=='Ekspor dari Indonesia') lines.push('Referensi produk: Mesin Penyaring Minyak 45 L');
- method='wa';
- const phone=data.get('phone').trim().replace(/[\s()-]/g,'');
- if(!/^\+?[0-9]{8,15}$/.test(phone)||/^\+?0+$/.test(phone)){
- quickPhone.setCustomValidity('Masukkan nomor WhatsApp yang terdiri dari 8 sampai 15 angka.');
- quickPhone.reportValidity();
- return null;
- }
- lines.push('Mohon hubungi saya melalui WhatsApp.');
-}
-for(const [key,label] of Object.entries({person:'Nama',company:'Perusahaan',email:'Email',phone:'WhatsApp',message:'Pesan'})){
-const val=data.get(key)?.trim(); if(val)lines.push(label+': '+val)
-}
-const chosen=document.querySelector('.variants input:checked');if(chosen && data.get('need')!=='Ekspor dari Indonesia')lines.push(chosen.dataset.summary);
-const body=encodeURIComponent(lines.join('\n'));
-return method==='email'?'mailto:hello@fasmart.id?subject='+encodeURIComponent('Permintaan impor Mesin Penyaring Minyak 45 L')+'&body='+body:'https://wa.me/6285810457888?text='+body;
-}
-for(const form of document.querySelectorAll('#contact form')){
- form.addEventListener('submit',e=>{
- e.preventDefault();
- const target=contactURL(form,e.submitter?.value);
- if(target)window.location.href=target;
- });
-}
-</script></html>
+</html>
 
 
 

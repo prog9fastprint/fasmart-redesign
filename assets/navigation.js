@@ -73,7 +73,7 @@ function syncLabels(language){
  a.href=url.href;
  });
  if(portfolio){
- siteHeader.lang=language==='zh'?'zh-Hans':language;
+ siteHeader.lang=language==='zh'?'zh-Hans':language;window.dispatchEvent(new CustomEvent('fasmart:language',{detail:language}));
  document.querySelectorAll('a[href]').forEach(a=>{
  if(siteHeader.contains(a)||!a.getAttribute('href').split(/[?#]/)[0].endsWith('.html')) return;
  const url=new URL(a.href);
@@ -82,7 +82,7 @@ function syncLabels(language){
  }
 }
 const initial=new URL(location.href).searchParams.get('lang');
-syncLabels(Object.hasOwn(labels,initial)?initial:(portfolio?'id':'en'));
+syncLabels(Object.hasOwn(labels,initial)?initial:'en');
 if(portfolio)header.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{
  const url=new URL(location.href);url.searchParams.set('lang',b.dataset.language);
  history.replaceState(null,'',url);syncLabels(b.dataset.language);
