@@ -46,30 +46,41 @@
     .offer figure { aspect-ratio: 790 / 530; overflow: hidden; }
     .offer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
     .cta { display: inline-block; padding: 12px 18px; border-radius: 4px; background: #f1c243; color: #191916; font-weight: 700; text-decoration: none; }
-    .gallery { padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid #413f37; }
+    .gallery { padding-block: clamp(40px, 6vw, 88px); border-top: 1px solid #413f37; }
     .gallery p { color: #ded8cb; }
     .gallery { background: #111110; }
     .gallery .label, .gallery a { color: #f5b82e; }
     .gallery .intro { color: #aaa9a2; }
-    .feature-panel { padding: clamp(16px, 3vw, 30px); border: 1px solid #836426; background: linear-gradient(135deg, #2b2518, #171715 65%); }
-    .featured { margin-top: 20px; }
-    .other-panel { margin-top: 28px; }
-    .other-panel > h3 { font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: #c3beb0; }
-    .other-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .feature-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 1px solid #836426; background: radial-gradient(ellipse at 100% 0%, #31281a, #1a1915 68%); }
+    .feature-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 54px); }
+    .feature-content > .label { margin-bottom: 16px; }
+    .feature-content > h3 { margin-bottom: 7px; }
+    .feature-size { color: #d7c7a4; font-size: .9rem; }
+    .feature-content > a { align-self: flex-start; margin-top: 18px; font-weight: 600; }
+    .other-panel { margin-top: clamp(32px, 5vw, 60px); }
+    .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); color: #fffdf7; }
+    .other-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .sample-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #3d3a31; background: #191917; }
+    @media (min-width: 1001px) {
+      .other-sizes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .sample-card { grid-column: span 2; }
+      .sample-card:nth-last-child(-n + 2) { grid-column: span 3; }
+      .sample-card .sample-photo img { height: 185px; aspect-ratio: auto; }
+    }
     .sample-card:hover, .sample-card:focus-within { border-color: #a37a24; }
-    .spotlight { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border-color: #7c612d; }
+    .feature-panel > .sample-photo { height: 100%; border-right: 1px solid #836426; }
     .sample-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #f2f0e9; }
     .sample-photo::after { content: "+"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 4px; background: #191916; color: #fffdf7; font-size: 1.1rem; }
-    .sample-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: scale-down; }
-    .spotlight .sample-photo img { height: 100%; min-height: 200px; aspect-ratio: auto; }
+    .sample-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 60%; }
+    .feature-panel > .sample-photo img { height: 100%; min-height: 320px; max-height: 460px; aspect-ratio: auto; }
     .sample-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(14px, 2vw, 24px); }
     .sample-copy h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 8px; }
     .sample-copy strong { color: #f5b82e; }
     .sample-copy p { margin: 8px 0 12px; font-size: .9rem; }
     .sample-copy a { margin-top: auto; padding-top: 10px; border-top: 1px solid #3d3a31; font-size: .85rem; }
-    .wash-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-    .wash-checks details { border: 1px solid #51462d; padding: 12px 14px; background: #1e1c17; }
+    .wash-checks { margin-top: 6px; }
+    .wash-checks details { border-top: 1px solid #51462d; padding: 9px 0; }
+    .wash-checks details:last-child { border-bottom: 1px solid #51462d; }
     .wash-checks summary { color: #f5b82e; cursor: pointer; font-weight: 600; }
     .wash-checks p { margin: 8px 0 0; font-size: .9rem; }
     [hidden] { display: none !important; }
@@ -85,11 +96,13 @@
     dialog form { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
     dialog button { min-height: 40px; padding: 6px 12px; border: 1px solid #605744; border-radius: 4px; background: #242421; color: #fffdf7; font: inherit; cursor: pointer; }
     dialog img { display: block; max-width: 100%; max-height: 74vh; margin: auto; object-fit: contain; }
-    @media (max-width: 1000px) { .other-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1000px) { .other-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
-      .offer, .spotlight, .wash-checks { grid-template-columns: minmax(0, 1fr); }
+      .offer, .feature-panel, .other-sizes { grid-template-columns: minmax(0, 1fr); }
+      .feature-panel > .sample-photo { border-right: 0; border-bottom: 1px solid #836426; }
+      .feature-panel > .sample-photo img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
       .offer { gap: 24px; }
-      .other-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .other-sizes { gap: 14px; }
       .sample-copy { overflow-wrap: anywhere; }
     }
     .gallery { scroll-margin-top: 84px; }
@@ -146,14 +159,17 @@
         <h2 id="gallery-title">Pumice Sample Gallery</h2>
         <p class="intro">Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.</p>
         <section class="feature-panel" aria-labelledby="denim-title">
-          <span class="label">Primary export focus · garment and denim laundry</span>
-          <h3 id="denim-title">Denim Stone Washing</h3>
-          <div class="featured"></div>
+          <div class="feature-content">
+            <span class="label">Garment and denim laundry</span>
+            <h3 id="denim-title">Denim Stone Washing</h3>
+            <p class="feature-size">2–3 cm sample</p>
             <section class="wash-checks" aria-label="Wash trial checks">
               <details open><summary>Wash finish</summary><p>Compare the abrasion effect and consistency across the fabric.</p></details>
               <details><summary>Stone breakdown</summary><p>Check how much the stones chip or break down and how much dust or residue remains.</p></details>
               <details><summary>Fabric condition</summary><p>Check for unwanted fabric damage with your denim and equipment.</p></details>
             </section>
+            <a href="https://sys.fastprint.co.id/pumice/solutions/denim-stonewash/">Read application guide</a>
+          </div>
         </section>
         <section class="other-panel" aria-labelledby="other-title">
           <h3 id="other-title">Other industrial and horticultural samples</h3>
@@ -176,7 +192,7 @@
       ['1–2 cm', '1-2cm', 'Pond biofiltration', 'When evaluating a coarser filter medium, check that it fits the chamber and allows the intended flow.', 'aquarium-biofilter'],
       ['2–3 cm', '2-3cm', 'Denim stone washing', 'In a wash trial, check the finish, how the stones break down and whether they damage the fabric.', 'denim-stonewash']
     ];
-    const featured = document.querySelector('.featured');
+    const featured = document.querySelector('.feature-panel');
     const otherSizes = document.querySelector('.other-sizes');
     const dialog = document.querySelector('dialog');
     const dialogImage = dialog.querySelector('img');
@@ -184,9 +200,6 @@
 
     for (const [size, file, application, detail, guidePath] of samples) {
       const isDenim = guidePath === 'denim-stonewash';
-      const card = document.createElement('article');
-      card.className = isDenim ? 'sample-card spotlight' : 'sample-card';
-
       const photoButton = document.createElement('button');
       photoButton.type = 'button';
       photoButton.className = 'sample-photo';
@@ -202,7 +215,13 @@
         dialogImage.alt = 'Pumice sample, ' + size;
         dialog.showModal();
       });
+      if (isDenim) {
+        featured.prepend(photoButton);
+        continue;
+      }
 
+      const card = document.createElement('article');
+      card.className = 'sample-card';
       const copy = document.createElement('div');
       copy.className = 'sample-copy';
       const heading = document.createElement('h3');
@@ -216,8 +235,7 @@
       link.textContent = 'Read application guide';
       copy.append(heading, title, paragraph, link);
       card.append(photoButton, copy);
-      if (isDenim) featured.prepend(card);
-      else otherSizes.append(card);
+      otherSizes.append(card);
     }
 
   </script>
