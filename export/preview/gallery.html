@@ -152,10 +152,10 @@
   #export-capabilities .steps { gap: 48px; }
   #export-capabilities .steps > li { position: relative; min-width: 0; padding: 18px !important; border: 0; background: #fffdf7; }
   #export-capabilities .steps > li svg { position: static; margin-bottom: 14px; }
-  #export-capabilities .step-arrow { position: absolute; display: grid; place-items: center; inset-block-start: calc(58% - 13px); inset-inline-end: -46px; width: 44px; height: 26px; border-radius: 4px; background: #191917; color: #f1c243; pointer-events: none; }
+  #export-capabilities .step-arrow { position: absolute; display: grid; place-items: center; inset-block-start: calc(58% - 13px); inset-inline-end: -46px; width: 44px; height: 26px; color: #191917; pointer-events: none; }
   #export-capabilities .steps .step-arrow svg { position: static; width: 38px; height: 18px; padding: 0; margin: 0; background: transparent; color: inherit; }
-  #export-capabilities .step-arrow .step-trail { stroke-dasharray: 2.5 3.5; opacity: .8; }
-  #export-capabilities .step-arrow .step-progress { stroke: #ffe481; stroke-width: 2.1; stroke-dasharray: 30 140; stroke-dashoffset: 30; }
+  #export-capabilities .step-arrow .step-trail { stroke-dasharray: 2.5 3.5; }
+  #export-capabilities .step-arrow .step-progress { stroke: #f1c243; stroke-width: 2.6; stroke-dasharray: 30 140; stroke-dashoffset: 30; opacity: 0; }
   @media (min-width: 761px) and (max-width: 1050px) {
     #export-capabilities .steps > li:nth-child(2) .step-arrow { inset-block-start: auto; inset-block-end: -37px; inset-inline-end: calc(50% - 22px); rotate: 90deg; }
   }
@@ -163,13 +163,14 @@
     #export-capabilities .step-arrow { inset-block-start: auto; inset-block-end: -37px; inset-inline-end: calc(50% - 22px); rotate: 90deg; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #export-capabilities .step-progress { animation: export-corridor-sweep 2.7s linear infinite; animation-play-state: paused; }
+    #export-capabilities .step-progress { animation: export-corridor-sweep 4.5s linear infinite; animation-play-state: paused; }
     #export-capabilities[data-in-view="true"] .step-progress { animation-play-state: running; }
-    #export-capabilities .steps > li:nth-child(2) .step-progress { animation-delay: .45s; }
-    #export-capabilities .steps > li:nth-child(3) .step-progress { animation-delay: .9s; }
+    #export-capabilities .steps > li:nth-child(2) .step-progress { animation-delay: 1.5s; }
+    #export-capabilities .steps > li:nth-child(3) .step-progress { animation-delay: 3s; }
     @keyframes export-corridor-sweep {
-      0% { stroke-dashoffset: 30; }
-      70%, 100% { stroke-dashoffset: -110; }
+      0% { stroke-dashoffset: 30; opacity: 1; }
+      33.333% { stroke-dashoffset: -104; opacity: 1; }
+      33.334%, 100% { stroke-dashoffset: -104; opacity: 0; }
     }
   }
 </style></head>
@@ -417,7 +418,7 @@
             <img src="../../assets/image-e78ea57a947d477b.png" alt="" style="height:40px; width:auto">
             <img src="../../assets/image-a0ffb7e25e77d9fc.png" alt="Fasmart" style="height:24px; width:auto">
           </div>
-          <div class="footer-brand-tagline"><span data-t="footerTagline">Connecting Global Markets.</span></div>
+          <div class="footer-brand-tagline"><span data-t="footerBrandLine" lang="en">Connecting Global Markets</span></div>
           <p class="footer-brand-description"><span data-t="footerAbout">A Fastprint Group business unit for international trade.</span></p>
         </div>
         <div><div style="color:#FFFDF7; font-weight:700; margin-bottom:14px"><span data-t="navBusiness">Our Business</span></div><div style="display:grid; gap:10px"><a href="../../import/index.html" data-page-href="../../import/index.html"><span data-t="fasmartImport">Fasmart Import</span></a><a href="../../import/portfolio/index.html#custom-hologram" data-page-href="../../import/portfolio/index.html#custom-hologram"><span data-t="hologram">Custom Hologram</span></a><a href="../index.html" data-page-href="../index.html"><span data-t="fasmartExport">Fasmart Export</span></a></div></div>
@@ -446,6 +447,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=export-flow" defer></script>
+<script src="../../assets/site.js?v=sequential-flow" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
