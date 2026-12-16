@@ -70,7 +70,7 @@
     .sample-card:hover, .sample-card:focus-within { border-color: #a37a24; }
     .feature-panel > .sample-photo { height: 100%; border-right: 1px solid #836426; }
     .sample-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #f2f0e9; }
-    .sample-photo::after { content: "+"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 4px; background: #191916; color: #fffdf7; font-size: 1.1rem; }
+    .sample-photo-label { position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 4px; background: #191916; color: #fffdf7; font: 600 .75rem/1.4 Inter, Arial, sans-serif; }
     .sample-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 60%; }
     .feature-panel > .sample-photo img { height: 100%; min-height: 320px; max-height: 460px; aspect-ratio: auto; }
     .sample-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(14px, 2vw, 24px); }
@@ -230,7 +230,11 @@
       image.src = base + 'assets/grade-' + file + '.webp';
       image.alt = '';
       image.loading = 'lazy';
-      photoButton.append(image);
+      const label = document.createElement('span');
+      label.className = 'sample-photo-label';
+      label.dataset.t = 'galleryPhotoLabel';
+      label.textContent = 'Actual sample';
+      photoButton.append(image, label);
       photoButton.addEventListener('click', () => {
         dialogTitle.textContent = size;
         dialogImage.src = image.src;
@@ -370,6 +374,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=gallery-cards" defer></script>
+<script src="../../assets/site.js?v=sample-label" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
