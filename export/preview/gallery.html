@@ -43,12 +43,19 @@
     .label::before { display: inline-block; width: 25px; height: 2px; margin: 0 9px 3px 0; background: #f1c243; content: ""; }
     figure { margin: 0; border: 1px solid #d5cebe; }
     .offer figure { aspect-ratio: 790 / 505; overflow: hidden; }
-    .offer-photo { display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: zoom-in; }
+    .offer-photo { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: zoom-in; }
     .offer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .offer .industry-photo { position: absolute; inset: 0; opacity: 0; object-position: center 60%; }
+    .offer:has(a[href="#sample-denim"]:is(:hover, :focus-visible)) .industry-photo[data-industry="denim"],
+    .offer:has(a[href="#sample-construction"]:is(:hover, :focus-visible)) .industry-photo[data-industry="construction"],
+    .offer:has(a[href="#sample-growing"]:is(:hover, :focus-visible)) .industry-photo[data-industry="growing"],
+    .offer:has(a[href="#sample-filtration"]:is(:hover, :focus-visible)) .industry-photo[data-industry="filtration"] { opacity: 1; }
     .cta { display: inline-block; padding: 12px 18px; border-radius: 4px; background: #f1c243; color: #191916; font-weight: 700; text-decoration: none; }
-    .industry-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
-    .industry-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 5px 12px; border: 1px solid #d5cbb7; border-radius: 4px; color: #514023; text-decoration: none; font-weight: 600; font-size: .875rem; }
-    .industry-links a:hover, .industry-links a:focus-visible { background: #f5ebd4; border-color: #9f7625; }
+    .industry-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 22px 0 0; }
+    .industry-links a { display: inline-flex; align-items: center; min-height: 42px; padding: 5px 8px; border: 1px solid #d5cbb7; border-radius: 4px; color: #514023; text-decoration: none; white-space: nowrap; font-weight: 600; font-size: .8125rem; }
+    .industry-links .cta { padding-inline: 10px; border-color: #f1c243; font-weight: 700; }
+    .industry-links a:not(.cta):is(:hover, :focus-visible) { background: #f5ebd4; border-color: #9f7625; }
+    .industry-links .cta:is(:hover, :focus-visible) { background: #ffdb72; border-color: #9f7625; }
     .gallery { padding-block: clamp(40px, 6vw, 88px); border-block: 1px solid #ded5c2; }
     .gallery p, .gallery .intro { color: #514b40; }
     .gallery .label, .gallery a { color: #745113; }
@@ -89,6 +96,8 @@
     [hidden] { display: none !important; }
     :focus-visible { outline: 2px solid #f5b82e; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
+      .offer .industry-photo { transition: opacity .18s ease; }
+      .industry-links a { transition: background-color .18s ease, border-color .18s ease; }
       .sample-card { transition: border-color .2s ease; }
       .sample-photo img { transition: transform .22s ease; }
       .sample-photo:hover img, .sample-photo:focus-visible img { transform: scale(1.035); }
@@ -114,6 +123,7 @@
     }
     .photo-stage.is-quarter-turn img { max-width: 100cqh; max-height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
     @media (max-width: 1000px) { .other-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1001px) and (max-width: 1280px) { .offer { width: 90%; gap: 32px; } }
     @media (max-width: 640px) {
       .offer, .feature-panel, .other-sizes { grid-template-columns: minmax(0, 1fr); }
       .feature-panel > .sample-photo { border-right: 0; border-bottom: 1px solid #c9af7a; }
@@ -164,6 +174,10 @@
       <figure>
         <button type="button" class="offer-photo" data-t-label="galleryEnlarge" aria-label="Enlarge sample photo">
           <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Close-up of Indonesian pumice stones" data-t-alt="galleryHeroAlt">
+          <img class="industry-photo" data-industry="denim" src="https://sys.fastprint.co.id/pumice/assets/grade-2-3cm.webp" alt="" aria-hidden="true" loading="lazy">
+          <img class="industry-photo" data-industry="construction" src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" alt="" aria-hidden="true" loading="lazy">
+          <img class="industry-photo" data-industry="growing" src="https://sys.fastprint.co.id/pumice/assets/grade-1-3.webp" alt="" aria-hidden="true" loading="lazy">
+          <img class="industry-photo" data-industry="filtration" src="https://sys.fastprint.co.id/pumice/assets/grade-3-6.webp" alt="" aria-hidden="true" loading="lazy">
         </button>
       </figure>
       <div>
@@ -175,8 +189,8 @@
           <a href="#sample-construction" data-t="galleryLinkConstruction">Construction</a>
           <a href="#sample-growing" data-t="galleryLinkGrowing">Growing media</a>
           <a href="#sample-filtration" data-t="galleryLinkFiltration">Filtration</a>
+          <a class="cta" href="#sample-gallery" data-t="galleryExplore">Explore Sample Gallery</a>
         </div>
-        <a class="cta" href="#sample-gallery" data-t="galleryExplore">Explore Sample Gallery</a>
       </div>
     </section>
     <section class="gallery" id="sample-gallery" aria-labelledby="gallery-title">
