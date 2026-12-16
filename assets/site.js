@@ -983,6 +983,8 @@
   "galleryIntro": {"en":"Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.","id":"Bandingkan foto enam ukuran dan lihat hal yang perlu diperiksa untuk stone washing denim, konstruksi, media tanam, dan filtrasi air.","zh":"对比六种实物样品粒径，了解牛仔布石洗、建筑、栽培基质和水过滤的主要测试项目。"},
   "galleryDenimEyebrow": {"en":"Garment and denim laundry","id":"Pencucian garmen dan denim","zh":"服装与牛仔水洗"},
   "galleryDenim": {"en":"Denim Stone Washing","id":"Stone Washing Denim","zh":"牛仔布石洗"},
+  "galleryIndustrySelect": {"en":"Choose an application","id":"Pilih penggunaan industri","zh":"选择应用行业"},
+  "galleryDenimCopy": {"en":"In a wash trial, check the finish, how the stones break down and whether they damage the fabric.","id":"Saat uji pencucian, periksa hasil akhir, pecahan batu, dan kondisi kain.","zh":"在水洗试验中检查磨洗效果、浮石破碎情况及织物是否受损。"},
   "galleryDenimSize": {"en":"2–3 cm sample","id":"Sampel 2–3 cm","zh":"2–3 厘米样品"},
   "galleryWashChecks": {"en":"Wash trial checks","id":"Pemeriksaan uji pencucian","zh":"水洗试验检查项目"},
   "galleryWashFinish": {"en":"Wash finish","id":"Hasil pencucian","zh":"水洗效果"},
