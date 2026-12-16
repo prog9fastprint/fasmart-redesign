@@ -67,8 +67,7 @@
     .feature-content > h3 { margin-bottom: 7px; }
     .feature-content > strong { color: #745113; }
     .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
-    .denim-use { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; margin-bottom: 18px; padding: 5px 10px 5px 5px; border: 1px solid #e2b640; border-radius: 4px; background: #f1c243; color: #191917; font-size: .8rem; font-weight: 800; }
-    .denim-use .trophy-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 4px; background: #191917; color: #f1c243; }
+    .denim-use { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; max-width: 100%; margin-bottom: 18px; color: #745113; font-size: .85rem; font-weight: 700; }
     .denim-use svg, .feature-content .cta svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .feature-content .cta { display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; align-self: flex-start; max-width: 100%; min-height: 48px; margin-top: 4px; padding: 0; border: 1px solid #f1c243; color: #191916; }
     .feature-content .cta > span { display: grid; align-content: center; padding: 10px 14px; }
@@ -77,9 +76,6 @@
     @media (prefers-reduced-motion: no-preference) {
       .consult-arrow svg { transition: transform .18s ease; }
       .feature-content .cta:is(:hover, :focus-visible) .consult-arrow svg { transform: translateY(2px); }
-      .denim-use::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 24%, #fff8da80 50%, transparent 76%); transform: translateX(-110%); pointer-events: none; }
-      .denim-use.is-highlighted::after { animation: denim-shine .85s ease-out .2s both; }
-      @keyframes denim-shine { to { transform: translateX(110%); } }
     }
     .other-panel { margin-top: clamp(32px, 5vw, 60px); }
     .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); }
@@ -233,7 +229,7 @@
         <p class="intro" data-t="galleryIntro">Explore six pumice sample sizes and their uses in denim stone washing, construction, growing media, and water filtration.</p>
         <section class="feature-panel" id="sample-denim" aria-labelledby="sample-size-2-3cm denim-title">
           <div class="feature-content">
-            <span class="denim-use"><span class="trophy-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h8v5a4 4 0 0 1-8 0V3Zm0 2H3v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 2v4m-3 1h6"/></svg></span><span data-t="galleryDenimUse">Best Application</span></span>
+            <span class="denim-use"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8l5-.7z"/></svg><span data-t="galleryDenimUse">Best Application</span></span>
             <h3 id="sample-size-2-3cm">2–3 cm</h3>
             <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
             <p data-t="galleryDenimCopy">Pumice creates a worn finish on denim by gently abrading the fabric during washing.</p>
@@ -268,14 +264,6 @@
       ["2–3 cm","2-3cm","galleryDenim"]
     ];
     const featured = document.querySelector('.feature-panel');
-    const badge = featured.querySelector('.denim-use');
-    const highlight = new IntersectionObserver(([entry], observer) => {
-      if (entry.intersectionRatio >= .65) {
-        badge.classList.add('is-highlighted');
-        observer.disconnect();
-      }
-    }, { threshold: .65 });
-    highlight.observe(badge);
     const otherSizes = document.querySelector('.other-sizes');
     const industryTargets = { '1-3': 'sample-growing', '3-6': 'sample-filtration', '7-10': 'sample-construction' };
     const dialog = document.querySelector('dialog');
