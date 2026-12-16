@@ -24,8 +24,8 @@
     .label { display: block; margin-bottom: 13px; font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
     .label::before { display: inline-block; width: 25px; height: 2px; margin: 0 9px 3px 0; background: #f1c243; content: ""; }
     figure { margin: 0; border: 1px solid #d5cebe; }
-    .offer img { display: block; width: 100%; height: auto; }
-    figcaption { padding: 8px 14px; font-size: .85rem; border-top: 1px solid #d5cebe; }
+    .offer figure { aspect-ratio: 790 / 530; overflow: hidden; }
+    .offer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
     .cta { display: inline-block; padding: 12px 18px; border-radius: 4px; background: #f1c243; color: #191916; font-weight: 700; text-decoration: none; }
     .gallery { padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid #413f37; }
     .gallery p { color: #ded8cb; }
@@ -38,11 +38,22 @@
     .sample img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: scale-down; background: #fcfaf4; }
     .sample-copy { padding: 20px; }
     .note { margin: 18px 0 0; font-size: .875rem; }
+    .view-options { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-block: 18px; }
+    .view-options button { padding-inline: 14px; }
+    .card-nav { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+    .cards { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 28px) / 3); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+    .card { min-width: 0; scroll-snap-align: start; border: 1px solid #6d6759; background: #242421; }
+    .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: scale-down; background: #fcfaf4; }
+    .card-copy { padding: 16px; }
+    .card h3 { font-size: 1.5rem; }
+    .card p { font-size: .9rem; margin-bottom: 12px; }
+    [hidden] { display: none !important; }
     @media (max-width: 740px) {
       .offer, .sample { grid-template-columns: minmax(0, 1fr); }
       .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sample-copy { padding-top: 0; }
       .controls button { font-size: .875rem; }
+      .cards { grid-auto-columns: min(85%, 330px); }
     }
   </style>
 </head>
@@ -51,8 +62,7 @@
   <main>
     <section class="inside offer">
       <figure>
-        <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Actual Indonesian pumice sample, 7–10 mm">
-        <figcaption>Actual sample · <strong>7–10 mm</strong></figcaption>
+        <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Close-up of Indonesian pumice stones">
       </figure>
       <div>
         <span class="label">Export offer</span>
@@ -65,6 +75,18 @@
       <div class="inside">
         <h2 id="gallery-title">Pumice sample gallery</h2>
         <p>Compare six photographed sizes and explore what to check for different applications.</p>
+        <div class="view-options" role="group" aria-label="Gallery layout">
+          <button type="button" data-view="cards" aria-pressed="true">Sliding cards</button>
+          <button type="button" data-view="detail" aria-pressed="false">Single sample</button>
+        </div>
+        <div id="card-view">
+          <div class="card-nav">
+            <button class="arrow" type="button" data-step="-1" aria-label="Scroll cards left">←</button>
+            <button class="arrow" type="button" data-step="1" aria-label="Scroll cards right">→</button>
+          </div>
+          <div class="cards" tabindex="0" aria-label="Scroll through the six sample cards"></div>
+        </div>
+        <div id="detail-view" hidden>
         <div class="controls">
           <button class="arrow" id="previous" type="button" aria-label="Previous size">←</button>
           <div class="sizes" role="group" aria-label="Choose a sample size"></div>
@@ -79,6 +101,7 @@
             <a id="guide" href="https://sys.fastprint.co.id/pumice/solutions/horticulture-bonsai/">Read the Pumice application guide</a>
           </div>
         </article>
+        </div>
         <p class="note">These are examples to evaluate with samples. Confirm the grade and sizing tolerance for your process before ordering.</p>
       </div>
     </section>
@@ -99,6 +122,8 @@
     const applicationHeading = document.querySelector('#application');
     const applicationDetail = document.querySelector('#application-detail');
     const guide = document.querySelector('#guide');
+    const cards = document.querySelector('.cards');
+    const viewButtons = [...document.querySelectorAll('[data-view]')];
     let current = 0;
 
     function selectSample(index) {
@@ -113,12 +138,48 @@
       [...sizeGroup.children].forEach((button, position) => button.setAttribute('aria-pressed', position === current));
     }
 
-    for (const [index, [size]] of samples.entries()) {
+    for (const [index, [size, file, application, detail, guidePath]] of samples.entries()) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = size;
       button.addEventListener('click', () => selectSample(index));
       sizeGroup.append(button);
+
+      const card = document.createElement('article');
+      card.className = 'card';
+      const image = document.createElement('img');
+      image.src = base + 'assets/grade-' + file + '.webp';
+      image.alt = 'Pumice sample, ' + size;
+      image.loading = 'lazy';
+      const copy = document.createElement('div');
+      copy.className = 'card-copy';
+      const heading = document.createElement('h3');
+      heading.textContent = size;
+      const title = document.createElement('strong');
+      title.textContent = application;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = detail;
+      const link = document.createElement('a');
+      link.href = base + 'solutions/' + guidePath + '/';
+      link.textContent = 'Read application guide';
+      copy.append(heading, title, paragraph, link);
+      card.append(image, copy);
+      cards.append(card);
+    }
+    for (const button of viewButtons) {
+      button.addEventListener('click', () => {
+        const showingCards = button.dataset.view === 'cards';
+        document.querySelector('#card-view').hidden = !showingCards;
+        document.querySelector('#detail-view').hidden = showingCards;
+        viewButtons.forEach(option => option.setAttribute('aria-pressed', option === button));
+      });
+    }
+    for (const button of document.querySelectorAll('[data-step]')) {
+      button.addEventListener('click', () => {
+        const step = cards.children[1].offsetLeft - cards.children[0].offsetLeft;
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        cards.scrollBy({ left: step * Number(button.dataset.step), behavior });
+      });
     }
     document.querySelector('#previous').addEventListener('click', () => selectSample(current - 1));
     document.querySelector('#next').addEventListener('click', () => selectSample(current + 1));
