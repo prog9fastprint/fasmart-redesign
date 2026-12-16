@@ -67,7 +67,7 @@
     .feature-content > h3 { margin-bottom: 7px; }
     .feature-content > strong { color: #745113; }
     .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
-    .denim-use { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; margin-bottom: 18px; padding: 6px 10px; border: 1px solid #36332b; border-inline-start: 3px solid #e9b936; border-radius: 4px; background: #191917; color: #f5ca54; font-size: .8rem; font-weight: 700; }
+    .denim-use { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; margin-bottom: 18px; padding: 6px 10px; border: 1px solid #36332b; border-inline-start: 3px solid #e9b936; border-radius: 4px; background: #191917; color: #f5ca54; font-size: .8rem; font-weight: 700; }
     .denim-use svg, .feature-content .cta svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .feature-content .cta { display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; align-self: flex-start; max-width: 100%; min-height: 48px; margin-top: 4px; padding: 0; border: 1px solid #f1c243; color: #191916; }
     .feature-content .cta > span { display: grid; align-content: center; padding: 10px 14px; }
@@ -76,6 +76,9 @@
     @media (prefers-reduced-motion: no-preference) {
       .consult-arrow svg { transition: transform .18s ease; }
       .feature-content .cta:is(:hover, :focus-visible) .consult-arrow svg { transform: translateY(2px); }
+      .denim-use::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 24%, #f5ca5459 50%, transparent 76%); transform: translateX(-110%); pointer-events: none; }
+      .denim-use.is-highlighted::after { animation: denim-shine .85s ease-out .2s both; }
+      @keyframes denim-shine { to { transform: translateX(110%); } }
     }
     .other-panel { margin-top: clamp(32px, 5vw, 60px); }
     .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); }
@@ -148,6 +151,22 @@
     .offer .cta { color: #191916; }
   }
   #panel-export > #export-capabilities { background: #fffcf6; }
+  #export-capabilities .steps { gap: 24px; }
+  #export-capabilities .steps > li { position: relative; min-width: 0; padding: 18px !important; border: 1px solid #ded5c2; background: #fffdf7; }
+  #export-capabilities .steps > li svg { position: static; margin-bottom: 14px; }
+  #export-capabilities .steps > li:is(:hover, :focus-visible) { z-index: 1; border-color: #a4761a; background: #f6edda; outline: 1px solid #a4761a; }
+  #export-capabilities .steps > li:is(:hover, :focus-visible) svg { background: #f1c243; color: #191917; }
+  #export-capabilities .step-arrow { position: absolute; z-index: 2; inset-block-start: 27px; inset-inline-end: -25px; width: 24px; color: #745113; text-align: center; font-weight: 700; pointer-events: none; }
+  #export-capabilities .steps > li:is(:hover, :focus-visible) .step-arrow { color: #a4761a; transform: translateX(3px); }
+  @media (min-width: 761px) and (max-width: 1050px) {
+    #export-capabilities .steps > li:nth-child(2) .step-arrow { inset-block-start: auto; inset-block-end: -23px; inset-inline-end: 14px; rotate: 90deg; }
+  }
+  @media (max-width: 760px) {
+    #export-capabilities .step-arrow { inset-block-start: auto; inset-block-end: -23px; inset-inline-end: calc(50% - 12px); rotate: 90deg; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #export-capabilities .steps > li, #export-capabilities .steps > li svg, #export-capabilities .step-arrow { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
+  }
 </style></head>
 <body data-page="export">
 <div class="fg">
@@ -216,7 +235,7 @@
             <h3 id="sample-size-2-3cm">2–3 cm</h3>
             <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
             <p data-t="galleryDenimCopy">Pumice creates a worn finish on denim by gently abrading the fabric during washing.</p>
-            <a class="cta" href="#contact"><span data-t="galleryDiscussNeeds">Discuss your pumice needs</span><span class="consult-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></span></a>
+            <a class="cta" href="#contact"><span data-t="galleryDiscussNeeds">Request a Quote</span><span class="consult-arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></span></a>
           </div>
         </section>
         <section class="other-panel" aria-labelledby="other-title">
@@ -247,6 +266,14 @@
       ["2–3 cm","2-3cm","galleryDenim"]
     ];
     const featured = document.querySelector('.feature-panel');
+    const badge = featured.querySelector('.denim-use');
+    const highlight = new IntersectionObserver(([entry], observer) => {
+      if (entry.intersectionRatio >= .65) {
+        badge.classList.add('is-highlighted');
+        observer.disconnect();
+      }
+    }, { threshold: .65 });
+    highlight.observe(badge);
     const otherSizes = document.querySelector('.other-sizes');
     const industryTargets = { '1-3': 'sample-growing', '3-6': 'sample-filtration', '7-10': 'sample-construction' };
     const dialog = document.querySelector('dialog');
@@ -322,7 +349,7 @@
 </div>
 <div id="panel-export">
 <section id="export-capabilities"><div class="inside"><div class="lead"><div><div class="label" data-t="exportDevelopment">Fasmart services</div><h2 data-t="exportCapabilities">Pumice Export Process</h2></div><p data-t="exportDevelopmentCopy">Fasmart is preparing its pumice export service. Product availability and shipping dates require supplier confirmation for each order.</p></div>
-<ul class="steps"><li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6'/></svg><strong data-t="exportSourcing">Product requirements</strong><p data-t="exportSourceCopy">Tell us your intended use, particle size and order quantity.</p></li> <li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M2 21V9l7 4V9l6 4V3h4l2 18H2M6 17h1m4 0h1m4 0h1'/></svg><strong data-t="exportSupplier">Supplier selection</strong><p data-t="exportSupplierCopy">Fasmart reviews Indonesian suppliers against your specifications and volume needs.</p></li> <li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6'/></svg><strong data-t="exportQC">Sample review</strong><p data-t="exportQualityCopy">Agree on sample size and grade as a reference for pre-shipment checks.</p></li> <li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 13V7h16v6M9 7V3h6v4M5 18l-3-5 10-3 10 3-3 5M12 10v7M2 21q2-2 5 0t5 0q2-2 5 0t5 0'/></svg><strong data-t="exportCoordination">Shipment planning</strong><p data-t="exportShipmentCopy">Confirm packaging, export documents and the shipping schedule to the destination port.</p></li></ul></div></section></div><section id="contact" class="w sec-pad" style="padding-top:104px; padding-bottom:104px">
+<ol class="steps"><li tabindex="0"><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6'/></svg><strong data-t="exportSourcing">Product requirements</strong><p data-t="exportSourceCopy">Tell us your intended use, particle size and order quantity.</p><span class="step-arrow" aria-hidden="true">→</span></li> <li tabindex="0"><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M2 21V9l7 4V9l6 4V3h4l2 18H2M6 17h1m4 0h1m4 0h1'/></svg><strong data-t="exportSupplier">Supplier selection</strong><p data-t="exportSupplierCopy">Fasmart reviews Indonesian suppliers against your specifications and volume needs.</p><span class="step-arrow" aria-hidden="true">→</span></li> <li tabindex="0"><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6'/></svg><strong data-t="exportQC">Sample review</strong><p data-t="exportQualityCopy">Agree on sample size and grade as a reference for pre-shipment checks.</p><span class="step-arrow" aria-hidden="true">→</span></li> <li tabindex="0"><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 13V7h16v6M9 7V3h6v4M5 18l-3-5 10-3 10 3-3 5M12 10v7M2 21q2-2 5 0t5 0q2-2 5 0t5 0'/></svg><strong data-t="exportCoordination">Shipment planning</strong><p data-t="exportShipmentCopy">Confirm packaging, export documents and the shipping schedule to the destination port.</p></li></ol></div></section></div><section id="contact" class="w sec-pad" style="padding-top:104px; padding-bottom:104px">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:40px; align-items:start">
       <div style="display:flex; flex-direction:column; gap:24px">
         <div>
@@ -415,6 +442,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=denim-badge" defer></script>
+<script src="../../assets/site.js?v=quote-process" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
