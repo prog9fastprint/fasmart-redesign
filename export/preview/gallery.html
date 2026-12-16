@@ -58,14 +58,17 @@
     .industry-links a:not(.cta):is(:hover, :focus-visible) { background: #191917; border-color: #191917; color: #f1c243; }
     .industry-links .cta:is(:hover, :focus-visible) { background: #ffdb72; border-color: #9f7625; }
     .gallery { padding-block: clamp(40px, 6vw, 88px); border-block: 1px solid #ded5c2; }
-    .gallery p, .gallery .intro { color: #514b40; }
+    .gallery p { color: #514b40; }
+    .gallery #gallery-title { margin-bottom: 14px; }
+    .gallery .intro { margin: 0 0 clamp(24px, 3vw, 42px); line-height: 1.6; }
     .gallery .label, .gallery a { color: #745113; }
     .feature-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 1px solid #c9af7a; background: #fffdf7; }
     .feature-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 54px); }
     .feature-content > .label { margin-bottom: 16px; }
     .feature-content > h3 { margin-bottom: 7px; }
-    .feature-size { color: #66583f; font-size: .9rem; }
-    .feature-content > a { align-self: flex-start; margin-top: 18px; font-weight: 600; }
+    .feature-content > strong { color: #745113; }
+    .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
+    .feature-content > a { padding-top: 12px; border-top: 1px solid #ded5c2; font-weight: 600; }
     .other-panel { margin-top: clamp(32px, 5vw, 60px); }
     .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); }
     .other-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -89,11 +92,6 @@
     .sample-copy strong { color: #745113; }
     .sample-copy p { margin: 8px 0 12px; font-size: .9rem; }
     .sample-copy a { margin-top: auto; padding-top: 10px; border-top: 1px solid #ded5c2; font-size: .85rem; }
-    .wash-checks { margin-top: 6px; }
-    .wash-checks details { border-top: 1px solid #ded5c2; padding: 9px 0; }
-    .wash-checks details:last-child { border-bottom: 1px solid #ded5c2; }
-    .wash-checks summary { color: #745113; cursor: pointer; font-weight: 600; }
-    .wash-checks p { margin: 8px 0 0; font-size: .9rem; }
     [hidden] { display: none !important; }
     :focus-visible { outline: 2px solid #f5b82e; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
@@ -204,16 +202,12 @@
         <span class="label" data-t="galleryEyebrow">Graded export samples</span>
         <h2 id="gallery-title" data-t="galleryHeading">Pumice Sample Gallery</h2>
         <p class="intro" data-t="galleryIntro">Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.</p>
-        <section class="feature-panel" id="sample-denim" aria-labelledby="denim-title">
+        <section class="feature-panel" id="sample-denim" aria-labelledby="sample-size-2-3cm denim-title">
           <div class="feature-content">
             <span class="label" data-t="galleryDenimEyebrow">Garment and denim laundry</span>
-            <h3 id="denim-title" data-t="galleryDenim">Denim Stone Washing</h3>
-            <p class="feature-size" id="sample-size-2-3cm" data-t="galleryDenimSize">2–3 cm sample</p>
-            <section class="wash-checks" aria-label="Wash trial checks" data-t-label="galleryWashChecks">
-              <details open><summary data-t="galleryWashFinish">Wash finish</summary><p data-t="galleryWashFinishCopy">Compare the abrasion effect and consistency across the fabric.</p></details>
-              <details><summary data-t="galleryBreakdown">Stone breakdown</summary><p data-t="galleryBreakdownCopy">Check how much the stones chip or break down and how much dust or residue remains.</p></details>
-              <details><summary data-t="galleryFabric">Fabric condition</summary><p data-t="galleryFabricCopy">Check for unwanted fabric damage with your denim and equipment.</p></details>
-            </section>
+            <h3 id="sample-size-2-3cm">2–3 cm</h3>
+            <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
+            <p data-t="galleryDenimCopy">In a wash trial, check for an even finish, stone wear, and any damage to the denim.</p>
             <a href="https://sys.fastprint.co.id/pumice/solutions/denim-stonewash/" data-t="galleryGuide">Read application guide</a>
           </div>
         </section>
@@ -413,6 +407,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=industry-icons" defer></script>
+<script src="../../assets/site.js?v=denim-card" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
