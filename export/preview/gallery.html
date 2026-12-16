@@ -67,6 +67,9 @@
     .feature-content > h3 { margin-bottom: 7px; }
     .feature-content > strong { color: #745113; }
     .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
+    .denim-use { align-self: flex-start; margin-bottom: 16px; padding: 5px 9px; border: 1px solid #d9bf84; border-radius: 4px; background: #f5ebd4; color: #5e4215; font-size: .8rem; font-weight: 700; }
+    .feature-content .cta { align-self: flex-start; margin-top: 4px; color: #191916; }
+    .feature-content .cta:hover { background: #ffdb72; }
     .other-panel { margin-top: clamp(32px, 5vw, 60px); }
     .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); }
     .other-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -84,7 +87,7 @@
     .sample-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #f2f0e9; }
     .sample-photo-label { position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 4px; background: #191916; color: #fffdf7; font: 600 .75rem/1.4 Inter, Arial, sans-serif; }
     .sample-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 60%; }
-    .feature-panel > .sample-photo img { height: 100%; min-height: 320px; max-height: 460px; aspect-ratio: auto; }
+    .feature-panel > .sample-photo img { height: 100%; min-height: 290px; max-height: 390px; aspect-ratio: auto; }
     .sample-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(14px, 2vw, 24px); }
     .sample-copy h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 8px; }
     .sample-copy strong { color: #745113; }
@@ -202,9 +205,11 @@
         <p class="intro" data-t="galleryIntro">Explore six pumice sample sizes and their uses in denim stone washing, construction, growing media, and water filtration.</p>
         <section class="feature-panel" id="sample-denim" aria-labelledby="sample-size-2-3cm denim-title">
           <div class="feature-content">
+            <span class="denim-use" data-t="galleryDenimUse">Common use in the denim industry</span>
             <h3 id="sample-size-2-3cm">2–3 cm</h3>
             <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
             <p data-t="galleryDenimCopy">Pumice creates a worn finish on denim by gently abrading the fabric during washing.</p>
+            <a class="cta" href="#contact" data-t="galleryDiscussNeeds">Discuss your requirements</a>
           </div>
         </section>
         <section class="other-panel" aria-labelledby="other-title">
@@ -403,6 +408,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=sample-uses" defer></script>
+<script src="../../assets/site.js?v=denim-use" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
