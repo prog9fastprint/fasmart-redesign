@@ -69,11 +69,10 @@
     .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
     .denim-use { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; margin-bottom: 18px; padding: 6px 10px; border: 1px solid #36332b; border-inline-start: 3px solid #e9b936; border-radius: 4px; background: #191917; color: #f5ca54; font-size: .8rem; font-weight: 700; }
     .denim-use svg, .feature-content .cta svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .feature-content .cta { display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; align-self: flex-start; max-width: 100%; min-height: 48px; margin-top: 4px; padding: 0; border: 1px solid #191917; background: #191917; color: #fffdf7; }
+    .feature-content .cta { display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; align-self: flex-start; max-width: 100%; min-height: 48px; margin-top: 4px; padding: 0; border: 1px solid #f1c243; color: #191916; }
     .feature-content .cta > span { display: grid; align-content: center; padding: 10px 14px; }
-    .feature-content .cta > .consult-arrow { padding-inline: 14px; background: #f1c243; color: #191916; }
-    .feature-content .cta:is(:hover, :focus-visible) { background: #2b271e; color: #f5ca54; }
-    .feature-content .cta:is(:hover, :focus-visible) > .consult-arrow { background: #ffdb72; }
+    .feature-content .cta > .consult-arrow { padding-inline: 14px; border-inline-start: 1px solid #19191630; }
+    .feature-content .cta:is(:hover, :focus-visible) { background: #ffdb72; border-color: #9f7625; }
     @media (prefers-reduced-motion: no-preference) {
       .consult-arrow svg { transition: transform .18s ease; }
       .feature-content .cta:is(:hover, :focus-visible) .consult-arrow svg { transform: translateY(2px); }
@@ -213,7 +212,7 @@
         <p class="intro" data-t="galleryIntro">Explore six pumice sample sizes and their uses in denim stone washing, construction, growing media, and water filtration.</p>
         <section class="feature-panel" id="sample-denim" aria-labelledby="sample-size-2-3cm denim-title">
           <div class="feature-content">
-            <span class="denim-use"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10l2 14h-5l-2-8-2 8H3L5 3Zm0 3h10M10 3v3"/></svg><span data-t="galleryDenimUse">Common use in the denim industry</span></span>
+            <span class="denim-use"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10l2 14h-5l-2-8-2 8H3L5 3Zm0 3h10M10 3v3"/></svg><span data-t="galleryDenimUse">Best Application</span></span>
             <h3 id="sample-size-2-3cm">2–3 cm</h3>
             <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
             <p data-t="galleryDenimCopy">Pumice creates a worn finish on denim by gently abrading the fabric during washing.</p>
@@ -416,6 +415,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=denim-cta" defer></script>
+<script src="../../assets/site.js?v=denim-badge" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>

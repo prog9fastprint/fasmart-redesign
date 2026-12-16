@@ -983,7 +983,7 @@
   "galleryIntro": {"en":"Explore six pumice sample sizes and their uses in denim stone washing, construction, growing media, and water filtration.","id":"Lihat enam ukuran sampel batu apung dan contoh penggunaannya untuk stone washing denim, konstruksi, media tanam, dan filtrasi air.","zh":"查看六种浮石样品粒径，以及它们在牛仔布石洗、建筑、栽培基质和水过滤中的应用示例。"},
   "galleryDenim": {"en":"Denim Stone Washing","id":"Stone Washing Denim","zh":"牛仔布石洗"},
   "galleryDenimCopy": {"en":"Pumice creates a worn finish on denim by gently abrading the fabric during washing.","id":"Batu apung mengikis permukaan denim saat pencucian untuk menghasilkan efek pudar.","zh":"浮石在水洗过程中磨擦牛仔布表面，使织物呈现自然褪色效果。"},
-  "galleryDenimUse": {"en":"Common use in the denim industry","id":"Penggunaan umum di industri denim","zh":"牛仔行业常见用途"},
+  "galleryDenimUse": {"en":"Best Application","id":"Paling Dicari","zh":"热门应用"},
   "galleryDiscussNeeds": {"en":"Discuss your pumice needs","id":"Diskusikan kebutuhan batu apung","zh":"咨询您的浮石需求"},
   "galleryGuide": {"en":"Read application guide","id":"Baca panduan penggunaan","zh":"阅读应用指南"},
   "galleryOther": {"en":"Other industrial and horticultural samples","id":"Sampel industri dan hortikultura lainnya","zh":"其他工业与园艺样品"},
