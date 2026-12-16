@@ -152,11 +152,11 @@
   #export-capabilities .steps { gap: 48px; }
   #export-capabilities .steps > li { position: relative; min-width: 0; padding: 18px !important; border: 0; background: #fffdf7; }
   #export-capabilities .steps > li svg { position: static; margin-bottom: 14px; }
-  #export-capabilities .steps > li:is(:hover, :focus-visible),
-  #export-capabilities .steps > li:has(> .step-arrow[aria-pressed="true"]) + li { z-index: 1; background: #f6edda; }
+  #export-capabilities .steps:not(:has([aria-pressed="true"])) > li:hover:not(:has(.step-arrow:hover)),
+  #export-capabilities .steps > li[aria-current="step"] { background: #f6edda; }
   #export-capabilities .steps > li:focus-visible { outline: 2px solid #a4761a; outline-offset: 2px; }
-  #export-capabilities .steps > li:is(:hover, :focus-visible) > svg,
-  #export-capabilities .steps > li:has(> .step-arrow[aria-pressed="true"]) + li > svg { background: #f1c243; color: #191917; }
+  #export-capabilities .steps:not(:has([aria-pressed="true"])) > li:hover:not(:has(.step-arrow:hover)) > svg,
+  #export-capabilities .steps > li[aria-current="step"] > svg { background: #f1c243; color: #191917; }
   #export-capabilities .step-arrow { position: absolute; z-index: 2; display: grid; place-items: center; inset-block-start: calc(58% - 22px); inset-inline-end: -46px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #6b6559; cursor: pointer; }
   #export-capabilities .steps .step-arrow svg { position: static; width: 40px; height: 18px; padding: 0; margin: 0; background: transparent; color: inherit; overflow: visible; }
   #export-capabilities .step-arrow .step-trail { stroke-dasharray: 2.5 3.5; }
@@ -173,7 +173,7 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     #export-capabilities .steps > li, #export-capabilities .steps > li svg, #export-capabilities .step-arrow { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
-    #export-capabilities .step-arrow .step-progress { transition: stroke-dashoffset .32s ease-out; }
+    #export-capabilities .step-arrow[aria-pressed="true"] .step-progress { transition: stroke-dashoffset .32s ease-out; }
   }
 </style></head>
 <body data-page="export">
@@ -278,8 +278,14 @@
       const stepArrows = [...document.querySelectorAll('#export-capabilities .step-arrow')];
       for (const arrow of stepArrows) {
         arrow.addEventListener('click', () => {
-          for (const option of stepArrows) option.setAttribute('aria-pressed', String(option === arrow));
-          arrow.closest('li').nextElementSibling.focus();
+          const activate = arrow.getAttribute('aria-pressed') !== 'true';
+          for (const option of stepArrows) {
+            const selected = activate && option === arrow;
+            option.setAttribute('aria-pressed', String(selected));
+            const target = option.closest('li').nextElementSibling;
+            if (selected) target.setAttribute('aria-current', 'step');
+            else target.removeAttribute('aria-current');
+          }
         });
       }
     });
