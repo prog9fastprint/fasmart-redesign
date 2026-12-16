@@ -15,20 +15,12 @@
 #panel-export .go:hover{background:#ffda69}
 .go svg{width:18px;height:18px;flex:none}
 
-
-
-
-
-
-
 #panel-export section{padding:clamp(54px,5.6vw,90px) 0;scroll-margin-top:66px}
 #panel-export .lead{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;align-items:center;border-bottom:1px solid #222;padding-bottom:32px;margin-bottom:42px}
 #panel-export .lead p{padding-left:30px;border-left:1px solid #d6d0c3}
 #panel-export .lead h2{font-size:clamp(37px,3.65vw,58px);text-wrap:balance}
 #pumice-stone{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5.5%;scroll-margin-top:96px}
-#pumice-stone figure{position:relative;margin:0;height:100%;min-height:400px;overflow:hidden;border-radius:12px}
-#pumice-stone img{position:absolute;width:100%;height:100%;object-fit:cover}
-#pumice-stone figcaption{position:absolute;bottom:16px;left:16px;background:#141413d9;color:white;font-size:12px;padding:5px 10px;border-radius:3px}
+
 #panel-export .label{display:flex;align-items:center;gap:11px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:750;margin-bottom:16px}
 #panel-export .label:before{content:'';background:var(--gold);width:32px;height:3px}
 #pumice-stone h3{font-size:clamp(30px,3vw,46px);margin-bottom:18px}
@@ -44,11 +36,9 @@
 #panel-export .steps p{font-size:15px}
 #contact{scroll-margin-top:76px!important}
 @media(max-width:1050px){#panel-export .mast{background-size:cover,cover}#panel-export .steps{grid-template-columns:1fr 1fr;gap:30px}#panel-export .steps li{padding:0;border:none}}
-@media(max-width:760px){#panel-export .inside{width:89%}#panel-export .mast{background:linear-gradient(0deg,#111 4%,#111e 43%,#1112 96%),url(../assets/business-export.webp) center top/100% auto no-repeat #111}#panel-export .mast .inside{padding:38vw 0 36px}#panel-export .trail{margin-bottom:18px;text-shadow:0 1px 5px black}#panel-export h1{font-size:clamp(42px,11vw,60px)}#panel-export .mast p{max-width:100%;margin:16px 0 22px}#panel-export .lead,#pumice-stone{grid-template-columns:1fr;gap:18px}#panel-export .lead{padding-bottom:20px;margin-bottom:24px}#panel-export .lead p{padding:0;border:0}#pumice-stone figure{min-height:0;aspect-ratio:4/3}#panel-export section{padding:40px 0}#panel-export .steps{grid-template-columns:1fr}#panel-export .steps li{position:relative;padding-left:62px!important}#panel-export .steps svg{position:absolute;left:0;top:0;width:44px;height:44px}#panel-export .steps strong{font-size:18px}}
+@media(max-width:760px){#panel-export .inside{width:89%}#panel-export .mast{background:linear-gradient(0deg,#111 4%,#111e 43%,#1112 96%),url(../assets/business-export.webp) center top/100% auto no-repeat #111}#panel-export .mast .inside{padding:38vw 0 36px}#panel-export .trail{margin-bottom:18px;text-shadow:0 1px 5px black}#panel-export h1{font-size:clamp(42px,11vw,60px)}#panel-export .mast p{max-width:100%;margin:16px 0 22px}#panel-export .lead,#pumice-stone{grid-template-columns:1fr;gap:18px}#panel-export .lead{padding-bottom:20px;margin-bottom:24px}#panel-export .lead p{padding:0;border:0}#panel-export section{padding:40px 0}#panel-export .steps{grid-template-columns:1fr}#panel-export .steps li{position:relative;padding-left:62px!important}#panel-export .steps svg{position:absolute;left:0;top:0;width:44px;height:44px}#panel-export .steps strong{font-size:18px}}
 
-#pumice-stone h2{font-size:clamp(34px,3.6vw,55px);margin-bottom:18px}#pumice-stone p{margin-bottom:26px;max-width:48ch;font-size:17px}#pumice-stone figure{min-height:0;aspect-ratio:16/10;width:100%}@media(max-width:760px){#pumice-stone figure{aspect-ratio:4/3}}
-
-
+#pumice-stone h2{font-size:clamp(34px,3.6vw,55px);margin-bottom:18px}#pumice-stone p{margin-bottom:26px;max-width:48ch;font-size:17px}
 #export-buyers{background:#1a1a18;color:#fffdf7}
 #export-buyers .inside{display:grid;grid-template-columns:39% 54%;justify-content:space-between}
 #export-buyers .label{color:#f1c243}
@@ -60,20 +50,37 @@
 #export-buyers h3{font-size:clamp(19px,1.55vw,24px);letter-spacing:-.03em}
 #export-buyers p{color:#d1d0c9;font-size:15px;margin-top:8px;line-height:1.55}
 @media(max-width:760px){#export-buyers .inside{grid-template-columns:1fr;gap:32px}.audience-list article{gap:14px}}
-#pumice-stone figure{aspect-ratio:1.25;align-self:center;height:auto;background:#ede8dc}
-#pumice-stone figcaption{font-size:13px;padding:9px 15px;bottom:20px;left:20px}
-#pumice-stone figcaption b{color:#f1c243}
 #pumice-stone #sample-label{font-size:14px}
 .grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 27px}
 .grades button{background:white;border:1px solid #d5cebe;color:#191916;display:flex;gap:8px;align-items:center;justify-content:center;padding:9px 2px;border-radius:4px;font:600 13px Inter,Arial;cursor:pointer}
 .grades button:hover{border-color:#171717}
 .grades button[aria-pressed=true]{background:#1a1a18;color:white;box-shadow:inset 0 -3px #f1c243;border-color:#171717}
 #pumice-stone .grades img{position:static;border-radius:50%;width:36px;height:36px;object-fit:cover}
-@media(max-width:1120px){.grades button{flex-direction:column}#pumice-stone figure{aspect-ratio:1}}
-@media(max-width:760px){#pumice-stone figure{aspect-ratio:1.55}.grades{gap:5px}.grades button{font-size:12px}}
+@media(max-width:1120px){.grades button{flex-direction:column}}
+@media(max-width:760px){.grades{gap:5px}.grades button{font-size:12px}}
 
 #export-buyers h2{font-size:clamp(32px,3.25vw,52px)}
-#pumice-stone figure{aspect-ratio:1.25;overflow:hidden;position:relative}
-#pumice-stone #grade-photo{position:absolute;inset:12px 12px 56px;width:calc(100% - 24px);height:calc(100% - 68px);object-fit:scale-down}
-@media(max-width:760px){#pumice-stone figure{aspect-ratio:1.42}}
+
+
 @media(max-width:420px){#pumice-stone .grades button{font-size:11px}}
+
+#pumice-stone figure {
+  justify-self: center;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid #d5cebe;
+  background: #fffdf7;
+}
+#pumice-stone #grade-photo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+#pumice-stone figcaption {
+  padding: 9px 14px;
+  border-top: 1px solid #d5cebe;
+  color: #191916;
+  font-size: 13px;
+}
