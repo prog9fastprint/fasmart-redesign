@@ -54,7 +54,7 @@
     .industry-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 22px 0 0; }
     .industry-links a { display: inline-flex; align-items: center; min-height: 42px; padding: 5px 8px; border: 1px solid #d5cbb7; border-radius: 4px; color: #514023; text-decoration: none; white-space: nowrap; font-weight: 600; font-size: .8125rem; }
     .industry-links .cta { padding-inline: 10px; border-color: #f1c243; font-weight: 700; }
-    .industry-links a:not(.cta):is(:hover, :focus-visible) { background: #f5ebd4; border-color: #9f7625; }
+    .industry-links a:not(.cta):is(:hover, :focus-visible) { background: #191917; border-color: #191917; color: #f1c243; }
     .industry-links .cta:is(:hover, :focus-visible) { background: #ffdb72; border-color: #9f7625; }
     .gallery { padding-block: clamp(40px, 6vw, 88px); border-block: 1px solid #ded5c2; }
     .gallery p, .gallery .intro { color: #514b40; }
@@ -97,10 +97,10 @@
     :focus-visible { outline: 2px solid #f5b82e; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
       .offer .industry-photo { transition: opacity .18s ease; }
-      .industry-links a { transition: background-color .18s ease, border-color .18s ease; }
+      .industry-links a { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
       .sample-card { transition: border-color .2s ease; }
-      .sample-photo img { transition: transform .22s ease; }
-      .sample-photo:hover img, .sample-photo:focus-visible img { transform: scale(1.035); }
+      .sample-photo img { transform: scale(var(--sample-zoom, 1)); transition: transform .22s ease; }
+      .sample-photo:is(:hover, :focus-visible) { --sample-zoom: 1.035; }
     }
     .gallery .sample-advice { max-width: none; margin: 22px 0 0; padding: 12px 16px; border-left: 2px solid #a4761a; background: #ede3cc; color: #382b14; font: .9rem/1.55 Inter, Arial, sans-serif; }
     .sample-photo.is-landscape { aspect-ratio: 16 / 9; container-type: size; }
@@ -108,7 +108,7 @@
       position: absolute; inset: 50% auto auto 50%;
       width: 100cqh; height: 100cqw; max-width: none; aspect-ratio: auto;
       object-fit: cover; object-position: 68% center;
-      transform: translate(-50%, -50%) rotate(90deg);
+      transform: translate(-50%, -50%) rotate(90deg) scale(var(--sample-zoom, 1));
     }
     @media (min-width: 1001px) { .sample-photo.is-landscape { height: 185px; } }
     dialog { max-width: min(92vw, 840px); max-height: 92vh; padding: 14px; border: 1px solid #605744; background: #191917; color: #fffdf7; }
