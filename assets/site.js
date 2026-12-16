@@ -979,7 +979,7 @@
 "sampleLabel":{"id":"Bandingkan ukuran butir","en":"Compare particle sizes","zh":"对比样品粒径"},
 "gradeIntro":{"en":"Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.","id":"Siap ekspor pasokan batu apung Indonesia terbaik untuk stone washing denim/jeans, kebutuhan konstruksi, media tanam, dan filtrasi air. Informasikan detail kebutuhan Anda dan buat penawaran sekarang.","zh":"我们可出口优质印尼浮石，适用于牛仔布石洗、建筑、栽培基质和水过滤。请提交您的具体需求，立即索取报价。"},
   "galleryEyebrow": {"en":"Graded export samples","id":"Sampel ekspor berdasarkan ukuran","zh":"出口粒径样品"},
-  "galleryHeading": {"en":"Pumice Sample Gallery","id":"Galeri Sampel Batu Apung","zh":"浮石样品展"},
+  "galleryHeading": {"en":"Pumice Samples for Various Industries","id":"Sample Batu Apung untuk berbagai Industri","zh":"适用于不同行业的浮石样品"},
   "galleryIntro": {"en":"Explore six pumice sample sizes and their uses in denim stone washing, construction, growing media, and water filtration.","id":"Lihat enam ukuran sampel batu apung dan contoh penggunaannya untuk stone washing denim, konstruksi, media tanam, dan filtrasi air.","zh":"查看六种浮石样品粒径，以及它们在牛仔布石洗、建筑、栽培基质和水过滤中的应用示例。"},
   "galleryDenim": {"en":"Denim Stone Washing","id":"Stone Washing Denim","zh":"牛仔布石洗"},
   "galleryDenimCopy": {"en":"Pumice creates a worn finish on denim by gently abrading the fabric during washing.","id":"Batu apung mengikis permukaan denim saat pencucian untuk menghasilkan efek pudar.","zh":"浮石在水洗过程中磨擦牛仔布表面，使织物呈现自然褪色效果。"},
