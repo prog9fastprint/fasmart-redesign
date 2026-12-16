@@ -984,7 +984,6 @@
   "galleryDenim": {"en":"Denim Stone Washing","id":"Stone Washing Denim","zh":"牛仔布石洗"},
   "galleryDenimCopy": {"en":"Pumice creates a worn finish on denim by gently abrading the fabric during washing.","id":"Batu apung mengikis permukaan denim saat pencucian untuk menghasilkan efek pudar.","zh":"浮石在水洗过程中磨擦牛仔布表面，使织物呈现自然褪色效果。"},
   "galleryDenimUse": {"en":"Most Popular","id":"Paling Diminati","zh":"热门之选"},
-  "galleryNextStep": {"en":"Next step","id":"Tahap berikutnya","zh":"下一步"},
   "galleryDiscussNeeds": {"en":"Request a Quote","id":"Buat Penawaran","zh":"获取报价"},
   "galleryGuide": {"en":"Read application guide","id":"Baca panduan penggunaan","zh":"阅读应用指南"},
   "galleryOther": {"en":"Other industrial and horticultural samples","id":"Sampel industri dan hortikultura lainnya","zh":"其他工业与园艺样品"},
