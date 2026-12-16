@@ -15,3 +15,14 @@
 .fas-hero h1 [data-t="serviceHeroTail"]{display:block}
 @media(min-width:900px){.fas-hero{min-height:clamp(600px,46vw,680px)}}
 @media(max-width:640px){.fas-hero{padding-bottom:70px}.fas-hero .fas-link{max-width:100%}.fas-hero h1 [data-t="serviceHeroTail"]{display:inline}}
+
+/* Match the homepage hero's horizontal inset on the Export page. */
+body[data-page="export"] .fas-hero .fas-inner {
+  margin-inline-start: max(7.5%, (100% - 104rem) / 2);
+}
+@media (max-width: 1080px) {
+  body[data-page="export"] .fas-hero .fas-inner {
+    width: 90%;
+    margin-inline-start: 5%;
+  }
+}

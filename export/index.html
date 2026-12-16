@@ -61,24 +61,42 @@
 
   <main><div class="fas-hero" id="service-hero"><picture><img src="../assets/business-export.webp" alt="" fetchpriority="high"></picture><div class="fas-inner"><div class="fas-trail"><a href="../index.html" data-page-href="../index.html" ><span data-t="navHome">Home</span></a><i>/</i><span data-t="fasmartExport">Fasmart Export</span></div><h1 id="trade-title"><span data-t="exportIndonesia">Export from Indonesia</span></h1><p data-t="detailExportIntro">Fasmart connects international buyers with Indonesian suppliers. Our current focus is pumice stone.</p><a href="https://sys.fastprint.co.id/pumice/" class="fas-link"><span data-t="pumiceRFQ">View Offer Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div id="panel-export"><section id="export-products" class="inside">
 <article id="pumice-stone"><figure>
-<div id="grade-photo" class="stone-preview" data-grade="0" role="img" aria-label="Pumice illustration 1–3 mm"></div>
-<figcaption><span data-t="realSample">Size illustration</span> · <b id="size-value">1–3 mm</b></figcaption>
+<img id="grade-photo" src="https://sys.fastprint.co.id/pumice/assets/grade-1-3.webp" alt="Actual pumice sample, 1–3 mm" loading="lazy" decoding="async">
+<figcaption><span data-t="realSample">Actual sample</span> · <b id="size-value">1–3 mm</b></figcaption>
 </figure><div class="copy">
-<div class="label" data-t="pumicePilot">Export offer</div><h2 data-t="pumice">Indonesian Pumice Stone</h2>
-<p data-t="gradeIntro">Indonesian pumice is a porous volcanic rock used in growing media, water filtration and lightweight concrete. To request an export quote, specify the particle size, order quantity and destination port.</p>
+<div class="label" data-t="pumicePilot">Export offer</div><h2 data-t="pumice">Indonesian Pumice Export</h2>
+<p data-t="gradeIntro">Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
 <strong id="sample-label" data-t="sampleLabel">Compare particle sizes</strong>
 <div class="grades" role="group" aria-labelledby="sample-label">
-<button aria-pressed="true"><span aria-hidden='true' class='stone-preview' data-grade='0'></span>1–3 mm</button>
-<button aria-pressed="false"><span aria-hidden='true' class='stone-preview' data-grade='1'></span>3–6 mm</button>
-<button aria-pressed="false"><span aria-hidden='true' class='stone-preview' data-grade='2'></span>7–10 mm</button>
-<button aria-pressed="false"><span aria-hidden='true' class='stone-preview' data-grade='3'></span>20–30 mm</button>
+<button type="button" aria-pressed="true"><img src="https://sys.fastprint.co.id/pumice/assets/grade-1-3.webp" alt="" loading="lazy" decoding="async">1–3 mm</button>
+<button type="button" aria-pressed="false"><img src="https://sys.fastprint.co.id/pumice/assets/grade-3-6.webp" alt="" loading="lazy" decoding="async">3–6 mm</button>
+<button type="button" aria-pressed="false"><img src="https://sys.fastprint.co.id/pumice/assets/grade-5-8.webp" alt="" loading="lazy" decoding="async">5–8 mm</button>
+<button type="button" aria-pressed="false"><img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" alt="" loading="lazy" decoding="async">7–10 mm</button>
+<button type="button" aria-pressed="false"><img src="https://sys.fastprint.co.id/pumice/assets/grade-1-2cm.webp" alt="" loading="lazy" decoding="async">1–2 cm</button>
+<button type="button" aria-pressed="false"><img src="https://sys.fastprint.co.id/pumice/assets/grade-2-3cm.webp" alt="" loading="lazy" decoding="async">2–3 cm</button>
 </div>
 <script>
-(()=>{
-const buttons=document.querySelectorAll('.grades button'),img=document.querySelector('#grade-photo'),size=document.querySelector('#size-value');
-function update(){img.setAttribute('aria-label',document.querySelector('#pumice-stone h2').textContent+' '+size.textContent+' · '+document.querySelector('[data-t=realSample]').textContent)}
-for(const b of buttons)b.onclick=()=>{for(const x of buttons)x.setAttribute('aria-pressed',x===b);img.dataset.grade=b.firstElementChild.dataset.grade;size.textContent=b.textContent;update()};
-new MutationObserver(update).observe(document.querySelector('#pumice-stone h2'),{childList:true,subtree:true,characterData:true});update()
+(() => {
+  const buttons = document.querySelectorAll('#pumice-stone .grades button');
+  const photo = document.querySelector('#grade-photo');
+  const size = document.querySelector('#size-value');
+  const sampleLabel = document.querySelector('#pumice-stone [data-t="realSample"]');
+
+  function updateAlt() {
+    photo.alt = `${sampleLabel.textContent} · ${size.textContent}`;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const option of buttons) option.setAttribute('aria-pressed', option === button);
+      photo.src = button.firstElementChild.src;
+      size.textContent = button.textContent.trim();
+      updateAlt();
+    });
+  }
+
+  new MutationObserver(updateAlt).observe(sampleLabel, { childList: true });
+  updateAlt();
 })();
 </script><a class="go" href="https://sys.fastprint.co.id/pumice/"><span data-t="pumiceRFQ">View Offer Details</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </div></article></section>

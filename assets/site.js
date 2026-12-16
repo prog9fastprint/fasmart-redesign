@@ -971,13 +971,13 @@
     "zh": "我们正在面向国际买家发展印度尼西亚产品组合，浮石是首个试点产品。"
   },
   "pumice": {
-    "en": "Indonesian Pumice Stone",
-    "id": "Batu Apung Indonesia",
-    "zh": "印度尼西亚浮石"
+    "en": "Indonesian Pumice Export",
+    "id": "Ekspor Batu Apung Indonesia",
+    "zh": "印尼浮石出口"
   },
-  "realSample":{"id":"Ilustrasi ukuran","en":"Size illustration","zh":"粒径示意图"},
+  "realSample":{"en":"Actual sample","id":"Sampel asli","zh":"实物样品"},
 "sampleLabel":{"id":"Bandingkan ukuran butir","en":"Compare particle sizes","zh":"对比样品粒径"},
-"gradeIntro":{"id":"Batu apung Indonesia merupakan batuan vulkanik berpori yang digunakan untuk media tanam, filtrasi air, dan campuran beton ringan. Untuk mendapatkan penawaran ekspor, cantumkan ukuran, jumlah pesanan, dan pelabuhan tujuan.","en":"Indonesian pumice is a porous volcanic rock used in growing media, water filtration and lightweight concrete. To request an export quote, specify the particle size, order quantity and destination port.","zh":"印尼浮石是一种多孔火山岩，可用于园艺基质、水过滤和轻质混凝土。询价时请注明粒径、采购量和目的港。"},
+"gradeIntro":{"en":"Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.","id":"Siap ekspor pasokan batu apung Indonesia terbaik untuk stone washing denim/jeans, kebutuhan konstruksi, media tanam, dan filtrasi air. Informasikan detail kebutuhan Anda dan buat penawaran sekarang.","zh":"我们可出口优质印尼浮石，适用于牛仔布石洗、建筑、栽培基质和水过滤。请提交您的具体需求，立即索取报价。"},
 "pumicePilot": {
     "en":  "Export offer",
     "id":  "Penawaran ekspor",
@@ -1770,6 +1770,13 @@
     document.querySelector('meta[property="og:description"]').content = localized(pageCopy.description);
     document.querySelectorAll('[data-t]').forEach(function (element) {
       element.textContent = localized(element.dataset.t);
+      if (element.dataset.t === 'gradeIntro' && locale === 'id') {
+        const term = 'stone washing';
+        const [before, after] = element.textContent.split(term);
+        const emphasis = document.createElement('em');
+        emphasis.textContent = term;
+        element.replaceChildren(before, emphasis, after);
+      }
     });
     document.querySelectorAll('[data-t-label]').forEach(function (element) {
       element.setAttribute('aria-label', localized(element.dataset.tLabel));
