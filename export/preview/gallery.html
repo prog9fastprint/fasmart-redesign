@@ -42,9 +42,13 @@
     .label { display: block; margin-bottom: 13px; font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
     .label::before { display: inline-block; width: 25px; height: 2px; margin: 0 9px 3px 0; background: #f1c243; content: ""; }
     figure { margin: 0; border: 1px solid #d5cebe; }
-    .offer figure { aspect-ratio: 790 / 530; overflow: hidden; }
+    .offer figure { aspect-ratio: 790 / 505; overflow: hidden; }
+    .offer-photo { display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: zoom-in; }
     .offer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
     .cta { display: inline-block; padding: 12px 18px; border-radius: 4px; background: #f1c243; color: #191916; font-weight: 700; text-decoration: none; }
+    .industry-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .industry-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 5px 12px; border: 1px solid #d5cbb7; border-radius: 4px; color: #514023; text-decoration: none; font-weight: 600; font-size: .875rem; }
+    .industry-links a:hover, .industry-links a:focus-visible { background: #f5ebd4; border-color: #9f7625; }
     .gallery { padding-block: clamp(40px, 6vw, 88px); border-block: 1px solid #ded5c2; }
     .gallery p, .gallery .intro { color: #514b40; }
     .gallery .label, .gallery a { color: #745113; }
@@ -65,6 +69,8 @@
       .sample-card .sample-photo img { height: 185px; aspect-ratio: auto; }
     }
     .sample-card:hover, .sample-card:focus-within { border-color: #a37a24; }
+    .sample-card[id], .feature-panel[id] { scroll-margin-top: 96px; }
+    .sample-card:target, .feature-panel:target { outline: 2px solid #a4761a; outline-offset: 3px; }
     .feature-panel > .sample-photo { height: 100%; border-right: 1px solid #c9af7a; }
     .sample-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: #f2f0e9; }
     .sample-photo-label { position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 4px; background: #191916; color: #fffdf7; font: 600 .75rem/1.4 Inter, Arial, sans-serif; }
@@ -156,13 +162,21 @@
   <main><div class="fas-hero" id="service-hero"><picture><img src="../../assets/business-export.webp" alt="" fetchpriority="high"></picture><div class="fas-inner"><div class="fas-trail"><a href="../../index.html" data-page-href="../../index.html" ><span data-t="navHome">Home</span></a><i>/</i><span data-t="fasmartExport">Fasmart Export</span></div><h1 id="trade-title"><span data-t="exportIndonesia">Export from Indonesia</span></h1><p data-t="detailExportIntro">Fasmart connects international buyers with Indonesian suppliers. Our current focus is pumice stone.</p><a href="https://sys.fastprint.co.id/pumice/" class="fas-link"><span data-t="pumiceRFQ">View Offer Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div id="preview-pumice">
     <section class="inside offer" id="pumice-preview-offer">
       <figure>
-        <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Close-up of Indonesian pumice stones" data-t-alt="galleryHeroAlt">
+        <button type="button" class="offer-photo" data-t-label="galleryEnlarge" aria-label="Enlarge sample photo">
+          <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Close-up of Indonesian pumice stones" data-t-alt="galleryHeroAlt">
+        </button>
       </figure>
       <div>
         <span class="label" data-t="pumicePilot">Export offer</span>
         <h2 data-t="pumice">Indonesian Pumice Export</h2>
         <p data-t="gradeIntro">Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
-        <a class="cta" href="https://sys.fastprint.co.id/pumice/en/#rfq" data-t="pumiceRFQ">View Offer Details</a>
+        <div class="industry-links" role="group" aria-label="Explore by industry" data-t-label="galleryExploreIndustry">
+          <a href="#sample-denim" data-t="galleryLinkDenim">Denim</a>
+          <a href="#sample-construction" data-t="galleryLinkConstruction">Construction</a>
+          <a href="#sample-growing" data-t="galleryLinkGrowing">Growing media</a>
+          <a href="#sample-filtration" data-t="galleryLinkFiltration">Filtration</a>
+        </div>
+        <a class="cta" href="#sample-gallery" data-t="galleryExplore">Explore Sample Gallery</a>
       </div>
     </section>
     <section class="gallery" id="sample-gallery" aria-labelledby="gallery-title">
@@ -170,7 +184,7 @@
         <span class="label" data-t="galleryEyebrow">Graded export samples</span>
         <h2 id="gallery-title" data-t="galleryHeading">Pumice Sample Gallery</h2>
         <p class="intro" data-t="galleryIntro">Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.</p>
-        <section class="feature-panel" aria-labelledby="denim-title">
+        <section class="feature-panel" id="sample-denim" aria-labelledby="denim-title">
           <div class="feature-content">
             <span class="label" data-t="galleryDenimEyebrow">Garment and denim laundry</span>
             <h3 id="denim-title" data-t="galleryDenim">Denim Stone Washing</h3>
@@ -209,10 +223,22 @@
     ];
     const featured = document.querySelector('.feature-panel');
     const otherSizes = document.querySelector('.other-sizes');
+    const industryTargets = { '1-3': 'sample-growing', '3-6': 'sample-filtration', '7-10': 'sample-construction' };
     const dialog = document.querySelector('dialog');
     const dialogImage = dialog.querySelector('img');
     const dialogTitle = document.querySelector('#photo-title');
     const photoStage = dialog.querySelector('.photo-stage');
+
+    function openPhoto(image, title, rotateSample = false) {
+      dialogTitle.textContent = title;
+      dialogImage.src = image.src;
+      dialogImage.alt = title;
+      photoStage.classList.toggle('is-quarter-turn', rotateSample);
+      dialog.showModal();
+    }
+
+    const offerPhoto = document.querySelector('.offer-photo');
+    offerPhoto.addEventListener('click', () => openPhoto(offerPhoto.querySelector('img'), '7–10 mm'));
 
     function createPhoto(size, file) {
       const photoButton = document.createElement('button');
@@ -233,13 +259,7 @@
       label.dataset.t = 'galleryPhotoLabel';
       label.textContent = 'Actual sample';
       photoButton.append(image, label);
-      photoButton.addEventListener('click', () => {
-        dialogTitle.textContent = size;
-        dialogImage.src = image.src;
-        dialogImage.alt = size;
-        photoStage.classList.toggle('is-quarter-turn', rotateSample);
-        dialog.showModal();
-      });
+      photoButton.addEventListener('click', () => openPhoto(image, size, rotateSample));
       return photoButton;
     }
 
@@ -267,6 +287,7 @@
       } else {
         const card = document.createElement('article');
         card.className = 'sample-card';
+        if (industryTargets[file]) card.id = industryTargets[file];
         const copy = createCopy(size, applicationKey, guidePath);
         copy.firstElementChild.id = 'sample-size-' + file;
         card.append(photo, copy);
@@ -372,6 +393,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=sample-label" defer></script>
+<script src="../../assets/site.js?v=industry-links" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
