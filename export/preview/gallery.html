@@ -64,11 +64,9 @@
     .gallery .label, .gallery a { color: #745113; }
     .feature-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 1px solid #c9af7a; background: #fffdf7; }
     .feature-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 4vw, 54px); }
-    .feature-content > .label { margin-bottom: 16px; }
     .feature-content > h3 { margin-bottom: 7px; }
     .feature-content > strong { color: #745113; }
     .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
-    .feature-content > a { padding-top: 12px; border-top: 1px solid #ded5c2; font-weight: 600; }
     .wash-checks { margin-bottom: 8px; }
     .wash-checks details { border-top: 1px solid #ded5c2; padding: 8px 0; }
     .wash-checks summary { color: #745113; cursor: pointer; font-weight: 600; }
@@ -95,7 +93,6 @@
     .sample-copy h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 8px; }
     .sample-copy strong { color: #745113; }
     .sample-copy p { margin: 8px 0 12px; font-size: .9rem; }
-    .sample-copy a { margin-top: auto; padding-top: 10px; border-top: 1px solid #ded5c2; font-size: .85rem; }
     [hidden] { display: none !important; }
     :focus-visible { outline: 2px solid #f5b82e; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
@@ -105,7 +102,8 @@
       .sample-photo img { transform: scale(var(--sample-zoom, 1)); transition: transform .22s ease; }
       .sample-photo:is(:hover, :focus-visible) { --sample-zoom: 1.035; }
     }
-    .gallery .sample-advice { max-width: none; margin: 22px 0 0; padding: 12px 16px; border-left: 2px solid #a4761a; background: #ede3cc; color: #382b14; font: .9rem/1.55 Inter, Arial, sans-serif; }
+    .gallery .sample-advice { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 12px 16px; border-left: 2px solid #a4761a; background: #ede3cc; color: #382b14; font: .9rem/1.55 Inter, Arial, sans-serif; }
+    .sample-advice a { font-weight: 600; }
     .sample-photo.is-landscape { aspect-ratio: 16 / 9; container-type: size; }
     .sample-photo.is-landscape img {
       position: absolute; inset: 50% auto auto 50%;
@@ -208,7 +206,6 @@
         <p class="intro" data-t="galleryIntro">Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.</p>
         <section class="feature-panel" id="sample-denim" aria-labelledby="sample-size-2-3cm denim-title">
           <div class="feature-content">
-            <span class="label" data-t="galleryDenimEyebrow">Garment and denim laundry</span>
             <h3 id="sample-size-2-3cm">2–3 cm</h3>
             <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
             <p data-t="galleryDenimCopy">In a wash trial, check for an even finish, stone wear, and any damage to the denim.</p>
@@ -217,14 +214,16 @@
               <details><summary data-t="galleryBreakdown">Stone breakdown</summary><p data-t="galleryBreakdownCopy">Check how much the stones chip or break down and how much dust or residue remains.</p></details>
               <details><summary data-t="galleryFabric">Fabric condition</summary><p data-t="galleryFabricCopy">Check for unwanted fabric damage with your denim and equipment.</p></details>
             </section>
-            <a href="https://sys.fastprint.co.id/pumice/solutions/denim-stonewash/" data-t="galleryGuide">Read application guide</a>
           </div>
         </section>
         <section class="other-panel" aria-labelledby="other-title">
           <h3 id="other-title" data-t="galleryOther">Other industrial and horticultural samples</h3>
           <div class="other-sizes"></div>
         </section>
-        <p class="sample-advice"><strong data-t="galleryBefore">Before ordering</strong> · <span data-t="galleryBeforeCopy">Confirm the grade and sizing tolerance with a sample tested in your process.</span></p>
+        <div class="sample-advice">
+          <div><strong data-t="galleryBefore">Before ordering</strong> · <span data-t="galleryBeforeCopy">Confirm the grade and sizing tolerance with a sample tested in your process.</span></div>
+          <a href="https://sys.fastprint.co.id/pumice/en/#applications" data-t="galleryGuide">Read application guide</a>
+        </div>
       </div>
     </section>
   <dialog aria-labelledby="photo-title">
@@ -237,12 +236,12 @@
   <script>
     const base = 'https://sys.fastprint.co.id/pumice/';
     const samples = [
-      ["1–3 mm","1-3","galleryGrowing","horticulture-bonsai"],
-      ["3–6 mm","3-6","galleryAquarium","aquarium-biofilter"],
-      ["5–8 mm","5-8","galleryHorticulture","horticulture-bonsai"],
-      ["7–10 mm","7-10","galleryConstruction","lightweight-concrete"],
-      ["1–2 cm","1-2cm","galleryPond","aquarium-biofilter"],
-      ["2–3 cm","2-3cm","galleryDenim","denim-stonewash"]
+      ["1–3 mm","1-3","galleryGrowing"],
+      ["3–6 mm","3-6","galleryAquarium"],
+      ["5–8 mm","5-8","galleryHorticulture"],
+      ["7–10 mm","7-10","galleryConstruction"],
+      ["1–2 cm","1-2cm","galleryPond"],
+      ["2–3 cm","2-3cm","galleryDenim"]
     ];
     const featured = document.querySelector('.feature-panel');
     const otherSizes = document.querySelector('.other-sizes');
@@ -286,7 +285,7 @@
       return photoButton;
     }
 
-    function createCopy(size, applicationKey, guidePath) {
+    function createCopy(size, applicationKey) {
       const copy = document.createElement('div');
       copy.className = 'sample-copy';
       const heading = document.createElement('h3');
@@ -295,15 +294,12 @@
       title.dataset.t = applicationKey;
       const paragraph = document.createElement('p');
       paragraph.dataset.t = applicationKey + 'Copy';
-      const link = document.createElement('a');
-      link.href = base + 'solutions/' + guidePath + '/';
-      link.dataset.t = 'galleryGuide';
-      copy.append(heading, title, paragraph, link);
+      copy.append(heading, title, paragraph);
       return copy;
     }
 
-    for (const [size, file, applicationKey, guidePath] of [samples[5], ...samples.slice(0, 5)]) {
-      const isDenim = guidePath === 'denim-stonewash';
+    for (const [size, file, applicationKey] of [samples[5], ...samples.slice(0, 5)]) {
+      const isDenim = file === '2-3cm';
       const photo = createPhoto(size, file);
       if (isDenim) {
         featured.prepend(photo);
@@ -311,7 +307,7 @@
         const card = document.createElement('article');
         card.className = 'sample-card';
         if (industryTargets[file]) card.id = industryTargets[file];
-        const copy = createCopy(size, applicationKey, guidePath);
+        const copy = createCopy(size, applicationKey);
         copy.firstElementChild.id = 'sample-size-' + file;
         card.append(photo, copy);
         otherSizes.append(card);
@@ -416,6 +412,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=denim-checks" defer></script>
+<script src="../../assets/site.js?v=shared-guide" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>

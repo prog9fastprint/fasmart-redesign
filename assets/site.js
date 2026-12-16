@@ -981,7 +981,6 @@
   "galleryEyebrow": {"en":"Graded export samples","id":"Sampel ekspor berdasarkan ukuran","zh":"出口粒径样品"},
   "galleryHeading": {"en":"Pumice Sample Gallery","id":"Galeri Sampel Batu Apung","zh":"浮石样品展"},
   "galleryIntro": {"en":"Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.","id":"Bandingkan foto enam ukuran dan lihat hal yang perlu diperiksa untuk stone washing denim, konstruksi, media tanam, dan filtrasi air.","zh":"对比六种实物样品粒径，了解牛仔布石洗、建筑、栽培基质和水过滤的主要测试项目。"},
-  "galleryDenimEyebrow": {"en":"Garment and denim laundry","id":"Pencucian garmen dan denim","zh":"服装与牛仔水洗"},
   "galleryDenim": {"en":"Denim Stone Washing","id":"Stone Washing Denim","zh":"牛仔布石洗"},
   "galleryDenimCopy": {"en":"In a wash trial, check for an even finish, stone wear, and any damage to the denim.","id":"Saat uji pencucian, periksa keseragaman hasil, keausan batu, dan kerusakan pada denim.","zh":"水洗试验时，检查磨洗效果是否均匀、浮石的磨损程度以及牛仔布是否受损。"},
   "galleryWashChecks": {"en":"Wash trial checks","id":"Pemeriksaan uji pencucian","zh":"水洗试验检查项目"},
