@@ -267,13 +267,15 @@
       ["2–3 cm","2-3cm","galleryDenim"]
     ];
     const featured = document.querySelector('.feature-panel');
-    const stepArrows = [...document.querySelectorAll('#export-capabilities .step-arrow')];
-    for (const arrow of stepArrows) {
-      arrow.addEventListener('click', () => {
-        for (const option of stepArrows) option.setAttribute('aria-pressed', String(option === arrow));
-        arrow.closest('li').nextElementSibling.focus();
-      });
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const stepArrows = [...document.querySelectorAll('#export-capabilities .step-arrow')];
+      for (const arrow of stepArrows) {
+        arrow.addEventListener('click', () => {
+          for (const option of stepArrows) option.setAttribute('aria-pressed', String(option === arrow));
+          arrow.closest('li').nextElementSibling.focus();
+        });
+      }
+    });
     const otherSizes = document.querySelector('.other-sizes');
     const industryTargets = { '1-3': 'sample-growing', '3-6': 'sample-filtration', '7-10': 'sample-construction' };
     const dialog = document.querySelector('dialog');
