@@ -59,6 +59,11 @@
     .feature-content > a { align-self: flex-start; margin-top: 18px; font-weight: 600; }
     .other-panel { margin-top: clamp(32px, 5vw, 60px); }
     .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); color: #fffdf7; }
+    .other-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .other-header h3 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); }
+    .layout-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    .layout-controls button { padding: 8px 12px; min-height: 42px; border: 1px solid #514c3f; border-radius: 4px; background: #191917; color: #fffdf7; font: inherit; cursor: pointer; }
+    .layout-controls button[aria-pressed="true"] { background: #f5b82e; color: #191916; }
     .other-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .sample-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #3d3a31; background: #191917; }
     @media (min-width: 1001px) {
@@ -78,6 +83,10 @@
     .sample-copy strong { color: #f5b82e; }
     .sample-copy p { margin: 8px 0 12px; font-size: .9rem; }
     .sample-copy a { margin-top: auto; padding-top: 10px; border-top: 1px solid #3d3a31; font-size: .85rem; }
+    .other-sizes[data-layout="list"] { grid-template-columns: minmax(0, 1fr); }
+    .other-sizes[data-layout="list"] .sample-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); grid-column: auto; }
+    .other-sizes[data-layout="list"] .sample-photo img { height: auto; aspect-ratio: 16 / 9; }
+    .other-sizes[data-layout="list"] .sample-photo.is-landscape img { aspect-ratio: auto; }
     .wash-checks { margin-top: 6px; }
     .wash-checks details { border-top: 1px solid #51462d; padding: 9px 0; }
     .wash-checks details:last-child { border-bottom: 1px solid #51462d; }
@@ -116,6 +125,7 @@
       .feature-panel > .sample-photo img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
       .offer { gap: 24px; }
       .other-sizes { gap: 14px; }
+      .other-sizes[data-layout="list"] .sample-card { grid-template-columns: minmax(0, 1fr); }
       .sample-copy { overflow-wrap: anywhere; }
     }
     .gallery { scroll-margin-top: 84px; }
@@ -154,63 +164,76 @@
     </div>
   </header>
 
-  <main><div class="fas-hero" id="service-hero"><picture><img src="../../assets/business-export.webp" alt="" fetchpriority="high"></picture><div class="fas-inner"><div class="fas-trail"><a href="../../index.html" data-page-href="../../index.html" ><span data-t="navHome">Home</span></a><i>/</i><span data-t="fasmartExport">Fasmart Export</span></div><h1 id="trade-title"><span data-t="exportIndonesia">Export from Indonesia</span></h1><p data-t="detailExportIntro">Fasmart connects international buyers with Indonesian suppliers. Our current focus is pumice stone.</p><a href="https://sys.fastprint.co.id/pumice/" class="fas-link"><span data-t="pumiceRFQ">View Offer Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div id="preview-pumice" lang="en">
+  <main><div class="fas-hero" id="service-hero"><picture><img src="../../assets/business-export.webp" alt="" fetchpriority="high"></picture><div class="fas-inner"><div class="fas-trail"><a href="../../index.html" data-page-href="../../index.html" ><span data-t="navHome">Home</span></a><i>/</i><span data-t="fasmartExport">Fasmart Export</span></div><h1 id="trade-title"><span data-t="exportIndonesia">Export from Indonesia</span></h1><p data-t="detailExportIntro">Fasmart connects international buyers with Indonesian suppliers. Our current focus is pumice stone.</p><a href="https://sys.fastprint.co.id/pumice/" class="fas-link"><span data-t="pumiceRFQ">View Offer Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div id="preview-pumice">
     <section class="inside offer" id="pumice-preview-offer">
       <figure>
-        <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Close-up of Indonesian pumice stones">
+        <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Close-up of Indonesian pumice stones" data-t-alt="galleryHeroAlt">
       </figure>
       <div>
-        <span class="label">Export offer</span>
-        <h2>Indonesian Pumice Export</h2>
-        <p>Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
-        <a class="cta" href="https://sys.fastprint.co.id/pumice/en/#rfq">View Offer Details</a>
+        <span class="label" data-t="pumicePilot">Export offer</span>
+        <h2 data-t="pumice">Indonesian Pumice Export</h2>
+        <p data-t="gradeIntro">Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
+        <a class="cta" href="https://sys.fastprint.co.id/pumice/en/#rfq" data-t="pumiceRFQ">View Offer Details</a>
       </div>
     </section>
     <section class="gallery" id="sample-gallery" aria-labelledby="gallery-title">
       <div class="inside">
-        <span class="label">Graded export samples</span>
-        <h2 id="gallery-title">Pumice Sample Gallery</h2>
-        <p class="intro">Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.</p>
+        <span class="label" data-t="galleryEyebrow">Graded export samples</span>
+        <h2 id="gallery-title" data-t="galleryHeading">Pumice Sample Gallery</h2>
+        <p class="intro" data-t="galleryIntro">Compare six photographed sample sizes and review key checks for denim stone washing, construction, growing media, and water filtration.</p>
         <section class="feature-panel" aria-labelledby="denim-title">
           <div class="feature-content">
-            <span class="label">Garment and denim laundry</span>
-            <h3 id="denim-title">Denim Stone Washing</h3>
-            <p class="feature-size">2–3 cm sample</p>
-            <section class="wash-checks" aria-label="Wash trial checks">
-              <details open><summary>Wash finish</summary><p>Compare the abrasion effect and consistency across the fabric.</p></details>
-              <details><summary>Stone breakdown</summary><p>Check how much the stones chip or break down and how much dust or residue remains.</p></details>
-              <details><summary>Fabric condition</summary><p>Check for unwanted fabric damage with your denim and equipment.</p></details>
+            <span class="label" data-t="galleryDenimEyebrow">Garment and denim laundry</span>
+            <h3 id="denim-title" data-t="galleryDenim">Denim Stone Washing</h3>
+            <p class="feature-size" id="sample-size-2-3cm" data-t="galleryDenimSize">2–3 cm sample</p>
+            <section class="wash-checks" aria-label="Wash trial checks" data-t-label="galleryWashChecks">
+              <details open><summary data-t="galleryWashFinish">Wash finish</summary><p data-t="galleryWashFinishCopy">Compare the abrasion effect and consistency across the fabric.</p></details>
+              <details><summary data-t="galleryBreakdown">Stone breakdown</summary><p data-t="galleryBreakdownCopy">Check how much the stones chip or break down and how much dust or residue remains.</p></details>
+              <details><summary data-t="galleryFabric">Fabric condition</summary><p data-t="galleryFabricCopy">Check for unwanted fabric damage with your denim and equipment.</p></details>
             </section>
-            <a href="https://sys.fastprint.co.id/pumice/solutions/denim-stonewash/">Read application guide</a>
+            <a href="https://sys.fastprint.co.id/pumice/solutions/denim-stonewash/" data-t="galleryGuide">Read application guide</a>
           </div>
         </section>
         <section class="other-panel" aria-labelledby="other-title">
-          <h3 id="other-title">Other industrial and horticultural samples</h3>
-          <div class="other-sizes"></div>
+          <div class="other-header">
+            <h3 id="other-title" data-t="galleryOther">Other industrial and horticultural samples</h3>
+            <div class="layout-controls" role="group" aria-label="Gallery layout" data-t-label="galleryLayout">
+              <button type="button" data-layout-option="grid" aria-pressed="true" data-t="galleryCards">Cards</button>
+              <button type="button" data-layout-option="list" aria-pressed="false" data-t="galleryList">Photo + industry</button>
+            </div>
+          </div>
+          <div class="other-sizes" data-layout="grid"></div>
         </section>
-        <p class="sample-advice"><strong>Before ordering</strong> · Confirm the grade and sizing tolerance with a sample tested in your process.</p>
+        <p class="sample-advice"><strong data-t="galleryBefore">Before ordering</strong> · <span data-t="galleryBeforeCopy">Confirm the grade and sizing tolerance with a sample tested in your process.</span></p>
       </div>
     </section>
   <dialog aria-labelledby="photo-title">
     <form method="dialog" class="photo-toolbar">
       <strong id="photo-title"></strong>
-      <button type="button" id="rotate-photo">↶ Rotate left</button>
-      <button>Close</button>
+      <button type="button" id="rotate-photo" data-t="galleryRotate">↶ Rotate left</button>
+      <button data-t="galleryClose">Close</button>
     </form>
     <div class="photo-stage"><img alt=""></div>
   </dialog>
   <script>
     const base = 'https://sys.fastprint.co.id/pumice/';
     const samples = [
-      ['1–3 mm', '1-3', 'Growing media', 'For bonsai or succulent mixes, check how this particle size affects aeration and water retention.', 'horticulture-bonsai'],
-      ['3–6 mm', '3-6', 'Aquarium and pond biofiltration', 'For a filter chamber, check particle retention, water flow and how much dust remains after rinsing.', 'aquarium-biofilter'],
-      ['5–8 mm', '5-8', 'Horticulture', 'For soilless mixes, test moisture retention and check how consistently the particles hold their size.', 'horticulture-bonsai'],
-      ['7–10 mm', '7-10', 'Lightweight construction', 'When evaluating a lightweight aggregate, test absorption and its effect on the mix and strength.', 'lightweight-concrete'],
-      ['1–2 cm', '1-2cm', 'Pond biofiltration', 'When evaluating a coarser filter medium, check that it fits the chamber and allows the intended flow.', 'aquarium-biofilter'],
-      ['2–3 cm', '2-3cm', 'Denim stone washing', 'In a wash trial, check the finish, how the stones break down and whether they damage the fabric.', 'denim-stonewash']
+      ["1–3 mm","1-3","galleryGrowing","horticulture-bonsai"],
+      ["3–6 mm","3-6","galleryAquarium","aquarium-biofilter"],
+      ["5–8 mm","5-8","galleryHorticulture","horticulture-bonsai"],
+      ["7–10 mm","7-10","galleryConstruction","lightweight-concrete"],
+      ["1–2 cm","1-2cm","galleryPond","aquarium-biofilter"],
+      ["2–3 cm","2-3cm","galleryDenim","denim-stonewash"]
     ];
     const featured = document.querySelector('.feature-panel');
     const otherSizes = document.querySelector('.other-sizes');
+    const layouts = [...document.querySelectorAll('[data-layout-option]')];
+    for (const button of layouts) {
+      button.addEventListener('click', () => {
+        otherSizes.dataset.layout = button.dataset.layoutOption;
+        layouts.forEach(option => option.setAttribute('aria-pressed', option === button));
+      });
+    }
     const dialog = document.querySelector('dialog');
     const dialogImage = dialog.querySelector('img');
     const dialogTitle = document.querySelector('#photo-title');
@@ -225,23 +248,26 @@
 
     document.querySelector('#rotate-photo').addEventListener('click', () => setPhotoRotation(quarterTurns + 1));
 
-    for (const [size, file, application, detail, guidePath] of samples) {
+    for (const [size, file, applicationKey, guidePath] of samples) {
       const isDenim = guidePath === 'denim-stonewash';
       const photoButton = document.createElement('button');
       photoButton.type = 'button';
       photoButton.className = 'sample-photo';
       const rotateSample = file === '1-2cm';
       if (rotateSample) photoButton.classList.add('is-landscape');
-      photoButton.setAttribute('aria-label', 'Enlarge ' + size + ' sample');
+      photoButton.dataset.tLabel = 'galleryEnlarge';
+      photoButton.setAttribute('aria-label', 'Enlarge sample photo');
+      photoButton.setAttribute('aria-describedby', 'sample-size-' + file);
+      photoButton.title = size;
       const image = document.createElement('img');
       image.src = base + 'assets/grade-' + file + '.webp';
       image.alt = '';
       image.loading = 'lazy';
       photoButton.append(image);
       photoButton.addEventListener('click', () => {
-        dialogTitle.textContent = size + ' · ' + application;
+        dialogTitle.textContent = size;
         dialogImage.src = image.src;
-        dialogImage.alt = 'Pumice sample, ' + size;
+        dialogImage.alt = size;
         setPhotoRotation(rotateSample ? 1 : 0);
         dialog.showModal();
       });
@@ -255,14 +281,15 @@
       const copy = document.createElement('div');
       copy.className = 'sample-copy';
       const heading = document.createElement('h3');
+      heading.id = 'sample-size-' + file;
       heading.textContent = size;
       const title = document.createElement('strong');
-      title.textContent = application;
+      title.dataset.t = applicationKey;
       const paragraph = document.createElement('p');
-      paragraph.textContent = detail;
+      paragraph.dataset.t = applicationKey + 'Copy';
       const link = document.createElement('a');
       link.href = base + 'solutions/' + guidePath + '/';
-      link.textContent = 'Read application guide';
+      link.dataset.t = 'galleryGuide';
       copy.append(heading, title, paragraph, link);
       card.append(photoButton, copy);
       otherSizes.append(card);
@@ -271,13 +298,7 @@
   </script>
 </div>
 <div id="panel-export">
-<section id="export-buyers" aria-labelledby="audience-title"><div class="inside">
-<div><div class="label" data-t="navBuyers">International Buyers</div><h2 id="audience-title" data-t="exportAudienceTitle">Pumice for Trade and Industry</h2></div>
-<div class="audience-list">
-<article><span aria-hidden="true">01</span><div><h3 data-t="audTrade">Importers and trading companies</h3><p data-t="audTradeCopy">Match your customers’ specifications to pumice samples from Indonesian suppliers.</p></div></article>
-<article><span aria-hidden="true">02</span><div><h3 data-t="audSale">Distributors and wholesalers</h3><p data-t="audSaleCopy">Specify the volume and packaging your distribution network needs.</p></div></article>
-<article><span aria-hidden="true">03</span><div><h3 data-t="audMake">Manufacturers</h3><p data-t="audMakeCopy">Compare particle sizes and grades against your production requirements.</p></div></article>
-</div></div></section><section id="export-capabilities"><div class="inside"><div class="lead"><div><div class="label" data-t="exportDevelopment">Fasmart services</div><h2 data-t="exportCapabilities">Pumice Export Process</h2></div><p data-t="exportDevelopmentCopy">Fasmart is preparing its pumice export service. Product availability and shipping dates require supplier confirmation for each order.</p></div>
+<section id="export-capabilities"><div class="inside"><div class="lead"><div><div class="label" data-t="exportDevelopment">Fasmart services</div><h2 data-t="exportCapabilities">Pumice Export Process</h2></div><p data-t="exportDevelopmentCopy">Fasmart is preparing its pumice export service. Product availability and shipping dates require supplier confirmation for each order.</p></div>
 <ul class="steps"><li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6'/></svg><strong data-t="exportSourcing">Product requirements</strong><p data-t="exportSourceCopy">Tell us your intended use, particle size and order quantity.</p></li> <li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M2 21V9l7 4V9l6 4V3h4l2 18H2M6 17h1m4 0h1m4 0h1'/></svg><strong data-t="exportSupplier">Supplier selection</strong><p data-t="exportSupplierCopy">Fasmart reviews Indonesian suppliers against your specifications and volume needs.</p></li> <li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6'/></svg><strong data-t="exportQC">Sample review</strong><p data-t="exportQualityCopy">Agree on sample size and grade as a reference for pre-shipment checks.</p></li> <li><svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 13V7h16v6M9 7V3h6v4M5 18l-3-5 10-3 10 3-3 5M12 10v7M2 21q2-2 5 0t5 0q2-2 5 0t5 0'/></svg><strong data-t="exportCoordination">Shipment planning</strong><p data-t="exportShipmentCopy">Confirm packaging, export documents and the shipping schedule to the destination port.</p></li></ul></div></section></div><section id="contact" class="w sec-pad" style="padding-top:104px; padding-bottom:104px">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:40px; align-items:start">
       <div style="display:flex; flex-direction:column; gap:24px">
@@ -371,6 +392,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=af48e4b" defer></script>
+<script src="../../assets/site.js?v=gallery-languages" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
