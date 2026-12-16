@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pumice Gallery Preview | Fasmart Export</title>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fcfaf4; color: #191916; font: 1rem/1.55 Inter, Arial, sans-serif; }
+    .inside { width: min(90%, 1240px); margin-inline: auto; }
+    header, .gallery { background: #191916; color: #fffdf7; }
+    header .inside { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-block: 16px; }
+    header a, .gallery a { color: #f1c243; }
+    .offer, .sample { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 72px); }
+    .offer { padding-block: clamp(36px, 6vw, 80px); }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.035em; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
+    h2 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+    h3 { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    p { max-width: 58ch; margin: 0 0 20px; }
+    .offer p { color: #514d44; }
+    .label { display: block; margin-bottom: 13px; font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .label::before { display: inline-block; width: 25px; height: 2px; margin: 0 9px 3px 0; background: #f1c243; content: ""; }
+    figure { margin: 0; border: 1px solid #d5cebe; }
+    .offer img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 8px 14px; font-size: .85rem; border-top: 1px solid #d5cebe; }
+    .cta { display: inline-block; padding: 12px 18px; border-radius: 4px; background: #f1c243; color: #191916; font-weight: 700; text-decoration: none; }
+    .gallery { padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid #413f37; }
+    .gallery p { color: #ded8cb; }
+    .controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; margin-block: 24px; }
+    .sizes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    button { min-height: 44px; padding: 6px; border: 1px solid #6d6759; border-radius: 4px; background: #242421; color: #fffdf7; font: inherit; font-weight: 600; cursor: pointer; }
+    button[aria-pressed="true"] { background: #f1c243; color: #191916; border-color: #f1c243; }
+    .arrow { min-width: 44px; }
+    .sample { gap: clamp(16px, 4vw, 48px); border: 1px solid #6d6759; }
+    .sample img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: scale-down; background: #fcfaf4; }
+    .sample-copy { padding: 20px; }
+    .note { margin: 18px 0 0; font-size: .875rem; }
+    @media (max-width: 740px) {
+      .offer, .sample { grid-template-columns: minmax(0, 1fr); }
+      .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sample-copy { padding-top: 0; }
+      .controls button { font-size: .875rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="inside"><strong>Fasmart Export · Preview</strong><a href="../index.html?lang=en#pumice-stone">Live Export page</a></div></header>
+  <main>
+    <section class="inside offer">
+      <figure>
+        <img src="https://sys.fastprint.co.id/pumice/assets/grade-7-10.webp" width="790" height="635" alt="Actual Indonesian pumice sample, 7–10 mm">
+        <figcaption>Actual sample · <strong>7–10 mm</strong></figcaption>
+      </figure>
+      <div>
+        <span class="label">Export offer</span>
+        <h1>Indonesian Pumice Export</h1>
+        <p>Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
+        <a class="cta" href="https://sys.fastprint.co.id/pumice/en/#rfq">View Offer Details</a>
+      </div>
+    </section>
+    <section class="gallery" id="sample-gallery" aria-labelledby="gallery-title">
+      <div class="inside">
+        <h2 id="gallery-title">Pumice sample gallery</h2>
+        <p>Compare six photographed sizes and explore what to check for different applications.</p>
+        <div class="controls">
+          <button class="arrow" id="previous" type="button" aria-label="Previous size">←</button>
+          <div class="sizes" role="group" aria-label="Choose a sample size"></div>
+          <button class="arrow" id="next" type="button" aria-label="Next size">→</button>
+        </div>
+        <article class="sample" aria-live="polite" aria-atomic="true">
+          <img id="sample-photo" src="https://sys.fastprint.co.id/pumice/assets/grade-1-3.webp" alt="Actual pumice sample, 1–3 mm">
+          <div class="sample-copy">
+            <span class="label">Actual sample</span>
+            <h3 id="sample-size">1–3 mm</h3>
+            <p><strong id="application">Growing media</strong><br><span id="application-detail">For bonsai or succulent mixes, check how this particle size affects aeration and water retention.</span></p>
+            <a id="guide" href="https://sys.fastprint.co.id/pumice/solutions/horticulture-bonsai/">Read the Pumice application guide</a>
+          </div>
+        </article>
+        <p class="note">These are examples to evaluate with samples. Confirm the grade and sizing tolerance for your process before ordering.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const base = 'https://sys.fastprint.co.id/pumice/';
+    const samples = [
+      ['1–3 mm', '1-3', 'Growing media', 'For bonsai or succulent mixes, check how this particle size affects aeration and water retention.', 'horticulture-bonsai'],
+      ['3–6 mm', '3-6', 'Aquarium and pond biofiltration', 'For a filter chamber, check particle retention, water flow and how much dust remains after rinsing.', 'aquarium-biofilter'],
+      ['5–8 mm', '5-8', 'Horticulture', 'For soilless mixes, test moisture retention and check how consistently the particles hold their size.', 'horticulture-bonsai'],
+      ['7–10 mm', '7-10', 'Lightweight construction', 'When evaluating a lightweight aggregate, test absorption and its effect on the mix and strength.', 'lightweight-concrete'],
+      ['1–2 cm', '1-2cm', 'Pond biofiltration', 'When evaluating a coarser filter medium, check that it fits the chamber and allows the intended flow.', 'aquarium-biofilter'],
+      ['2–3 cm', '2-3cm', 'Denim stone washing', 'In a wash trial, check the finish, how the stones break down and whether they damage the fabric.', 'denim-stonewash']
+    ];
+    const sizeGroup = document.querySelector('.sizes');
+    const photo = document.querySelector('#sample-photo');
+    const sizeHeading = document.querySelector('#sample-size');
+    const applicationHeading = document.querySelector('#application');
+    const applicationDetail = document.querySelector('#application-detail');
+    const guide = document.querySelector('#guide');
+    let current = 0;
+
+    function selectSample(index) {
+      current = (index + samples.length) % samples.length;
+      const [size, file, application, detail, guidePath] = samples[current];
+      photo.src = base + 'assets/grade-' + file + '.webp';
+      photo.alt = 'Actual pumice sample, ' + size;
+      sizeHeading.textContent = size;
+      applicationHeading.textContent = application;
+      applicationDetail.textContent = detail;
+      guide.href = base + 'solutions/' + guidePath + '/';
+      [...sizeGroup.children].forEach((button, position) => button.setAttribute('aria-pressed', position === current));
+    }
+
+    for (const [index, [size]] of samples.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = size;
+      button.addEventListener('click', () => selectSample(index));
+      sizeGroup.append(button);
+    }
+    document.querySelector('#previous').addEventListener('click', () => selectSample(current - 1));
+    document.querySelector('#next').addEventListener('click', () => selectSample(current + 1));
+    selectSample(0);
+  </script>
+</body>
+</html>
