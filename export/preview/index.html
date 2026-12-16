@@ -32,6 +32,9 @@
     [data-mode="cover"] .photo img { object-fit: cover; object-position: center 58%; }
     [data-mode="original"] figure { justify-self: center; width: min(100%, 462px); }
     [data-mode="original"] .photo { aspect-ratio: 460 / 250; }
+    [data-mode="balanced"] figure { justify-self: center; width: min(100%, 522px); }
+    [data-mode="balanced"] .photo { aspect-ratio: 520 / 290; }
+    [data-mode="balanced"] .photo img[data-sample="1-3"] { object-fit: cover; }
     figcaption { padding: 9px 14px; border-top: 1px solid #d5cebe; font-size: .85rem; }
     .sizes, .catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
     .sizes button { padding-inline: 4px; }
@@ -54,11 +57,12 @@
     <h1>Preview Foto Batu Apung</h1>
     <div class="choices" role="group" aria-label="Opsi tampilan foto">
       <button type="button" data-mode-choice="cover" aria-pressed="false">A · Foto penuh</button>
-      <button type="button" data-mode-choice="original" aria-pressed="true">B · Foto utuh</button>
+      <button type="button" data-mode-choice="original" aria-pressed="false">B · Foto utuh</button>
       <button type="button" data-mode-choice="catalog" aria-pressed="false">C · Katalog</button>
+      <button type="button" data-mode-choice="balanced" aria-pressed="true">D · Foto lebih besar</button>
     </div>
-    <p class="description" id="description" aria-live="polite">Bingkai tetap. Foto ditampilkan utuh dan bisa diklik untuk melihat aslinya.</p>
-    <section class="offer" data-mode="original">
+    <p class="description" id="description" aria-live="polite">Bingkai tetap. Foto 1–3 mm sedikit diperbesar; sampel lain tampil utuh.</p>
+    <section class="offer" data-mode="balanced">
       <figure>
         <button type="button" class="photo" aria-label="Buka foto asli"><img alt=""></button>
         <figcaption>Foto sampel · <strong id="size-label"></strong></figcaption>
@@ -87,7 +91,8 @@
     const descriptions = {
       cover: 'Foto memenuhi bingkai tetap. Klik foto untuk melihat bagian yang terpotong.',
       original: 'Bingkai tetap. Foto ditampilkan utuh dan bisa diklik untuk melihat aslinya.',
-      catalog: 'Enam ukuran tampil sekaligus. Klik salah satu kartu untuk membuka foto asli.'
+      catalog: 'Enam ukuran tampil sekaligus. Klik salah satu kartu untuk membuka foto asli.',
+      balanced: 'Bingkai tetap. Foto 1–3 mm sedikit diperbesar; sampel lain tampil utuh.'
     };
     const offer = document.querySelector('.offer');
     const photo = document.querySelector('.photo img');
@@ -114,6 +119,7 @@
       selected = index;
       const [size, file] = samples[index];
       photo.src = source(file);
+      photo.dataset.sample = file;
       photo.alt = 'Sampel batu apung ' + size;
       document.querySelector('#size-label').textContent = size;
       [...sizes.children].forEach((button, position) => button.setAttribute('aria-pressed', position === index));
