@@ -90,12 +90,25 @@
       .sample-photo img { transition: transform .22s ease; }
       .sample-photo:hover img, .sample-photo:focus-visible img { transform: scale(1.035); }
     }
-    .note { margin: 18px 0 0; font-size: .875rem; }
+    .gallery .sample-advice { max-width: none; margin: 22px 0 0; padding: 12px 16px; border-left: 2px solid #f5b82e; background: #242016; color: #fff3d0; font: .9rem/1.55 Inter, Arial, sans-serif; }
+    .sample-photo.is-landscape { aspect-ratio: 16 / 9; container-type: size; }
+    .sample-card .sample-photo.is-landscape img {
+      position: absolute; inset: 50% auto auto 50%;
+      width: auto; height: auto; max-width: 100cqh; max-height: 100cqw; aspect-ratio: auto;
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+    @media (min-width: 1001px) { .sample-photo.is-landscape { height: 185px; } }
     dialog { max-width: min(92vw, 840px); max-height: 92vh; padding: 14px; border: 1px solid #605744; background: #191917; color: #fffdf7; }
     dialog::backdrop { background: #000b; }
-    dialog form { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .photo-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
     dialog button { min-height: 40px; padding: 6px 12px; border: 1px solid #605744; border-radius: 4px; background: #242421; color: #fffdf7; font: inherit; cursor: pointer; }
-    dialog img { display: block; max-width: 100%; max-height: 74vh; margin: auto; object-fit: contain; }
+    .photo-stage { position: relative; width: min(78vw, 720px); height: min(67vh, 570px); container-type: size; }
+    .photo-stage img {
+      position: absolute; inset: 50% auto auto 50%;
+      width: auto; height: auto; max-width: 100cqw; max-height: 100cqh;
+      transform: translate(-50%, -50%) rotate(var(--photo-angle, 0deg));
+    }
+    .photo-stage.is-quarter-turn img { max-width: 100cqh; max-height: 100cqw; }
     @media (max-width: 1000px) { .other-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       .offer, .feature-panel, .other-sizes { grid-template-columns: minmax(0, 1fr); }
@@ -175,12 +188,16 @@
           <h3 id="other-title">Other industrial and horticultural samples</h3>
           <div class="other-sizes"></div>
         </section>
-        <p class="note">These are examples to evaluate with samples. Confirm the grade and sizing tolerance for your process before ordering.</p>
+        <p class="sample-advice"><strong>Before ordering</strong> · Confirm the grade and sizing tolerance with a sample tested in your process.</p>
       </div>
     </section>
   <dialog aria-labelledby="photo-title">
-    <form method="dialog"><strong id="photo-title"></strong><button>Close</button></form>
-    <img alt="">
+    <form method="dialog" class="photo-toolbar">
+      <strong id="photo-title"></strong>
+      <button type="button" id="rotate-photo">↶ Rotate left</button>
+      <button>Close</button>
+    </form>
+    <div class="photo-stage"><img alt=""></div>
   </dialog>
   <script>
     const base = 'https://sys.fastprint.co.id/pumice/';
@@ -197,12 +214,24 @@
     const dialog = document.querySelector('dialog');
     const dialogImage = dialog.querySelector('img');
     const dialogTitle = document.querySelector('#photo-title');
+    const photoStage = dialog.querySelector('.photo-stage');
+    let quarterTurns = 0;
+
+    function setPhotoRotation(turns) {
+      quarterTurns = turns % 4;
+      photoStage.style.setProperty('--photo-angle', (-90 * quarterTurns) + 'deg');
+      photoStage.classList.toggle('is-quarter-turn', quarterTurns % 2 === 1);
+    }
+
+    document.querySelector('#rotate-photo').addEventListener('click', () => setPhotoRotation(quarterTurns + 1));
 
     for (const [size, file, application, detail, guidePath] of samples) {
       const isDenim = guidePath === 'denim-stonewash';
       const photoButton = document.createElement('button');
       photoButton.type = 'button';
       photoButton.className = 'sample-photo';
+      const rotateSample = file === '1-2cm';
+      if (rotateSample) photoButton.classList.add('is-landscape');
       photoButton.setAttribute('aria-label', 'Enlarge ' + size + ' sample');
       const image = document.createElement('img');
       image.src = base + 'assets/grade-' + file + '.webp';
@@ -213,6 +242,7 @@
         dialogTitle.textContent = size + ' · ' + application;
         dialogImage.src = image.src;
         dialogImage.alt = 'Pumice sample, ' + size;
+        setPhotoRotation(rotateSample ? 1 : 0);
         dialog.showModal();
       });
       if (isDenim) {
