@@ -69,6 +69,10 @@
     .feature-content > strong { color: #745113; }
     .feature-content > p { margin: 8px 0 18px; line-height: 1.6; }
     .feature-content > a { padding-top: 12px; border-top: 1px solid #ded5c2; font-weight: 600; }
+    .wash-checks { margin-bottom: 8px; }
+    .wash-checks details { border-top: 1px solid #ded5c2; padding: 8px 0; }
+    .wash-checks summary { color: #745113; cursor: pointer; font-weight: 600; }
+    .wash-checks p { margin: 6px 0 0; font-size: .9rem; line-height: 1.55; }
     .other-panel { margin-top: clamp(32px, 5vw, 60px); }
     .other-panel > h3 { margin-bottom: 18px; font-size: clamp(1.35rem, 2.4vw, 2rem); }
     .other-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -208,6 +212,11 @@
             <h3 id="sample-size-2-3cm">2–3 cm</h3>
             <strong id="denim-title" data-t="galleryDenim">Denim Stone Washing</strong>
             <p data-t="galleryDenimCopy">In a wash trial, check for an even finish, stone wear, and any damage to the denim.</p>
+            <section class="wash-checks" aria-label="Wash trial checks" data-t-label="galleryWashChecks">
+              <details><summary data-t="galleryWashFinish">Wash finish</summary><p data-t="galleryWashFinishCopy">Compare the abrasion effect and consistency across the fabric.</p></details>
+              <details><summary data-t="galleryBreakdown">Stone breakdown</summary><p data-t="galleryBreakdownCopy">Check how much the stones chip or break down and how much dust or residue remains.</p></details>
+              <details><summary data-t="galleryFabric">Fabric condition</summary><p data-t="galleryFabricCopy">Check for unwanted fabric damage with your denim and equipment.</p></details>
+            </section>
             <a href="https://sys.fastprint.co.id/pumice/solutions/denim-stonewash/" data-t="galleryGuide">Read application guide</a>
           </div>
         </section>
@@ -407,6 +416,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=denim-card" defer></script>
+<script src="../../assets/site.js?v=denim-checks" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>
