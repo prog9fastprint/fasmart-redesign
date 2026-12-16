@@ -31,7 +31,7 @@
   @scope (#preview-pumice) {
     .inside { width: min(90%, 1240px); margin-inline: auto; }
     .gallery { background: #f5f0e4; color: #191916; }
-    .offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 5vw, 88px); }
+    .offer { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 5vw, 88px); }
     .offer { width: min(85%, 1440px); padding-block: clamp(52px, 7vw, 116px); }
     h1, h2, h3 { line-height: 1.1; letter-spacing: -.035em; }
     .offer h2 { margin: 0 0 18px; font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
@@ -54,6 +54,7 @@
     .industry-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 22px 0 0; }
     .industry-links a { display: inline-flex; align-items: center; min-height: 42px; padding: 5px 8px; border: 1px solid #d5cbb7; border-radius: 4px; color: #514023; text-decoration: none; white-space: nowrap; font-weight: 600; font-size: .8125rem; }
     .industry-links .cta { padding-inline: 10px; border-color: #f1c243; font-weight: 700; }
+    .industry-links svg { width: 15px; height: 15px; flex: none; margin-inline-end: 4px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .industry-links a:not(.cta):is(:hover, :focus-visible) { background: #191917; border-color: #191917; color: #f1c243; }
     .industry-links .cta:is(:hover, :focus-visible) { background: #ffdb72; border-color: #9f7625; }
     .gallery { padding-block: clamp(40px, 6vw, 88px); border-block: 1px solid #ded5c2; }
@@ -190,11 +191,11 @@
         <h2 data-t="pumice">Indonesian Pumice Export</h2>
         <p data-t="gradeIntro">Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
         <div class="industry-links" role="group" aria-label="Explore by industry" data-t-label="galleryExploreIndustry">
-          <a href="#sample-denim" data-t="galleryLinkDenim">Denim</a>
-          <a href="#sample-construction" data-t="galleryLinkConstruction">Construction</a>
-          <a href="#sample-growing" data-t="galleryLinkGrowing">Growing media</a>
-          <a href="#sample-filtration" data-t="galleryLinkFiltration">Filtration</a>
-          <a class="cta" href="#sample-gallery" data-t="galleryExplore">Explore Sample Gallery</a>
+          <a href="#sample-denim"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10l2 14h-5l-2-8-2 8H3L5 3Zm0 3h10M10 3v3"/></svg><span data-t="galleryLinkDenim">Denim</span></a>
+          <a href="#sample-construction"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17h16M3 17V9h6v8m0 0V4h7v13M5.5 12h1m5-5h2m-2 3h2m-2 3h2"/></svg><span data-t="galleryLinkConstruction">Construction</span></a>
+          <a href="#sample-growing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17v-5m0 3C5 15 3 12 3 8c4 0 7 2 7 6m0-2c0-5 3-8 7-8 0 5-2 8-7 8M6 17h8"/></svg><span data-t="galleryLinkGrowing">Growing media</span></a>
+          <a href="#sample-filtration"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14l-5.5 6v5.5l-3 1.5v-7L3 4Z"/></svg><span data-t="galleryLinkFiltration">Filtration</span></a>
+          <a class="cta" href="#sample-gallery"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg><span data-t="galleryExplore">Explore Sample</span></a>
         </div>
       </div>
     </section>
@@ -412,6 +413,6 @@
     </div>
   </footer>
 </div>
-<script src="../../assets/site.js?v=industry-links" defer></script>
+<script src="../../assets/site.js?v=industry-icons" defer></script>
 <script src='../../assets/contact.js' data-page='export' defer></script></body>
 </html>

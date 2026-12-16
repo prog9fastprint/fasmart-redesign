@@ -1004,7 +1004,7 @@
   "galleryLinkConstruction": {"en":"Construction","id":"Konstruksi","zh":"建筑"},
   "galleryLinkGrowing": {"en":"Growing media","id":"Media tanam","zh":"栽培基质"},
   "galleryLinkFiltration": {"en":"Filtration","id":"Filtrasi","zh":"过滤"},
-  "galleryExplore": {"en":"Explore Sample Gallery","id":"Lihat Galeri Sampel","zh":"浏览样品展"},
+  "galleryExplore": {"en":"Explore Sample","id":"Lihat Sampel","zh":"查看样品"},
   "galleryGrowing": {"en":"Growing media","id":"Media tanam","zh":"栽培基质"},
   "galleryGrowingCopy": {"en":"For bonsai or succulent mixes, check how this particle size affects aeration and water retention.","id":"Untuk media bonsai atau sukulen, cek pengaruh ukuran butir terhadap aerasi dan kemampuan menahan air.","zh":"在盆景或多肉植物配方中，检查该粒径对透气性和保水性的影响。"},
   "galleryAquarium": {"en":"Aquarium and pond biofiltration","id":"Biofiltrasi akuarium dan kolam","zh":"水族箱与池塘生物过滤"},
