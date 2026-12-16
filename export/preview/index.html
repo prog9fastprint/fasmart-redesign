@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Preview Foto Batu Apung | Fasmart</title>
+  <link rel="stylesheet" href="../../assets/fonts.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fcfaf4; color: #191916; font: 1rem/1.55 Inter, Arial, sans-serif; }
+    header { background: #191916; color: #fffdf7; }
+    header div, main { width: min(90%, 1240px); margin-inline: auto; }
+    header div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+    header a { color: #f1c243; }
+    main { padding-block: 32px 52px; }
+    h1, h2 { line-height: 1.12; letter-spacing: -.035em; }
+    h1 { margin: 0 0 18px; font-size: clamp(1.8rem, 4vw, 2.65rem); }
+    h2 { margin: 0 0 16px; font-size: clamp(2rem, 4.2vw, 3.5rem); }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    .choices button, .sizes button { padding: 9px 14px; border: 1px solid #cfc6b5; border-radius: 4px; background: #fffdf7; font-weight: 600; }
+    button[aria-pressed="true"] { color: #fffdf7; background: #191916; border-color: #191916; box-shadow: inset 0 -3px #f1c243; }
+    .description { margin: 12px 0 28px; color: #514d44; }
+    .offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: center; border-top: 1px solid #d5cebe; padding-top: 28px; }
+    .copy p { max-width: 51ch; margin: 0 0 23px; color: #514d44; }
+    .label { display: block; margin-bottom: 13px; font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .label::before { display: inline-block; width: 25px; height: 2px; margin: 0 9px 3px 0; background: #f1c243; content: ""; }
+    figure { margin: 0; min-width: 0; border: 1px solid #d5cebe; }
+    .photo { display: block; width: 100%; aspect-ratio: 1.25; padding: 0; border: 0; background: #fffdf7; }
+    .photo img { display: block; width: 100%; height: 100%; object-fit: scale-down; }
+    [data-mode="cover"] .photo img { object-fit: cover; object-position: center 58%; }
+    figcaption { padding: 9px 14px; border-top: 1px solid #d5cebe; font-size: .85rem; }
+    .sizes, .catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
+    .sizes button { padding-inline: 4px; }
+    .catalog button { border: 1px solid #d5cebe; border-radius: 4px; padding: 0; overflow: hidden; background: #fffdf7; }
+    .catalog img { display: block; width: 100%; aspect-ratio: 1.15; object-fit: scale-down; }
+    .catalog span { display: block; border-top: 1px solid #d5cebe; padding: 5px 3px; font-size: .85rem; font-weight: 600; }
+    [hidden] { display: none !important; }
+    dialog { max-width: min(92vw, 850px); max-height: 90vh; border: 1px solid #d5cebe; padding: 14px; color: #191916; background: #fffdf7; }
+    dialog::backdrop { background: #000a; }
+    dialog form { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    dialog button { border: 1px solid #cfc6b5; border-radius: 4px; background: #fffdf7; padding: 5px 10px; }
+    dialog img { display: block; max-width: 100%; max-height: 72vh; margin: auto; }
+    @media (max-width: 740px) { .offer { grid-template-columns: 1fr; } }
+    @media (max-width: 390px) { .sizes button { font-size: .85rem; } }
+  </style>
+</head>
+<body>
+  <header><div><strong>Fasmart Export</strong><a href="../index.html?lang=en#pumice-stone">Halaman Export</a></div></header>
+  <main>
+    <h1>Preview Foto Batu Apung</h1>
+    <div class="choices" role="group" aria-label="Opsi tampilan foto">
+      <button type="button" data-mode-choice="cover" aria-pressed="false">A · Foto penuh</button>
+      <button type="button" data-mode-choice="original" aria-pressed="true">B · Foto utuh</button>
+      <button type="button" data-mode-choice="catalog" aria-pressed="false">C · Katalog</button>
+    </div>
+    <p class="description" id="description" aria-live="polite">Bingkai tetap. Foto ditampilkan utuh dan bisa diklik untuk melihat aslinya.</p>
+    <section class="offer" data-mode="original">
+      <figure>
+        <button type="button" class="photo" aria-label="Buka foto asli"><img alt=""></button>
+        <figcaption>Foto sampel · <strong id="size-label"></strong></figcaption>
+      </figure>
+      <div class="catalog" aria-label="Enam foto sampel" hidden></div>
+      <div class="copy">
+        <span class="label" lang="en">Export offer</span>
+        <h2 lang="en">Indonesian Pumice Export</h2>
+        <p lang="en">Ready to export premium Indonesian pumice stone for denim stone washing, construction, growing media, and water filtration. Submit your requirements and request a quote now.</p>
+        <div class="selector">
+          <strong>Pilih ukuran</strong>
+          <div class="sizes" role="group" aria-label="Ukuran batu apung"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><strong id="dialog-title"></strong><button>Tutup</button></form>
+    <img alt="">
+  </dialog>
+  <script>
+    const samples = [
+      ['1–3 mm', '1-3'], ['3–6 mm', '3-6'], ['5–8 mm', '5-8'],
+      ['7–10 mm', '7-10'], ['1–2 cm', '1-2cm'], ['2–3 cm', '2-3cm']
+    ];
+    const descriptions = {
+      cover: 'Foto memenuhi bingkai tetap. Klik foto untuk melihat bagian yang terpotong.',
+      original: 'Bingkai tetap. Foto ditampilkan utuh dan bisa diklik untuk melihat aslinya.',
+      catalog: 'Enam ukuran tampil sekaligus. Klik salah satu kartu untuk membuka foto asli.'
+    };
+    const offer = document.querySelector('.offer');
+    const photo = document.querySelector('.photo img');
+    const sizes = document.querySelector('.sizes');
+    const catalog = document.querySelector('.catalog');
+    const dialog = document.querySelector('dialog');
+    const choices = [...document.querySelectorAll('[data-mode-choice]')];
+    let selected = 0;
+
+    function source(file) {
+      return 'https://sys.fastprint.co.id/pumice/assets/grade-' + file + '.webp';
+    }
+
+    function openPhoto(index) {
+      const [size, file] = samples[index];
+      document.querySelector('#dialog-title').textContent = 'Foto sampel · ' + size;
+      const image = dialog.querySelector('img');
+      image.alt = 'Sampel batu apung ' + size;
+      image.src = source(file);
+      dialog.showModal();
+    }
+
+    function selectSample(index) {
+      selected = index;
+      const [size, file] = samples[index];
+      photo.src = source(file);
+      photo.alt = 'Sampel batu apung ' + size;
+      document.querySelector('#size-label').textContent = size;
+      [...sizes.children].forEach((button, position) => button.setAttribute('aria-pressed', position === index));
+    }
+
+    for (const [index, [size, file]] of samples.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = size;
+      button.addEventListener('click', () => selectSample(index));
+      sizes.append(button);
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      const image = document.createElement('img');
+      image.src = source(file);
+      image.alt = '';
+      const caption = document.createElement('span');
+      caption.textContent = size;
+      card.append(image, caption);
+      card.addEventListener('click', () => openPhoto(index));
+      catalog.append(card);
+    }
+
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        const mode = button.dataset.modeChoice;
+        const isCatalog = mode === 'catalog';
+        offer.dataset.mode = mode;
+        offer.querySelector('figure').hidden = isCatalog;
+        offer.querySelector('.selector').hidden = isCatalog;
+        catalog.hidden = !isCatalog;
+        document.querySelector('#description').textContent = descriptions[mode];
+        choices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
+      });
+    }
+    document.querySelector('.photo').addEventListener('click', () => openPhoto(selected));
+    selectSample(3);
+  </script>
+</body>
+</html>
