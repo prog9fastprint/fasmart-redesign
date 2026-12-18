@@ -990,7 +990,6 @@
   "galleryOther": {"en":"Other industrial and horticultural samples","id":"Sampel industri dan hortikultura lainnya","zh":"其他工业与园艺样品"},
   "galleryBefore": {"en":"Before ordering","id":"Sebelum memesan","zh":"订购前"},
   "galleryBeforeCopy": {"en":"Discuss your intended use with our team before ordering. See the application guide for more information.","id":"Konsultasikan kebutuhan Anda dengan tim kami sebelum memesan. Baca panduan penggunaan untuk informasi lebih lanjut.","zh":"订购前，请先与我们的团队沟通您的用途和需求。更多信息请参阅应用指南。"},
-  "galleryClose": {"en":"Close","id":"Tutup","zh":"关闭"},
   "galleryHeroAlt": {"en":"Close-up of Indonesian pumice stones","id":"Tampilan dekat batu apung Indonesia","zh":"印尼浮石特写"},
   "galleryEnlarge": {"en":"Enlarge sample photo","id":"Perbesar foto sampel","zh":"放大样品照片"},
   "galleryPhotoLabel": {"en":"Actual sample","id":"Foto asli","zh":"实物照片"},
