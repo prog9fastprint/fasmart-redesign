@@ -455,7 +455,6 @@
     "Apa yang perlu dicek untuk penggunaan di sekolah?": "What should I check before ordering for a school?",
     "Cocokkan model dengan ketentuan sekolah atau penyelenggara ujian sebelum memesan.": "Check the model against the requirements of the school or exam provider before ordering.",
     "Custom": "Custom",
-    "Konversi iMac Menjadi Monitor 5K": "iMac to 5K Monitor Conversion",
     "Speaker KEF LSX-II": "KEF LSX-II Speakers",
     "TWS SoundPEATS Air6 HS Black": "SoundPEATS Air6 HS Black TWS Earbuds",
     "Custom Hologram": "Custom Hologram",
@@ -604,7 +603,6 @@
     "nama@perusahaan.com": "name@company.com",
     "Tuliskan kebutuhan Anda atau tempel tautan produk": "Describe what you need or paste a product link",
     "Kalkulator grafik Casio FX-CG50": "Casio FX-CG50 graphing calculator",
-    "Tampilan depan dan belakang monitor iMac": "Front and rear views of the iMac display",
     "Sepasang speaker KEF LSX II berwarna hitam": "Pair of black KEF LSX II speakers",
     "Ilustrasi Earbud hitam dalam kotak pengisi daya": "Illustration of black earbuds in a charging case",
     "Contoh label hologram dengan berbagai bentuk dan pola": "Sample hologram labels in different shapes and patterns",
@@ -634,8 +632,6 @@
     "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Mesin Penyaring Minyak 45 L saat meminta penawaran.": "Costs depend on specifications, quantity and destination. Include a reference for 45 L Oil Filtration Machine when requesting a quote.",
     "Tentang Gerobak dan Pemanggang BBQ": "About BBQ Cart and Grill",
     "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Gerobak dan Pemanggang BBQ saat meminta penawaran.": "Costs depend on specifications, quantity and destination. Include a reference for BBQ Cart and Grill when requesting a quote.",
-    "Tentang Konversi iMac Menjadi Monitor 5K": "About iMac to 5K Monitor Conversion",
-    "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Konversi iMac Menjadi Monitor 5K saat meminta penawaran.": "Costs depend on specifications, quantity and destination. Include a reference for iMac to 5K Monitor Conversion when requesting a quote.",
     "Tentang Speaker KEF LSX-II": "About KEF LSX-II Speakers",
     "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Speaker KEF LSX-II saat meminta penawaran.": "Costs depend on specifications, quantity and destination. Include a reference for KEF LSX-II Speakers when requesting a quote.",
     "Tentang Kertas Filter Minyak": "About Oil Filter Paper",
@@ -658,7 +654,6 @@
     "Perbesar foto Deli Vacuum Sealer": "Enlarge photo of Deli Vacuum Sealer",
     "Perbesar foto Mesin Penyaring Minyak 45 L": "Enlarge photo of 45 L Oil Filtration Machine",
     "Perbesar foto Gerobak dan Pemanggang BBQ": "Enlarge photo of BBQ Cart and Grill",
-    "Perbesar foto Konversi iMac Menjadi Monitor 5K": "Enlarge photo of iMac to 5K Monitor Conversion",
     "Perbesar foto Speaker KEF LSX-II": "Enlarge photo of KEF LSX-II Speakers",
     "Perbesar foto Kertas Filter Minyak": "Enlarge photo of Oil Filter Paper",
     "Perbesar foto Mojo Carrot Plush dan Tas": "Enlarge photo of Mojo Carrot Plush and Bag",
@@ -706,6 +701,11 @@
     "Contoh hologram silver bentuk kotak": "Examples of square silver holograms",
     "Contoh hologram dengan beragam warna": "Examples of holograms in various colors",
     "Contoh varian hologram dari foto asli. Desain akhir dapat disesuaikan dengan kebutuhan pesanan.": "Actual photos of hologram variants. Final designs can be tailored to your order.",
-    "Visual contoh diolah dari foto produk asli. Desain akhir mengikuti kebutuhan pesanan.": "Example visuals are edited from actual product photos. Final designs follow your order requirements."
+    "Visual contoh diolah dari foto produk asli. Desain akhir mengikuti kebutuhan pesanan.": "Example visuals are edited from actual product photos. Final designs follow your order requirements.",
+    "Monitor 5K Ultra Display": "Monitor 5K Ultra Display",
+    "Tentang Monitor 5K Ultra Display": "About Monitor 5K Ultra Display",
+    "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Monitor 5K Ultra Display saat meminta penawaran.": "Costs depend on specifications, quantity and destination. Include a reference for Monitor 5K Ultra Display when requesting a quote.",
+    "Perbesar foto Monitor 5K Ultra Display": "Enlarge photo of Monitor 5K Ultra Display",
+    "Dua monitor 5K Ultra Display pada latar studio biru pucat": "Two 5K Ultra Display monitors on a pale blue studio background"
   }
 }

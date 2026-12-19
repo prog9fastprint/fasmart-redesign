@@ -455,7 +455,6 @@
     "Apa yang perlu dicek untuk penggunaan di sekolah?": "学校采购前需要确认什么？",
     "Cocokkan model dengan ketentuan sekolah atau penyelenggara ujian sebelum memesan.": "下单前，请确认该型号符合学校或考试机构的要求。",
     "Custom": "定制",
-    "Konversi iMac Menjadi Monitor 5K": "将 iMac 改装为 5K 显示器",
     "Speaker KEF LSX-II": "KEF LSX-II 音箱",
     "TWS SoundPEATS Air6 HS Black": "SoundPEATS Air6 HS 黑色真无线耳机",
     "Custom Hologram": "定制全息标签",
@@ -604,7 +603,6 @@
     "nama@perusahaan.com": "name@company.com",
     "Tuliskan kebutuhan Anda atau tempel tautan produk": "请说明需求或粘贴产品链接",
     "Kalkulator grafik Casio FX-CG50": "卡西欧 FX-CG50 图形计算器",
-    "Tampilan depan dan belakang monitor iMac": "iMac 显示器正面和背面",
     "Sepasang speaker KEF LSX II berwarna hitam": "一对黑色 KEF LSX II 音箱",
     "Ilustrasi Earbud hitam dalam kotak pengisi daya": "充电盒中的黑色耳机示意图",
     "Contoh label hologram dengan berbagai bentuk dan pola": "不同形状及图案的全息标签样品",
@@ -634,8 +632,6 @@
     "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Mesin Penyaring Minyak 45 L saat meminta penawaran.": "进口费用取决于规格、数量和收货地点。询价时请附上45 升滤油机的参考资料。",
     "Tentang Gerobak dan Pemanggang BBQ": "关于烧烤推车及烤炉",
     "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Gerobak dan Pemanggang BBQ saat meminta penawaran.": "进口费用取决于规格、数量和收货地点。询价时请附上烧烤推车及烤炉的参考资料。",
-    "Tentang Konversi iMac Menjadi Monitor 5K": "关于将 iMac 改装为 5K 显示器",
-    "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Konversi iMac Menjadi Monitor 5K saat meminta penawaran.": "进口费用取决于规格、数量和收货地点。询价时请附上将 iMac 改装为 5K 显示器的参考资料。",
     "Tentang Speaker KEF LSX-II": "关于KEF LSX-II 音箱",
     "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Speaker KEF LSX-II saat meminta penawaran.": "进口费用取决于规格、数量和收货地点。询价时请附上KEF LSX-II 音箱的参考资料。",
     "Tentang Kertas Filter Minyak": "关于滤油纸",
@@ -658,7 +654,6 @@
     "Perbesar foto Deli Vacuum Sealer": "放大得力真空封口机图片",
     "Perbesar foto Mesin Penyaring Minyak 45 L": "放大45 升滤油机图片",
     "Perbesar foto Gerobak dan Pemanggang BBQ": "放大烧烤推车及烤炉图片",
-    "Perbesar foto Konversi iMac Menjadi Monitor 5K": "放大将 iMac 改装为 5K 显示器图片",
     "Perbesar foto Speaker KEF LSX-II": "放大KEF LSX-II 音箱图片",
     "Perbesar foto Kertas Filter Minyak": "放大滤油纸图片",
     "Perbesar foto Mojo Carrot Plush dan Tas": "放大Mojo 胡萝卜毛绒玩具及配套包图片",
@@ -706,6 +701,11 @@
     "Contoh hologram silver bentuk kotak": "方形银色全息标签示例",
     "Contoh hologram dengan beragam warna": "多种颜色全息标签示例",
     "Contoh varian hologram dari foto asli. Desain akhir dapat disesuaikan dengan kebutuhan pesanan.": "全息标签款式实物照片。最终设计可按订单需求定制。",
-    "Visual contoh diolah dari foto produk asli. Desain akhir mengikuti kebutuhan pesanan.": "示例图片根据实物照片制作。最终设计以订单需求为准。"
+    "Visual contoh diolah dari foto produk asli. Desain akhir mengikuti kebutuhan pesanan.": "示例图片根据实物照片制作。最终设计以订单需求为准。",
+    "Monitor 5K Ultra Display": "Monitor 5K Ultra Display",
+    "Tentang Monitor 5K Ultra Display": "关于 Monitor 5K Ultra Display",
+    "Biaya bergantung pada spesifikasi, jumlah dan tujuan pengiriman. Lampirkan referensi Monitor 5K Ultra Display saat meminta penawaran.": "进口费用取决于规格、数量和收货地点。询价时请附上 Monitor 5K Ultra Display 的参考资料。",
+    "Perbesar foto Monitor 5K Ultra Display": "放大 Monitor 5K Ultra Display 图片",
+    "Dua monitor 5K Ultra Display pada latar studio biru pucat": "浅蓝色摄影棚背景中的两台 5K Ultra Display 显示器"
   }
 }
