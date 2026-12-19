@@ -45,7 +45,7 @@
     for (const [node,source] of nodes) node.data = source.replace(source.trim(),()=>tr(source.trim()));
     for (const [el,key,value] of attributes) el.setAttribute(key,tr(value));
     const all = document.querySelector('[data-filter=""]');
-    if (all) all.textContent = tr('Semua Produk (15)').replace(/\d+/,document.querySelectorAll('#list > a').length);
+    if (all) all.textContent = tr('Semua Produk (14)').replace(/\d+/,document.querySelectorAll('#list > a').length);
     document.getElementById('quick-phone')?.setCustomValidity('');
     refreshVariant();
   }
